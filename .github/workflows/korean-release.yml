@@ -187,7 +187,8 @@ jobs:
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
             --v1-signing-enabled false --out "$apk" \
             "$RUNNER_TEMP/somn-build/unsigned.apk"
-          actual=$("$apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          actual=$("$apksigner" verify --print-certs-pem "$apk" | \
+            openssl x509 -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':')
           if [[ "${actual,,}" != "${CERT_SHA256,,}" ]]; then
             echo "::error::APK certificate fingerprint differs from ANDROID_SIGNING_CERT_SHA256. APK fingerprint: $actual"
             exit 1
@@ -224,7 +225,8 @@ jobs:
           cd "$RUNNER_TEMP"
           previous_apk="Somn-KO-${PUBLISHED#ko-}.apk"
           gh release download "$PUBLISHED" --repo "$GITHUB_REPOSITORY" --pattern "$previous_apk"
-          actual=$("$apksigner" verify --print-certs "$previous_apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          actual=$("$apksigner" verify --print-certs-pem "$previous_apk" | \
+            openssl x509 -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':')
           [[ "${actual,,}" == "${CERT_SHA256,,}" ]]
           old=$("$aapt" dump badging "$previous_apk" | sed -n "1s/.* versionCode='\([0-9]*\)'.*/\1/p")
           new=$("$aapt" dump badging "Somn-KO-$TAG.apk" | sed -n "1s/.* versionCode='\([0-9]*\)'.*/\1/p")
