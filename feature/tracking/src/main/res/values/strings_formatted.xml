@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_baseline_nights">%1$d nights in your baseline</string>
+    <string name="tracking_baseline_starting">%1$d/3 nights, settling your baseline</string>
+    <string name="tracking_epochs_recorded">%1$d epochs recorded</string>
+    <string name="tracking_home_duration">%1$dh %2$dm</string>
+</resources>

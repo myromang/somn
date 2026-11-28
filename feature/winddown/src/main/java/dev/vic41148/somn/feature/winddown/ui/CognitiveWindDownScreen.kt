@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.winddown.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.winddown.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -20,10 +22,10 @@ fun CognitiveWindDownScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Cognitive Dump") },
+                title = { Text(stringResource(R.string.winddown_cognitive_dump)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.winddown_back))
                     }
                 }
             )
@@ -37,7 +39,7 @@ fun CognitiveWindDownScreen(
             horizontalAlignment = Alignment.Start
         ) {
             Text(
-                text = "Enter any lingering thoughts or worries. The app saves nothing permanently. The entry leaves your mind for now.",
+                text = stringResource(R.string.winddown_enter_any_lingering_thoughts_or_worries_the_app_saves_nothing_permanently_the_entry_leaves_your_mind_for_now),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -49,7 +51,7 @@ fun CognitiveWindDownScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
-                placeholder = { Text("What is on your mind?") },
+                placeholder = { Text(stringResource(R.string.winddown_what_is_on_your_mind)) },
                 textStyle = MaterialTheme.typography.bodyLarge
             )
 
@@ -59,7 +61,7 @@ fun CognitiveWindDownScreen(
                 onClick = { text = "" }, // Deliberately clear it to "let go"
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Let it go")
+                Text(stringResource(R.string.winddown_let_it_go))
             }
         }
     }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="habits_section_alcohol">음주</string>
+    <string name="habits_section_caffeine">카페인</string>
+    <string name="habits_section_exercise">운동</string>
+    <string name="habits_section_medication">복용</string>
+    <string name="habits_section_stress">스트레스</string>
+</resources>

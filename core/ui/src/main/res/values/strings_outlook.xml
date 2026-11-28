@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outlook_baseline_morning">Track tonight and tomorrow starts with a plan.</string>
+    <string name="outlook_baseline_evening">Wind down early tonight for a better morning.</string>
+    <string name="outlook_rest_mode">Rest Mode is on. Only rest counts today. Nights logged now will not move the streak or baselines.</string>
+    <string name="outlook_no_debt">no sleep debt</string>
+    <string name="outlook_debt">%1$s of sleep debt (%2$s)</string>
+    <string name="outlook_debt_improving">improving</string>
+    <string name="outlook_debt_stable">stable</string>
+    <string name="outlook_debt_worsening">worsening</string>
+    <string name="outlook_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="outlook_duration_minutes">%1$dm</string>
+    <string name="outlook_ready">You are primed today</string>
+    <string name="outlook_steady">A steady day ahead</string>
+    <string name="outlook_recovery">Recovery day</string>
+    <string name="outlook_ready_advice">a good day to push.</string>
+    <string name="outlook_steady_advice">normal load is fine.</string>
+    <string name="outlook_recovery_advice">keep it light.</string>
+    <string name="outlook_morning">%1$s: %2$s</string>
+    <string name="outlook_morning_with_debt">%1$s with %2$s: %3$s</string>
+    <string name="outlook_evening_rest">Today took its toll. Protect tonight.</string>
+    <string name="outlook_evening_default">Close out the day well.</string>
+    <string name="outlook_extra_sleep">About %1$d extra minutes would keep the debt plan on track.</string>
+    <string name="outlook_consistent_bedtime">A consistent bedtime matters more than a perfect one.</string>
+    <string name="outlook_activity_high">Yesterday\'s movement backs readiness. Keep the pace.</string>
+    <string name="outlook_activity_moderate">Yesterday\'s movement feeds today\'s outlook.</string>
+    <string name="outlook_activity_low">Yesterday was quiet. A short walk pays back tonight.</string>
+</resources>

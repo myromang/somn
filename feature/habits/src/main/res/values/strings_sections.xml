@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="habits_section_alcohol">Alcohol</string>
+    <string name="habits_section_caffeine">Caffeine</string>
+    <string name="habits_section_exercise">Exercise</string>
+    <string name="habits_section_medication">Medication</string>
+    <string name="habits_section_stress">Stress</string>
+</resources>

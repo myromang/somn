@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_alerts">Health Alerts</string>
+    <string name="health_alerts_description">Critical alerts like PPDRisk or Deep Sleep Deficit</string>
+    <string name="weekly_reports">Weekly Reports</string>
+    <string name="weekly_reports_description">Weekly sleep summaries and habit insights</string>
+    <string name="habit_reminders">Habit Reminders</string>
+    <string name="habit_reminders_description">Gentle reminders for wind-down and habits</string>
+</resources>

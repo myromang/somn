@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.settings.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.settings.R
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -48,10 +50,10 @@ fun DataExportBackupScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Data Export & Backup") },
+                title = { Text(stringResource(R.string.settings_data_export_backup)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 }
             )
@@ -65,7 +67,7 @@ fun DataExportBackupScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(24.dp)
         ) {
-            SettingSection(title = "Backup") {
+            SettingSection(title = stringResource(R.string.settings_backup_section)) {
                 val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
                     if (uri != null) {
                         val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or
@@ -87,7 +89,7 @@ fun DataExportBackupScreen(
                 }
 
                 Text(
-                    text = "Backup Directory",
+                    text = stringResource(R.string.settings_backup_directory),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -99,7 +101,7 @@ fun DataExportBackupScreen(
                 ) {
                     Icon(Icons.Default.Download, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(if (settings.backupUri != null) "Change Directory" else "Select Backup Directory")
+                    Text(if (settings.backupUri != null) stringResource(R.string.settings_change_directory) else stringResource(R.string.settings_select_backup_directory))
                 }
                 settings.backupDirectoryError?.let { error ->
                     Text(
@@ -111,7 +113,7 @@ fun DataExportBackupScreen(
                 }
                 if (settings.backupUri != null) {
                     Text(
-                        text = "Auto-backup runs on alarm dismiss",
+                        text = stringResource(R.string.settings_auto_backup_runs_on_alarm_dismiss),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(top = 4.dp)
@@ -120,18 +122,17 @@ fun DataExportBackupScreen(
                         onClick = { viewModel.performManualBackup() },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Backup Now")
+                        Text(stringResource(R.string.settings_backup_now))
                     }
                 }
             }
 
-            SettingSection(title = "Recovery Key") {
+            SettingSection(title = stringResource(R.string.settings_recovery_key_section)) {
                 Text(
                     text = if (settings.backupPassphraseSet) {
-                        "Your recovery key encrypts the backups"
+                        stringResource(R.string.settings_encrypted_backup)
                     } else {
-                        "You set no recovery key. Backups stay on this device only. Off-site sync " +
-                            "stays off. An upload is not a backup when it dies with the phone."
+                        stringResource(R.string.settings_local_backup_only)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = if (settings.backupPassphraseSet) {
@@ -153,27 +154,26 @@ fun DataExportBackupScreen(
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.outlinedButtonColors()
                 ) {
-                    Text(if (settings.backupPassphraseSet) "Replace Recovery Key" else "Generate Recovery Key")
+                    Text(if (settings.backupPassphraseSet) stringResource(R.string.settings_replace_recovery_key_action) else stringResource(R.string.settings_generate_recovery_key))
                 }
 
                 if (confirmReplaceKey) {
                     AlertDialog(
                         onDismissRequest = { confirmReplaceKey = false },
-                        title = { Text("Replace recovery key?") },
+                        title = { Text(stringResource(R.string.settings_replace_recovery_key)) },
                         text = {
                             Text(
-                                "You can open the existing backups only with the current key. " +
-                                    "Keep the key somewhere safe. Without the key you lose access to the backups."
+                                stringResource(R.string.settings_replace_key_warning)
                             )
                         },
                         confirmButton = {
                             TextButton(onClick = {
                                 confirmReplaceKey = false
                                 viewModel.generateRecoveryKey()
-                            }) { Text("Replace") }
+                            }) { Text(stringResource(R.string.settings_replace)) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { confirmReplaceKey = false }) { Text("Cancel") }
+                            TextButton(onClick = { confirmReplaceKey = false }) { Text(stringResource(R.string.settings_cancel)) }
                         }
                     )
                 }
@@ -182,12 +182,11 @@ fun DataExportBackupScreen(
                 newRecoveryKey?.let { key ->
                     AlertDialog(
                         onDismissRequest = { viewModel.dismissRecoveryKey() },
-                        title = { Text("Save your recovery key") },
+                        title = { Text(stringResource(R.string.settings_save_your_recovery_key)) },
                         text = {
                             Column {
                                 Text(
-                                    "You see this key once. Without the key you cannot open an encrypted backup. " +
-                                        "We cannot open it either."
+                                    stringResource(R.string.settings_save_key_warning)
                                 )
                                 Spacer(modifier = Modifier.height(12.dp))
                                 SelectionContainer {
@@ -201,22 +200,21 @@ fun DataExportBackupScreen(
                         },
                         confirmButton = {
                             TextButton(onClick = { viewModel.dismissRecoveryKey() }) {
-                                Text("I saved it")
+                                Text(stringResource(R.string.settings_i_saved_it))
                             }
                         }
                     )
                 }
             }
 
-            SettingSection(title = "Restore") {
+            SettingSection(title = stringResource(R.string.settings_restore_section)) {
                 var pendingRestoreUri by remember { mutableStateOf<android.net.Uri?>(null) }
                 val restoreLauncher = rememberLauncherForActivityResult(
                     ActivityResultContracts.OpenDocument()
                 ) { uri -> if (uri != null) pendingRestoreUri = uri }
 
                 Text(
-                    text = "Replace everything on this device with the contents of a backup file. " +
-                        "The app re-arms the restored alarms automatically on the next app start.",
+                    text = stringResource(R.string.settings_restore_overwrites_data),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 4.dp)
@@ -226,25 +224,24 @@ fun DataExportBackupScreen(
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.outlinedButtonColors()
                 ) {
-                    Text("Restore From Backup File")
+                    Text(stringResource(R.string.settings_restore_from_backup_file))
                 }
 
                 pendingRestoreUri?.let { uri ->
                     var passphrase by remember(uri) { mutableStateOf("") }
                     AlertDialog(
                         onDismissRequest = { pendingRestoreUri = null },
-                        title = { Text("Restore database?") },
+                        title = { Text(stringResource(R.string.settings_restore_database)) },
                         text = {
                             Column {
                                 Text(
-                                    "This replaces all sleep data on this device. Enter your recovery " +
-                                        "key if the backup is encrypted. Leave the field blank if the backup is not encrypted."
+                                    stringResource(R.string.settings_restore_key_prompt)
                                 )
                                 Spacer(modifier = Modifier.height(12.dp))
                                 OutlinedTextField(
                                     value = passphrase,
                                     onValueChange = { passphrase = it },
-                                    label = { Text("Recovery key") },
+                                    label = { Text(stringResource(R.string.settings_recovery_key)) },
                                     singleLine = true,
                                     visualTransformation = PasswordVisualTransformation()
                                 )
@@ -254,10 +251,10 @@ fun DataExportBackupScreen(
                             TextButton(onClick = {
                                 viewModel.restoreDatabase(uri, passphrase.ifBlank { null })
                                 pendingRestoreUri = null
-                            }) { Text("Restore") }
+                            }) { Text(stringResource(R.string.settings_restore)) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { pendingRestoreUri = null }) { Text("Cancel") }
+                            TextButton(onClick = { pendingRestoreUri = null }) { Text(stringResource(R.string.settings_cancel)) }
                         }
                     )
                 }
@@ -265,7 +262,7 @@ fun DataExportBackupScreen(
                 val restartRequired by viewModel.restartRequired.collectAsState()
                 if (restartRequired) {
                     Text(
-                        text = "Restore is complete. Close Somn fully. Reopen Somn to load the restored data.",
+                        text = stringResource(R.string.settings_restore_is_complete_close_somn_fully_reopen_somn_to_load_the_restored_data),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(top = 8.dp)
@@ -273,7 +270,7 @@ fun DataExportBackupScreen(
                 }
             }
 
-            SettingSection(title = "Export & Import") {
+            SettingSection(title = stringResource(R.string.settings_export_import_section)) {
                 val csvLauncher = rememberLauncherForActivityResult(
                     contract = ActivityResultContracts.CreateDocument("text/csv")
                 ) { uri ->
@@ -287,7 +284,7 @@ fun DataExportBackupScreen(
                 ) {
                     Icon(Icons.Default.Download, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Export All Data (CSV)")
+                    Text(stringResource(R.string.settings_export_all_data_csv))
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -306,7 +303,7 @@ fun DataExportBackupScreen(
                 ) {
                     Icon(Icons.Default.Download, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Export All Data (JSON + CSV, .zip)")
+                    Text(stringResource(R.string.settings_export_all_data_json_csv_zip))
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -314,13 +311,12 @@ fun DataExportBackupScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Import from Sleep as Android",
+                    text = stringResource(R.string.settings_import_from_sleep_as_android),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "Best effort import. Sleep as Android documents no official export format, " +
-                        "so cycle and biological context, sleep stages, and audio events do not transfer.",
+                    text = stringResource(R.string.settings_import_limitations),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -338,7 +334,7 @@ fun DataExportBackupScreen(
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.outlinedButtonColors()
                 ) {
-                    Text("Select sleep-export.csv")
+                    Text(stringResource(R.string.settings_select_sleep_export_csv))
                 }
             }
         }

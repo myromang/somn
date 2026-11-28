@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.habits.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.habits.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -93,13 +95,13 @@ fun DailyLogScreen(
             .padding(horizontal = 24.dp, vertical = 16.dp)
     ) {
         Text(
-            text = "Today's Log",
+            text = stringResource(R.string.habits_today_s_log),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground
         )
         Text(
-            text = "Track what affects your sleep",
+            text = stringResource(R.string.habits_track_what_affects_your_sleep),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -108,7 +110,7 @@ fun DailyLogScreen(
 
         // ---- Caffeine ----
         HabitSection(
-            title = "Caffeine",
+            title = stringResource(R.string.habits_section_caffeine),
             icon = Icons.Default.Coffee,
             iconColor = MaterialTheme.colorScheme.tertiary
         ) {
@@ -119,7 +121,7 @@ fun DailyLogScreen(
 
         // ---- Alcohol ----
         HabitSection(
-            title = "Alcohol",
+            title = stringResource(R.string.habits_section_alcohol),
             icon = Icons.Default.LocalBar,
             iconColor = MaterialTheme.colorScheme.secondary
         ) {
@@ -130,7 +132,7 @@ fun DailyLogScreen(
 
         // ---- Exercise ----
         HabitSection(
-            title = "Exercise",
+            title = stringResource(R.string.habits_section_exercise),
             icon = Icons.Default.DirectionsRun,
             iconColor = MaterialTheme.colorScheme.primary
         ) {
@@ -141,7 +143,7 @@ fun DailyLogScreen(
 
         // ---- Stress ----
         HabitSection(
-            title = "Stress",
+            title = stringResource(R.string.habits_section_stress),
             icon = Icons.Default.SentimentVeryDissatisfied,
             iconColor = MaterialTheme.colorScheme.error
         ) {
@@ -152,7 +154,7 @@ fun DailyLogScreen(
         if (showMedication) {
             Spacer(modifier = Modifier.height(12.dp))
             HabitSection(
-                title = "Medication",
+                title = stringResource(R.string.habits_section_medication),
                 icon = Icons.Default.Medication,
                 iconColor = MaterialTheme.colorScheme.primaryContainer
             ) {
@@ -160,7 +162,7 @@ fun DailyLogScreen(
                     onClick = onNavigateToMedication,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Open medication log →")
+                    Text(stringResource(R.string.habits_open_medication_log))
                 }
             }
         }
@@ -174,14 +176,14 @@ fun DailyLogScreen(
             onClick = onNavigateToCorrelations,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("View how habits affect your sleep →")
+            Text(stringResource(R.string.habits_view_how_habits_affect_your_sleep))
         }
 
         // ---- Today's entries ----
         if (todayLogs.isNotEmpty()) {
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                text = "Logged today",
+                text = stringResource(R.string.habits_logged_today),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground
@@ -308,7 +310,7 @@ private fun CaffeineLogForm(onLog: (HabitEntry.Caffeine) -> Unit) {
     var hour by rememberSaveable { mutableIntStateOf(8) }
     var minute by rememberSaveable { mutableIntStateOf(0) }
 
-    Text("Drink", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.habits_drink), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Spacer(modifier = Modifier.height(8.dp))
 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -319,13 +321,13 @@ private fun CaffeineLogForm(onLog: (HabitEntry.Caffeine) -> Unit) {
                     selectedSource = source
                     customMg = source.defaultMg
                 },
-                label = { Text("${source.displayName} (${source.defaultMg}mg)") }
+                label = { Text(stringResource(R.string.habits_caffeine_choice, source.displayName, source.defaultMg)) }
             )
         }
     }
 
     Spacer(modifier = Modifier.height(12.dp))
-    Text("Time", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.habits_time), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     TimeSliders(hour = hour, minute = minute, onHourChange = { hour = it }, onMinuteChange = { minute = it })
 
     Spacer(modifier = Modifier.height(16.dp))
@@ -341,7 +343,7 @@ private fun CaffeineLogForm(onLog: (HabitEntry.Caffeine) -> Unit) {
         },
         modifier = Modifier.fillMaxWidth()
     ) {
-        Text("Log ${selectedSource.displayName} (${customMg}mg)")
+        Text(stringResource(R.string.habits_caffeine_log, selectedSource.displayName, customMg.toString()))
     }
 }
 
@@ -355,7 +357,7 @@ private fun AlcoholLogForm(onLog: (HabitEntry.Alcohol) -> Unit) {
 
     Text("Units: ${"%.1f".format(units)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Text(
-        text = "1 unit is 10 ml of pure alcohol (a small wine or a single spirit)",
+        text = stringResource(R.string.habits_1_unit_is_10_ml_of_pure_alcohol_a_small_wine_or_a_single_spirit),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -367,7 +369,7 @@ private fun AlcoholLogForm(onLog: (HabitEntry.Alcohol) -> Unit) {
     )
 
     Spacer(modifier = Modifier.height(8.dp))
-    Text("Time", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.habits_time), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     TimeSliders(hour = hour, minute = minute, onHourChange = { hour = it }, onMinuteChange = { minute = it })
 
     Spacer(modifier = Modifier.height(16.dp))
@@ -392,7 +394,7 @@ private fun ExerciseLogForm(onLog: (HabitEntry.Exercise) -> Unit) {
     var hour by rememberSaveable { mutableIntStateOf(7) }
     var minute by rememberSaveable { mutableIntStateOf(0) }
 
-    Text("Activity", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.habits_activity), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Spacer(modifier = Modifier.height(8.dp))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         ExerciseType.entries.forEach { type ->
@@ -401,7 +403,7 @@ private fun ExerciseLogForm(onLog: (HabitEntry.Exercise) -> Unit) {
     }
 
     Spacer(modifier = Modifier.height(12.dp))
-    Text("Intensity", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.habits_intensity), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Spacer(modifier = Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ExerciseIntensity.entries.forEach { intensity ->
@@ -414,11 +416,11 @@ private fun ExerciseLogForm(onLog: (HabitEntry.Exercise) -> Unit) {
     }
 
     Spacer(modifier = Modifier.height(12.dp))
-    Text("Duration: ${duration.toInt()} min", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+    Text(stringResource(R.string.habits_exercise_duration, duration.toInt()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     Slider(value = duration, onValueChange = { duration = it }, valueRange = 5f..180f, steps = 34)
 
     Spacer(modifier = Modifier.height(8.dp))
-    Text("Time", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.habits_time), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     TimeSliders(hour = hour, minute = minute, onHourChange = { hour = it }, onMinuteChange = { minute = it })
 
     Spacer(modifier = Modifier.height(16.dp))
@@ -435,7 +437,7 @@ private fun ExerciseLogForm(onLog: (HabitEntry.Exercise) -> Unit) {
         },
         modifier = Modifier.fillMaxWidth()
     ) {
-        Text("Log ${duration.toInt()} min ${selectedType.displayName}")
+        Text(stringResource(R.string.habits_exercise_log, duration.toInt(), selectedType.displayName))
     }
 }
 
@@ -480,7 +482,7 @@ private fun StressLogForm(onLog: (HabitEntry.Stress) -> Unit) {
         onClick = { onLog(HabitEntry.Stress(level = stressLevel)) },
         modifier = Modifier.fillMaxWidth()
     ) {
-        Text("Log stress level $stressLevel")
+        Text(stringResource(R.string.habits_stress_log, stressLevel))
     }
 }
 
@@ -558,7 +560,7 @@ private fun LoggedEntryRow(log: HabitLog, onDelete: () -> Unit) {
             IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
                 Icon(
                     Icons.Default.Close,
-                    contentDescription = "Delete",
+                    contentDescription = stringResource(R.string.habits_delete),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp)
                 )

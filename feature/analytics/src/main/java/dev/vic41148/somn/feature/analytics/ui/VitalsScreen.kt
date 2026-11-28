@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.analytics.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.analytics.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -55,7 +57,7 @@ fun VitalsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Vitals") },
+                title = { Text(stringResource(R.string.analytics_vitals)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
@@ -73,7 +75,7 @@ fun VitalsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             when {
-                flags == null -> SleepCard(title = "The app reads your vitals") {
+                flags == null -> SleepCard(title = stringResource(R.string.analytics_section_vitals_loading)) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally
@@ -81,11 +83,9 @@ fun VitalsScreen(
                         CircularProgressIndicator()
                     }
                 }
-                flags!!.isEmpty() -> SleepCard(title = "No wearable data yet") {
+                flags!!.isEmpty() -> SleepCard(title = stringResource(R.string.analytics_section_no_wearable_data)) {
                     Text(
-                        text = "Connect a wearable in Settings through Health Connect. " +
-                            "Your resting heart rate, HRV, oxygen, and skin temperature " +
-                            "appear here against your own usual range.",
+                        text = stringResource(R.string.analytics_copy_connect_a_wearable_in_settings_through_health_connect_your_resting_heart_rate_hrv_oxygen_and_skin_temperature_appear_here_against_your_own_usual_range),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -93,16 +93,14 @@ fun VitalsScreen(
                     )
                 }
                 else -> {
-                    SleepCard(title = "Overnight vitals") {
+                    SleepCard(title = stringResource(R.string.analytics_section_overnight_vitals)) {
                         flags!!.forEach { flag ->
                             VitalRow(flag = flag)
                             Spacer(modifier = Modifier.height(4.dp))
                         }
                     }
                     Text(
-                        text = "Ranges are your own last 14 nights. They are not population " +
-                            "averages. A flag means you moved from your usual. " +
-                            "It does not mean that a number is wrong.",
+                        text = stringResource(R.string.analytics_copy_ranges_are_your_own_last_14_nights_they_are_not_population_averages_a_flag_means_you_moved_from_your_usual_it_does_not_mean_that_a_number_is_wrong),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

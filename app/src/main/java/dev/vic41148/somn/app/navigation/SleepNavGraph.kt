@@ -1,5 +1,7 @@
 package dev.vic41148.somn.app.navigation
 
+import androidx.annotation.StringRes
+import dev.vic41148.somn.app.R
 import androidx.activity.ComponentActivity
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
@@ -67,12 +69,12 @@ import dev.vic41148.somn.feature.winddown.ui.BreathingExerciseScreen
 import dev.vic41148.somn.feature.winddown.ui.CognitiveWindDownScreen
 import dev.vic41148.somn.feature.winddown.ui.WindDownToolkitScreen
 
-sealed class Screen(val route: String, val label: String, val icon: ImageVector) {
-    data object Home : Screen("home", "Home", Icons.Default.Nightlight)
-    data object Habits : Screen("habits", "Habits", Icons.Default.Spa)
-    data object History : Screen("history", "History", Icons.Default.BarChart)
-    data object Alarms : Screen("alarms", "Alarms", Icons.Default.AccessAlarm)
-    data object Settings : Screen("settings", "Settings", Icons.Default.Settings)
+sealed class Screen(val route: String, @StringRes val label: Int, val icon: ImageVector) {
+    data object Home : Screen("home", R.string.nav_home, Icons.Default.Nightlight)
+    data object Habits : Screen("habits", R.string.nav_habits, Icons.Default.Spa)
+    data object History : Screen("history", R.string.nav_history, Icons.Default.BarChart)
+    data object Alarms : Screen("alarms", R.string.nav_alarms, Icons.Default.AccessAlarm)
+    data object Settings : Screen("settings", R.string.nav_settings, Icons.Default.Settings)
 }
 
 private val bottomNavScreens = listOf(

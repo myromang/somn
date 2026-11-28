@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.habits.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.habits.R
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -67,10 +69,10 @@ fun CorrelationInsightsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Your Patterns") },
+                title = { Text(stringResource(R.string.habits_your_patterns)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.habits_back))
                     }
                 }
             )
@@ -85,7 +87,7 @@ fun CorrelationInsightsScreen(
     ) {
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "How your habits connect to your sleep",
+            text = stringResource(R.string.habits_how_your_habits_connect_to_your_sleep),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -320,7 +322,7 @@ private fun ShiftFlagCard(flag: ShiftFlag) {
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Text(
-                text = "Heads up",
+                text = stringResource(R.string.habits_heads_up),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onTertiaryContainer
@@ -360,7 +362,7 @@ private fun TagImpactCard(impact: TagImpact) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Tag · ${impact.tagName}",
+                    text = stringResource(R.string.habits_tag_name, impact.tagName),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -375,7 +377,7 @@ private fun TagImpactCard(impact: TagImpact) {
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "${impact.taggedAvgScore} tagged scores vs ${impact.untaggedAvgScore} untagged scores",
+                text = stringResource(R.string.habits_tag_score, impact.taggedAvgScore.toString(), impact.untaggedAvgScore.toString()),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -406,7 +408,7 @@ private fun InsufficientDataCard(label: String) {    Card(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "Log data for ${CorrelationUseCase.MIN_DATA_POINTS}+ nights",
+                    text = stringResource(R.string.habits_pattern_nights, CorrelationUseCase.MIN_DATA_POINTS),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                 )
@@ -417,7 +419,7 @@ private fun InsufficientDataCard(label: String) {    Card(
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .padding(horizontal = 8.dp, vertical = 4.dp)
             ) {
-                Text("No data", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.habits_no_data), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -447,14 +449,14 @@ private fun EmptyCorrelationsState() {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Not enough data yet",
+                text = stringResource(R.string.habits_not_enough_data_yet),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Log your habits for ${CorrelationUseCase.MIN_DATA_POINTS}+ nights to reveal your personal sleep patterns.",
+                text = stringResource(R.string.habits_pattern_nights_detail, CorrelationUseCase.MIN_DATA_POINTS),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center

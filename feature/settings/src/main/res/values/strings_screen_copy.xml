@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_copy_a_gentle_nudge_before_your_usual_bedtime_no_scores_no_streaks_and_never_while_rest_mode_is_on">A gentle nudge before your usual bedtime. No scores, no streaks, and never while Rest Mode is on.</string>
+    <string name="settings_copy_breathing_exercise_4_7_8">Breathing Exercise (4-7-8)</string>
+    <string name="settings_copy_clear_all_habit_logs">Clear all habit logs</string>
+    <string name="settings_copy_completed_sessions_older_than_90_days_will_be_permanently_deleted_with_their_audio_clips_epochs_and_vitals_this_cannot_be_undone">Completed sessions older than 90 days will be permanently deleted, with their audio clips, epochs and vitals. This cannot be undone.</string>
+    <string name="settings_copy_connect_health_connect">Connect Health Connect</string>
+    <string name="settings_copy_delete_all_recordings_now">Delete all recordings now</string>
+    <string name="settings_copy_delete_everything">Delete everything</string>
+    <string name="settings_copy_delete_sessions_older_than_90_days">Delete sessions older than 90 days</string>
+    <string name="settings_copy_downgrade">Downgrade</string>
+    <string name="settings_copy_download">Download</string>
+    <string name="settings_copy_download_remove">Download &amp; Remove</string>
+    <string name="settings_copy_every_caffeine_alcohol_exercise_stress_and_medication_entry_will_be_permanently_deleted_sleep_sessions_are_kept_this_cannot_be_undone">Every caffeine, alcohol, exercise, stress and medication entry will be permanently deleted. Sleep sessions are kept. This cannot be undone.</string>
+    <string name="settings_copy_every_sleep_session_habit_log_tag_recording_and_setting_on_this_device_will_be_permanently_deleted_somn_restarts_as_a_fresh_install_this_cannot_be_undone">Every sleep session, habit log, tag, recording, and setting on this device will be permanently deleted. Somn restarts as a fresh install. This cannot be undone.</string>
+    <string name="settings_copy_every_sleep_talk_audio_clip_on_this_device_will_be_permanently_deleted_your_sleep_history_and_the_events_themselves_are_kept_only_the_audio_goes_this_cannot_be_undone">Every sleep-talk audio clip on this device will be permanently deleted. Your sleep history and the events themselves are kept - only the audio goes. This cannot be undone.</string>
+    <string name="settings_copy_host_ip">Host / IP</string>
+    <string name="settings_copy_https_is_off_credentials_would_be_sent_unencrypted_and_the_connection_will_be_refused_by_android">HTTPS is off. Credentials would be sent unencrypted, and the connection will be refused by Android.</string>
+    <string name="settings_copy_leave_blank_to_keep_existing">Leave blank to keep existing</string>
+    <string name="settings_copy_loading_releases">Loading releases...</string>
+    <string name="settings_copy_menopause_check_in_10_questions_on_how_symptoms_have_bothered_you_the_last_2_weeks_with_an_honest_read_at_the_end">Menopause check-in: 10 questions on how symptoms have bothered you the last 2 weeks, with an honest read at the end.</string>
+    <string name="settings_copy_off_shows_just_your_sleep_times_and_stages_no_streak_no_rings_no_badges_for_nights_when_any_score_feels_like_pressure">Off shows just your sleep times and stages, no streak, no rings, no badges. For nights when any score feels like pressure.</string>
+    <string name="settings_copy_password">Password</string>
+    <string name="settings_copy_path">Path</string>
+    <string name="settings_copy_port">Port</string>
+    <string name="settings_copy_seasons_are_detected_from_your_timezone_if_the_app_labels_the_wrong_season_for_your_location_set_your_hemisphere_here">Seasons are detected from your timezone. If the app labels the wrong season for your location, set your hemisphere here.</string>
+    <string name="settings_copy_somn_keeps_the_last_few_crash_reports_on_this_device_only_copy_the_latest_one_to_attach_it_to_a_bug_report">Somn keeps the last few crash reports on this device only. Copy the latest one to attach it to a bug report.</string>
+    <string name="settings_copy_sonar_mode_keeps_the_microphone_on_all_night_it_records_snoring_sleep_talk_and_breathing_from_anyone_in_the_room_not_just_you_if_someone_shares_your_bed_or_bedroom_make_sure_they_know_recording_is_on_before_you_track">Sonar mode keeps the microphone on all night. It records snoring, sleep talk, and breathing, from anyone in the room, not just you. If someone shares your bed or bedroom, make sure they know recording is on before you track.</string>
+    <string name="settings_copy_sync_now">Sync Now</string>
+    <string name="settings_copy_system_touch_feedback_is_off_some_effects_may_be_muted_fix_in_phone_settings">System touch feedback is off - some effects may be muted. Fix in phone settings.</string>
+    <string name="settings_copy_tap_to_feel_it">Tap to feel it</string>
+    <string name="settings_copy_test_connection">Test Connection</string>
+    <string name="settings_copy_this_downloads_the_4_mb_yamnet_audio_model_once_over_the_internet_https_checksum_verified_open_source_apache_2_0_it_then_runs_entirely_on_device_audio_never_leaves_your_phone">This downloads the ~4 MB YAMNet audio model once over the internet (HTTPS, checksum-verified, open-source Apache-2.0). It then runs entirely on-device - audio never leaves your phone.</string>
+    <string name="settings_copy_updating_wipes_nothing_but_if_the_new_version_has_a_problem_you_ll_want_your_data_safe_before_you_tap_update_you_haven_t_configured_nas_sync_or_a_recovery_passphrase_yet_a_backup_will_still_be_created_automatically_either_way">Updating wipes nothing, but if the new version has a problem you\'ll want your data safe before you tap Update. You haven\'t configured NAS Sync or a recovery passphrase yet. A backup will still be created automatically either way.</string>
+    <string name="settings_copy_username">Username</string>
+    <string name="settings_copy_version_history">Version History</string>
+</resources>

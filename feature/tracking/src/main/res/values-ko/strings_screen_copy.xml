@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_copy_no_alarm_set_a_smart_window_wakes_you_at_the_lightest_moment_not_mid_deep_sleep">설정된 알람이 없습니다. 스마트 알람을 설정하면 지정한 시간 범위에서 얕게 잠들었을 때 깨워 줍니다.</string>
+    <string name="tracking_copy_screens_off_lights_low_a_short_wind_down_now_makes_sleep_come_easier_than_scrolling_until_you_feel_tired">화면을 끄고 조명을 낮추세요. 졸릴 때까지 휴대전화를 보는 대신 잠시 마음을 가라앉히면 잠드는 데 도움이 됩니다.</string>
+    <string name="tracking_copy_this_session_ran_well_beyond_your_target_sleep_duration_oversleeping_can_leave_you_groggy_consider_a_consistent_wake_time_even_on_rest_days">이번 수면은 목표 시간보다 훨씬 길었습니다. 너무 오래 자면 몸이 무겁고 개운하지 않을 수 있습니다. 쉬는 날에도 일정한 시각에 일어나 보세요.</string>
+</resources>

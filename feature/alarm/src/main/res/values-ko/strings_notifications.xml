@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_alarm">알람</string>
+    <string name="channel_alarm_description">알람 알림</string>
+    <string name="alarm_wake_message">일어날 시간이에요!</string>
+</resources>

@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.alarm.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.alarm.R
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -68,10 +70,10 @@ fun AlarmHistoryScreen(
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets(0, 0, 0, 0),
-                title = { Text("Alarm History") },
+                title = { Text(stringResource(R.string.alarm_alarm_history_label)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.alarm_back))
                     }
                 },
                 actions = {
@@ -79,7 +81,7 @@ fun AlarmHistoryScreen(
                         TextButton(
                             onClick = { viewModel.clearHistory() }
                         ) {
-                            Text("Clear")
+                            Text(stringResource(R.string.alarm_clear))
                         }
                     }
                 }
@@ -102,14 +104,14 @@ fun AlarmHistoryScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "No alarm events yet",
+                        text = stringResource(R.string.alarm_no_alarm_events_yet),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Alarms that ring, get snoozed, dismissed, or missed appear here.",
+                        text = stringResource(R.string.alarm_alarms_that_ring_get_snoozed_dismissed_or_missed_appear_here),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -188,7 +190,7 @@ private fun SummaryCard(missedThisWeek: Int) {
                         MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "A missed alarm never got a wake confirmation.",
+                    text = stringResource(R.string.alarm_a_missed_alarm_never_got_a_wake_confirmation),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

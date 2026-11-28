@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_adhd_cooldown">ADHD Cooldown</string>
+    <string name="settings_auto_backup_runs_on_alarm_dismiss">Auto-backup runs on alarm dismiss</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_back_up_your_data_first">Back up your data first</string>
+    <string name="settings_backing_up_your_data_first">Backing up your data first...</string>
+    <string name="settings_backup_directory">Backup Directory</string>
+    <string name="settings_backup_now">Backup Now</string>
+    <string name="settings_backup_then_update">Backup then Update</string>
+    <string name="settings_cancel">Cancel</string>
+    <string name="settings_clear_search">Clear search</string>
+    <string name="settings_cognitive_dump">Cognitive Dump</string>
+    <string name="settings_continue_anyway">Continue Anyway</string>
+    <string name="settings_copy_latest_crash_report">Copy latest crash report</string>
+    <string name="settings_crash_log">Crash log</string>
+    <string name="settings_data_export_backup">Data Export &amp; Backup</string>
+    <string name="settings_delete">Delete</string>
+    <string name="settings_downloading_verifying">Downloading + verifying...</string>
+    <string name="settings_export_all_data_csv">Export All Data (CSV)</string>
+    <string name="settings_export_all_data_json_csv_zip">Export All Data (JSON + CSV, .zip)</string>
+    <string name="settings_export_latest_crash_report">Export latest crash report</string>
+    <string name="settings_got_it">Got it</string>
+    <string name="settings_how_much_did_each_symptom_bother_you_in_the_last_2_weeks">How much did each symptom bother you in the last 2 weeks?</string>
+    <string name="settings_i_saved_it">I saved it</string>
+    <string name="settings_import_from_sleep_as_android">Import from Sleep as Android</string>
+    <string name="settings_intensity">Intensity</string>
+    <string name="settings_menopause_check_in">Menopause check-in</string>
+    <string name="settings_not_now">Not now</string>
+    <string name="settings_open_source_licenses">Open source licenses</string>
+    <string name="settings_others_in_the_room_can_be_heard_too">Others in the room can be heard too</string>
+    <string name="settings_recovery_key">Recovery key</string>
+    <string name="settings_replace">Replace</string>
+    <string name="settings_replace_recovery_key">Replace recovery key?</string>
+    <string name="settings_restore">Restore</string>
+    <string name="settings_restore_database">Restore database?</string>
+    <string name="settings_restore_from_backup_file">Restore From Backup File</string>
+    <string name="settings_restore_is_complete_close_somn_fully_reopen_somn_to_load_the_restored_data">Restore is complete. Close Somn fully. Reopen Somn to load the restored data.</string>
+    <string name="settings_retry">Retry</string>
+    <string name="settings_save_check_in">Save check-in</string>
+    <string name="settings_save_your_recovery_key">Save your recovery key</string>
+    <string name="settings_search_settings">Search settings</string>
+    <string name="settings_select_sleep_export_csv">Select sleep-export.csv</string>
+    <string name="settings_set_up_backup">Set Up Backup</string>
+    <string name="settings_somn_logo">Somn logo</string>
+</resources>

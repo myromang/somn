@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analytics_agreement">결과 일치 여부: %1$s</string>
+    <string name="analytics_chronotype_base">설문 결과: %1$s</string>
+    <string name="analytics_current_season">현재 계절: %1$s</string>
+    <string name="analytics_history_duration_efficiency">%1$d시간 %2$d분 · 효율 %3$d%%</string>
+    <string name="analytics_history_sessions">수면 기록(%1$d개)</string>
+    <string name="analytics_midpoint_difference">차이: %1$d분</string>
+    <string name="analytics_natural_midpoint">자연스러운 수면 중간 시각: %1$s</string>
+    <string name="analytics_recording_duration_intensity">%1$s초 · %2$s dB</string>
+    <string name="analytics_recording_event_time">%2$s · %1$s</string>
+    <string name="analytics_recording_export">%1$s 녹음 내보내기</string>
+    <string name="analytics_recording_play">%1$s 녹음 재생</string>
+    <string name="analytics_risk_level">위험 수준: %1$s</string>
+    <string name="analytics_season_trend">추이: %1$s</string>
+</resources>

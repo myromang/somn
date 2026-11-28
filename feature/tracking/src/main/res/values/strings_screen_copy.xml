@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_copy_no_alarm_set_a_smart_window_wakes_you_at_the_lightest_moment_not_mid_deep_sleep">No alarm set. A smart window wakes you at the lightest moment, not mid-deep-sleep.</string>
+    <string name="tracking_copy_screens_off_lights_low_a_short_wind_down_now_makes_sleep_come_easier_than_scrolling_until_you_feel_tired">Screens off, lights low. A short wind-down now makes sleep come easier than scrolling until you feel tired.</string>
+    <string name="tracking_copy_this_session_ran_well_beyond_your_target_sleep_duration_oversleeping_can_leave_you_groggy_consider_a_consistent_wake_time_even_on_rest_days">This session ran well beyond your target sleep duration. Oversleeping can leave you groggy. Consider a consistent wake time even on rest days.</string>
+</resources>

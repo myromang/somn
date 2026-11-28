@@ -1,5 +1,6 @@
 package dev.vic41148.somn.core.data.update
 
+import dev.vic41148.somn.core.data.BuildConfig
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.vic41148.somn.core.data.util.Checksum
@@ -290,9 +291,9 @@ class UpdateRepository @Inject constructor(
 }
 
 object UpdateConfig {
-    const val repoOwner = "Vic-41148"
-    const val repoName = "somn"
-    const val apiBase = "https://api.github.com/repos/$repoOwner/$repoName"
+    val repoOwner = BuildConfig.UPDATE_REPOSITORY.substringBefore('/')
+    val repoName = BuildConfig.UPDATE_REPOSITORY.substringAfter('/')
+    val apiBase = "https://api.github.com/repos/$repoOwner/$repoName"
 }
 
 open class UpdateException(message: String, cause: Throwable? = null) : IOException(message, cause)

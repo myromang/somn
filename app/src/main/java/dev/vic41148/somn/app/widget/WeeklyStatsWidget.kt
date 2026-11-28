@@ -87,14 +87,14 @@ class WeeklyStatsWidget : AppWidgetProvider() {
                     )
                     views.setTextViewText(
                         R.id.widget_weekly_avg,
-                        "${DailyStatsWidget.formatDuration(avgMinutes)} avg"
+                        context.getString(R.string.widget_duration_average, DailyStatsWidget.formatDuration(context, avgMinutes))
                     )
                     val nights = sessions.size
                     views.setTextViewText(
                         R.id.widget_weekly_nights,
-                        "$nights night${if (nights == 1) "" else "s"} tracked"
+                        context.resources.getQuantityString(R.plurals.widget_nights_tracked, nights, nights)
                     )
-                    views.setTextViewText(R.id.widget_weekly_best, "Best $best")
+                    views.setTextViewText(R.id.widget_weekly_best, context.getString(R.string.widget_best_score, best))
                 } else {
                     views.setTextViewText(R.id.widget_weekly_score, "--")
                     views.setTextViewText(

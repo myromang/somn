@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.analytics.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.analytics.R
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
@@ -159,7 +161,7 @@ fun HistoryScreen(
                         IconButton(onClick = { viewModel.clearBulkSelection() }) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Clear"
+                                contentDescription = stringResource(R.string.analytics_clear)
                             )
                         }
                     }
@@ -174,20 +176,20 @@ fun HistoryScreen(
                         IconButton(onClick = { viewModel.deleteSelectedSessions() }) {
                             Icon(
                                 imageVector = Icons.Default.Delete,
-                                contentDescription = "Delete"
+                                contentDescription = stringResource(R.string.analytics_delete)
                             )
                         }
                         IconButton(onClick = { launcher.launch(null) }) {
                             Icon(
                                 imageVector = Icons.Default.FileDownload,
-                                contentDescription = "Export"
+                                contentDescription = stringResource(R.string.analytics_export)
                             )
                         }
                     } else {
                         IconButton(onClick = onAddManualSession) {
                             Icon(
                                 imageVector = Icons.Default.Add,
-                                contentDescription = "Add a manual entry"
+                                contentDescription = stringResource(R.string.analytics_add_a_manual_entry)
                             )
                         }
                     }
@@ -220,7 +222,7 @@ fun HistoryScreen(
             if (allSessions.isNotEmpty()) {
                 item {
                     dev.vic41148.somn.core.ui.components.ExpandablePickerCard(
-                        title = "Filter by the session type",
+                        title = stringResource(R.string.analytics_section_filter_session_type),
                         icon = Icons.Default.FilterList,
                         iconColor = MaterialTheme.colorScheme.primary,
                         options = listOf("All Sessions") +
@@ -291,7 +293,7 @@ fun HistoryScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Sessions (${sessions.size})",
+                            text = stringResource(R.string.analytics_history_sessions, sessions.size),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground,
@@ -327,7 +329,7 @@ fun HistoryScreen(
                         onClick = onNavigateToTrends,
                         modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
                     ) {
-                        Text("View Trends")
+                        Text(stringResource(R.string.analytics_view_trends))
                     }
                 }
                 item {
@@ -335,7 +337,7 @@ fun HistoryScreen(
                         onClick = onNavigateToCircadian,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     ) {
-                        Text("View Circadian Insights")
+                        Text(stringResource(R.string.analytics_view_circadian_insights))
                     }
                 }
                 item {
@@ -343,7 +345,7 @@ fun HistoryScreen(
                         onClick = onNavigateToVitals,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     ) {
-                        Text("View Vitals")
+                        Text(stringResource(R.string.analytics_view_vitals))
                     }
                 }
                 item {
@@ -351,7 +353,7 @@ fun HistoryScreen(
                         onClick = onNavigateToReports,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp)
                     ) {
-                        Text("View Reports")
+                        Text(stringResource(R.string.analytics_view_reports))
                     }
                 }
                 // The floating dock overlays content (no Scaffold slot), trailing
@@ -522,7 +524,7 @@ private fun SessionRow(
                 val hours = session.sleepDurationMinutes / 60
                 val mins = session.sleepDurationMinutes % 60
                 Text(
-                    text = "${hours}h ${mins}m • ${session.sleepEfficiency.toInt()}% efficiency",
+                    text = stringResource(R.string.analytics_history_duration_efficiency, hours, mins, session.sleepEfficiency.toInt()),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.analytics.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.analytics.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -65,10 +67,10 @@ fun CircadianInsightsScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text("Circadian Insights") },
+                title = { Text(stringResource(R.string.analytics_circadian_insights)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.analytics_back))
                     }
                 }
             )
@@ -83,7 +85,7 @@ fun CircadianInsightsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             if (isLoading && chronotype == null && socialJetLag == null && seasonalAnalysis == null) {
-                SleepCard(title = "The app reads your rhythm") {
+                SleepCard(title = stringResource(R.string.analytics_section_rhythm_loading)) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally
@@ -91,7 +93,7 @@ fun CircadianInsightsScreen(
                         CircularProgressIndicator()
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "The app reviews your recent nights.",
+                            text = stringResource(R.string.analytics_the_app_reviews_your_recent_nights),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -103,10 +105,9 @@ fun CircadianInsightsScreen(
             if (lag != null) SocialJetLagCard(lag) else SocialJetLagPendingCard()
             seasonalAnalysis?.let { SeasonalAnalysisCard(it) }
             if (!isLoading && chronotype == null && socialJetLag == null && seasonalAnalysis == null) {
-                SleepCard(title = "Not enough nights yet") {
+                SleepCard(title = stringResource(R.string.analytics_section_not_enough_nights)) {
                     Text(
-                        text = "Track a few more nights. Include at least one weekend night. " +
-                            "Your chronotype, social jet lag, and seasonal patterns appear here.",
+                        text = stringResource(R.string.analytics_copy_track_a_few_more_nights_include_at_least_one_weekend_night_your_chronotype_social_jet_lag_and_seasonal_patterns_appear_here),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -120,17 +121,17 @@ fun CircadianInsightsScreen(
 
 @Composable
 fun ChronotypeCard(assessment: ChronotypeAssessment) {
-    SleepCard(title = "Chronotype") {
-            Text("Base: ${assessment.questionnaireBased.displayName}", style = MaterialTheme.typography.bodyLarge)
+    SleepCard(title = stringResource(R.string.analytics_section_chronotype)) {
+            Text(stringResource(R.string.analytics_chronotype_base, assessment.questionnaireBased.displayName), style = MaterialTheme.typography.bodyLarge)
 
             Spacer(modifier = Modifier.height(8.dp))
             if (assessment.confidence != AssessmentConfidence.INSUFFICIENT) {
                 Text("Data-Driven: ${assessment.dataDriven?.displayName ?: "Unknown"}")
                 assessment.dataDrivenMidpoint?.let {
-                    Text("Natural Midpoint: $it")
+                    Text(stringResource(R.string.analytics_natural_midpoint, it))
                 }
                 Text("Confidence: ${assessment.confidence.displayName} (${assessment.alarmFreeNightsUsed} nights)")
-                Text("Agreement: ${assessment.agreementStatus.displayName}")
+                Text(stringResource(R.string.analytics_agreement, assessment.agreementStatus.displayName))
             } else {
                 val progress = (assessment.alarmFreeNightsUsed.toFloat() /
                     ChronotypeAssessment.MIN_ALARM_FREE_NIGHTS).coerceIn(0f, 1f)
@@ -150,18 +151,18 @@ fun ChronotypeCard(assessment: ChronotypeAssessment) {
 
 @Composable
 fun SocialJetLagCard(lag: SocialJetLag) {
-    SleepCard(title = "Social Jet Lag") {
+    SleepCard(title = stringResource(R.string.analytics_section_social_jet_lag)) {
             Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                Text("Weekday Midpoint:")
+                Text(stringResource(R.string.analytics_weekday_midpoint))
                 Text("${lag.weekdayMidpoint}")
             }
             Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                Text("Weekend Midpoint:")
+                Text(stringResource(R.string.analytics_weekend_midpoint))
                 Text("${lag.weekendMidpoint}")
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Difference: ${lag.jetLagMinutes} minutes", fontWeight = FontWeight.Bold)
-            Text("Risk Level: ${lag.riskLevel.displayName}")
+            Text(stringResource(R.string.analytics_midpoint_difference, lag.jetLagMinutes), fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.analytics_risk_level, lag.riskLevel.displayName))
             Spacer(modifier = Modifier.height(8.dp))
             Text(lag.insight, style = MaterialTheme.typography.bodyMedium)
     }
@@ -170,10 +171,9 @@ fun SocialJetLagCard(lag: SocialJetLag) {
 /** Shown instead of nothing when there is no weekday+weekend data yet to compute the lag. */
 @Composable
 private fun SocialJetLagPendingCard() {
-    SleepCard(title = "Social Jet Lag") {
+    SleepCard(title = stringResource(R.string.analytics_section_social_jet_lag)) {
         Text(
-            text = "The app needs nights on weekdays and weekends to compare your midpoints. " +
-                "Weekend tracking fills this gap.",
+            text = stringResource(R.string.analytics_copy_the_app_needs_nights_on_weekdays_and_weekends_to_compare_your_midpoints_weekend_tracking_fills_this_gap),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -182,13 +182,13 @@ private fun SocialJetLagPendingCard() {
 
 @Composable
 fun SeasonalAnalysisCard(analysis: SeasonalAnalysis) {
-    SleepCard(title = "Seasonal Trends") {
-            Text("Current Season: ${analysis.currentSeason.displayName}")
+    SleepCard(title = stringResource(R.string.analytics_section_seasonal_trends)) {
+            Text(stringResource(R.string.analytics_current_season, analysis.currentSeason.displayName))
             Spacer(modifier = Modifier.height(8.dp))
 
             if (analysis.hasMultiSeasonData) {
                 analysis.currentTrend?.let { trend ->
-                    Text("Trend: ${trend.type.displayName}", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.analytics_season_trend, trend.type.displayName), fontWeight = FontWeight.Bold)
                     Text(trend.insight, style = MaterialTheme.typography.bodyMedium)
                 }
             } else {

@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.alarm.captcha.tasks
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.alarm.R
 import android.content.Context
 import android.nfc.NfcAdapter
 import androidx.compose.foundation.layout.*
@@ -48,13 +50,13 @@ class NFCCaptchaTask : CaptchaTask {
             )
             Spacer(modifier = Modifier.height(32.dp))
             Text(
-                text = "Tap your NFC tag to dismiss the alarm",
+                text = stringResource(R.string.alarm_tap_your_nfc_tag_to_dismiss_the_alarm),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Place the back of your phone against the tag.",
+                text = stringResource(R.string.alarm_place_the_back_of_your_phone_against_the_tag),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

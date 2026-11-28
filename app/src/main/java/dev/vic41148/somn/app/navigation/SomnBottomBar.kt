@@ -3,6 +3,8 @@ package dev.vic41148.somn.app.navigation
 // Gradle: androidx.graphics:graphics-shapes:1.0.1
 //         implementation("androidx.graphics:graphics-shapes:1.0.1")
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.app.R
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -220,6 +222,8 @@ fun SomnBottomBar(
                 },
         ) {
             screens.forEachIndexed { index, screen ->
+                val label = stringResource(screen.label)
+                val selectLabel = stringResource(R.string.nav_select, label)
                 val isSelected = index == selectedIndex
                 val isRider = index == bubbleRider
                 val tint by animateColorAsState(
@@ -237,10 +241,10 @@ fun SomnBottomBar(
                         .weight(1f)
                         .fillMaxSize()
                         .semantics(mergeDescendants = true) {
-                            contentDescription = screen.label
+                            contentDescription = label
                             role = Role.Tab
                             selected = isSelected
-                            onClick(label = "Select ${screen.label}") {
+                            onClick(label = selectLabel) {
                                 onSelect(screen)
                                 true
                             }
@@ -260,7 +264,7 @@ fun SomnBottomBar(
                             tint = tint,
                             modifier = Modifier.size(iconSizeAnim),
                         )
-                        Text(text = screen.label, fontSize = 11.sp, color = tint)
+                        Text(text = label, fontSize = 11.sp, color = tint)
                     }
                 }
             }

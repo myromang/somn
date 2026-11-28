@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_downgrade_confirmation">Somn %1$s 버전으로 되돌릴까요?</string>
+    <string name="settings_installed_version">설치된 버전: Somn %1$s</string>
+    <string name="settings_model_download_failure">모델 다운로드 실패: %1$s</string>
+</resources>

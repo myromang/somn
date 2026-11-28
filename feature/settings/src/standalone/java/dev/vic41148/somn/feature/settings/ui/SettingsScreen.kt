@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.settings.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.settings.R
 import android.Manifest
 import android.content.pm.PackageManager
 import android.provider.Settings
@@ -161,27 +163,27 @@ fun SettingsScreen(
     val searchTrimmed = searchQuery.trim()
     fun settingMatches(vararg haystacks: String): Boolean =
         searchTrimmed.isBlank() || haystacks.any { it.contains(searchTrimmed, ignoreCase = true) }
-    val showUpdates = settingMatches("Updates", "update", "upgrade", "OTA", "new version", "download", "check")
-    val showSleepTarget = settingMatches("Sleep Target", "target", "goal", "hours", "bedtime")
-    val showRecovery = settingMatches("Recovery", "rest mode", "sick", "injured", "streak", "baseline")
-    val showCycle = settingMatches("Cycle & hormones", "cycle", "hormone", "menopause", "period", "check-in", "symptom")
-    val showHaptics = settingMatches("Haptics", "haptic", "vibration", "vibrate", "feedback", "intensity", "tap")
-    val showAbout = settingMatches("About", "about", "app lock", "lock", "biometric", "PIN", "license", "open source", "version")
-    val showAppearance = settingMatches("Appearance", "appearance", "theme", "dark", "light", "wallpaper", "dynamic color", "morning ready")
-    val showWakeVerify = settingMatches("Wake-Up Verification", "wake", "verification", "awake", "confirm", "alarm")
-    val showSnore = settingMatches("Anti-Snore Nudge", "snore", "snoring", "nudge", "vibrate")
-    val showSleepTalk = settingMatches("Sleep-Talk Recordings", "sleep talk", "recording", "microphone", "audio", "clip", "retention", "delete")
-    val showDeleteData = settingMatches("Delete Data", "delete", "erase", "wipe", "purge", "reset", "remove")
-    val showSensor = settingMatches("Sensor Mode", "sensor", "accelerometer", "sonar", "tracking mode", "contactless", "pets", "nightstand")
-    val showBattery = settingMatches("Battery Threshold", "battery", "threshold", "standby", "percent", "level")
-    val showOversleep = settingMatches("Oversleep Threshold", "oversleep", "target", "late", "past")
-    val showSeasonal = settingMatches("Seasonal Analysis", "seasonal", "season", "timezone", "hemisphere", "winter", "summer")
-    val showCaptcha = settingMatches("Alarm CAPTCHA", "captcha", "alarm", "dismiss", "task", "QR", "math", "camera")
-    val showExport = settingMatches("Data Export & Backup", "export", "backup", "restore", "import", "CSV", "JSON", "recovery key")
-    val showNas = settingMatches("NAS Sync", "NAS", "sync", "WebDAV", "server", "host", "self-hosted", "upload", "HTTPS", "password")
+    val showUpdates = settingMatches(context.getString(R.string.settings_updates), "Updates", "update", "upgrade", "OTA", "new version", "download", "check")
+    val showSleepTarget = settingMatches(context.getString(R.string.settings_sleep_target), "Sleep Target", "target", "goal", "hours", "bedtime")
+    val showRecovery = settingMatches(context.getString(R.string.settings_recovery), "Recovery", "rest mode", "sick", "injured", "streak", "baseline")
+    val showCycle = settingMatches(context.getString(R.string.settings_cycle_hormones), "Cycle & hormones", "cycle", "hormone", "menopause", "period", "check-in", "symptom")
+    val showHaptics = settingMatches(context.getString(R.string.settings_haptics), "Haptics", "haptic", "vibration", "vibrate", "feedback", "intensity", "tap")
+    val showAbout = settingMatches(context.getString(R.string.settings_about), "About", "about", "app lock", "lock", "biometric", "PIN", "license", "open source", "version")
+    val showAppearance = settingMatches(context.getString(R.string.settings_appearance), "Appearance", "appearance", "theme", "dark", "light", "wallpaper", "dynamic color", "morning ready")
+    val showWakeVerify = settingMatches(context.getString(R.string.settings_wake_up_verification), "Wake-Up Verification", "wake", "verification", "awake", "confirm", "alarm")
+    val showSnore = settingMatches(context.getString(R.string.settings_anti_snore_nudge), "Anti-Snore Nudge", "snore", "snoring", "nudge", "vibrate")
+    val showSleepTalk = settingMatches(context.getString(R.string.settings_sleep_talk_recordings), "Sleep-Talk Recordings", "sleep talk", "recording", "microphone", "audio", "clip", "retention", "delete")
+    val showDeleteData = settingMatches(context.getString(R.string.settings_delete_data), "Delete Data", "delete", "erase", "wipe", "purge", "reset", "remove")
+    val showSensor = settingMatches(context.getString(R.string.settings_sensor_mode), "Sensor Mode", "sensor", "accelerometer", "sonar", "tracking mode", "contactless", "pets", "nightstand")
+    val showBattery = settingMatches(context.getString(R.string.settings_battery_threshold), "Battery Threshold", "battery", "threshold", "standby", "percent", "level")
+    val showOversleep = settingMatches(context.getString(R.string.settings_oversleep_threshold), "Oversleep Threshold", "oversleep", "target", "late", "past")
+    val showSeasonal = settingMatches(context.getString(R.string.settings_seasonal_analysis), "Seasonal Analysis", "seasonal", "season", "timezone", "hemisphere", "winter", "summer")
+    val showCaptcha = settingMatches(context.getString(R.string.settings_alarm_captcha), "Alarm CAPTCHA", "captcha", "alarm", "dismiss", "task", "QR", "math", "camera")
+    val showExport = settingMatches(context.getString(R.string.settings_data_export_backup), "Data Export & Backup", "export", "backup", "restore", "import", "CSV", "JSON", "recovery key")
+    val showNas = settingMatches(context.getString(R.string.settings_nas_sync_self_hosted), "NAS Sync", "NAS", "sync", "WebDAV", "server", "host", "self-hosted", "upload", "HTTPS", "password")
     val showHealth = settingMatches("Health Connect", "health", "connect", "sync", "share")
-    val showExperimental = settingMatches("Experimental", "experimental", "beta", "YAMNet", "ML", "model", "audio classification", "download")
-    val showWindDown = settingMatches("Wind-Down Toolkit", "wind down", "wind-down", "toolkit", "breathing", "relax", "cognitive", "ADHD", "cooldown")
+    val showExperimental = settingMatches(context.getString(R.string.settings_experimental), "Experimental", "experimental", "beta", "YAMNet", "ML", "model", "audio classification", "download")
+    val showWindDown = settingMatches(context.getString(R.string.settings_wind_down_toolkit), "Wind-Down Toolkit", "wind down", "wind-down", "toolkit", "breathing", "relax", "cognitive", "ADHD", "cooldown")
     val anySectionVisible = showUpdates || showSleepTarget || showRecovery || showCycle ||
         showHaptics || showAbout || showAppearance || showWakeVerify || showSnore ||
         showSleepTalk || showDeleteData || showSensor || showBattery || showOversleep ||
@@ -197,7 +199,7 @@ fun SettingsScreen(
     ) {
         item {
             Text(
-                text = "Settings",
+                text = stringResource(R.string.settings_settings),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -211,12 +213,12 @@ fun SettingsScreen(
                 onValueChange = { searchQuery = it },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
-                placeholder = { Text("Search settings") },
-                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = "Search settings") },
+                placeholder = { Text(stringResource(R.string.settings_search_settings)) },
+                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.settings_search_settings)) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Filled.Close, contentDescription = "Clear search")
+                            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.settings_clear_search))
                         }
                     }
                 },
@@ -227,10 +229,10 @@ fun SettingsScreen(
         }
         // Sleep
         if (showSleepTarget || showOversleep || showSeasonal || showWindDown) item {
-            SettingCategory(title = "Sleep", forceExpand = searchQuery.isNotBlank()) {
+            SettingCategory(title = stringResource(R.string.settings_sleep), forceExpand = searchQuery.isNotBlank()) {
 
             // Sleep Target
-            if (showSleepTarget) SettingSection(title = "Sleep Target") {
+            if (showSleepTarget) SettingSection(title = stringResource(R.string.settings_sleep_target)) {
                     SliderWithValueLabel(
                         value = settings.targetSleepHours,
                         onValueChange = { viewModel.updateSleepTarget(it) },
@@ -245,7 +247,7 @@ fun SettingsScreen(
         
 
             // Oversleep Threshold (SESS-03)
-            if (showOversleep) SettingSection(title = "Oversleep Threshold") {
+            if (showOversleep) SettingSection(title = stringResource(R.string.settings_oversleep_threshold)) {
                     val hours = settings.oversleepThresholdMinutes / 60
                     val mins = settings.oversleepThresholdMinutes % 60
                     Text(
@@ -254,7 +256,7 @@ fun SettingsScreen(
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "Flag a session as oversleep once it runs this far beyond your target sleep hours.",
+                        text = stringResource(R.string.settings_flag_a_session_as_oversleep_once_it_runs_this_far_beyond_your_target_sleep_hours),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -278,10 +280,9 @@ fun SettingsScreen(
             // Seasonal Analysis - hemisphere override for the seasons used in circadian insights.
             // The default AUTO uses the device-timezone heuristic, travelers near the equator or on
             // the wrong side of a timezone boundary can pin the correct hemisphere here.
-            if (showSeasonal) SettingSection(title = "Seasonal Analysis") {
+            if (showSeasonal) SettingSection(title = stringResource(R.string.settings_seasonal_analysis)) {
                     Text(
-                        text = "Seasons are detected from your timezone. If the app labels the wrong " +
-                            "season for your location, set your hemisphere here.",
+                        text = stringResource(R.string.settings_copy_seasons_are_detected_from_your_timezone_if_the_app_labels_the_wrong_season_for_your_location_set_your_hemisphere_here),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -313,26 +314,26 @@ fun SettingsScreen(
         
 
             // Wind-Down Toolkit
-            if (showWindDown) SettingSection(title = "Wind-Down Toolkit") {
+            if (showWindDown) SettingSection(title = stringResource(R.string.settings_wind_down_toolkit)) {
                     Button(
                         onClick = onNavigateToBreathing,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Breathing Exercise (4-7-8)")
+                        Text(stringResource(R.string.settings_copy_breathing_exercise_4_7_8))
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Button(
                         onClick = onNavigateToCognitiveWindDown,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Cognitive Dump")
+                        Text(stringResource(R.string.settings_cognitive_dump))
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Button(
                         onClick = onNavigateToADHDCooldown,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("ADHD Cooldown")
+                        Text(stringResource(R.string.settings_adhd_cooldown))
                     }
                 }
             }
@@ -340,10 +341,10 @@ fun SettingsScreen(
 
         // Tracking
         if (showSensor || showBattery || showRecovery || showSnore || showSleepTalk) item {
-            SettingCategory(title = "Tracking", forceExpand = searchQuery.isNotBlank()) {
+            SettingCategory(title = stringResource(R.string.settings_tracking), forceExpand = searchQuery.isNotBlank()) {
 
             // Tracking (sensor selection + standby control)
-            if (showSensor) SettingSection(title = "Sensor Mode") {
+            if (showSensor) SettingSection(title = stringResource(R.string.settings_sensor_mode)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
@@ -361,7 +362,7 @@ fun SettingsScreen(
                                 ButtonDefaults.outlinedButtonColors()
                         ) {
                             Text(
-                                "Accelerometer",
+                                stringResource(R.string.settings_accelerometer),
                                 style = MaterialTheme.typography.labelLarge,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -383,7 +384,7 @@ fun SettingsScreen(
                                 ButtonDefaults.outlinedButtonColors()
                         ) {
                             Text(
-                                "Sonar (Beta)",
+                                stringResource(R.string.settings_sonar_beta),
                                 style = MaterialTheme.typography.labelLarge,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -393,20 +394,18 @@ fun SettingsScreen(
                     Spacer(modifier = Modifier.height(8.dp))
                     if (settings.trackingMode == TrackingMode.ACCELEROMETER) {
                         Text(
-                            text = "Accelerometer - phone on the bed, low battery usage.",
+                            text = stringResource(R.string.settings_accelerometer_phone_on_the_bed_low_battery_usage),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     } else {
                         Text(
-                            text = "Sonar (Beta) - contactless, phone on nightstand. "
-                                + "Uses speaker + mic continuously. Significantly higher battery drain.",
+                            text = stringResource(R.string.settings_sonar_beta_contactless_phone_on_nightstand_uses_speaker_mic_continuously_significantly_higher_battery_drain),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error
                         )
                         Text(
-                            text = "Pets and partners moving may affect accuracy. "
-                                + "Test on a physical device only.",
+                            text = stringResource(R.string.settings_pets_and_partners_moving_may_affect_accuracy_test_on_a_physical_device_only),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -418,7 +417,7 @@ fun SettingsScreen(
                     HorizontalDivider()
                     Spacer(modifier = Modifier.height(4.dp))
                     SettingToggle(
-                        title = "Auto Do Not Disturb",
+                        title = stringResource(R.string.settings_auto_do_not_disturb),
                         checked = settings.dndEnabled,
                         onCheckedChange = { viewModel.updateDndEnabled(it) }
                     )
@@ -426,14 +425,14 @@ fun SettingsScreen(
 
 
             // Battery Threshold
-            if (showBattery) SettingSection(title = "Battery Threshold") {
+            if (showBattery) SettingSection(title = stringResource(R.string.settings_battery_threshold)) {
                     Text(
                         text = "${settings.batteryThreshold}%",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "Tracking enters standby mode below this level.",
+                        text = stringResource(R.string.settings_tracking_enters_standby_mode_below_this_level),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -453,9 +452,9 @@ fun SettingsScreen(
 
             // R2 Rest Mode, sick/injured nights stop counting: streak freezes, sick
             // nights leave baselines and correlations, Outlook switches to recovery copy.
-            if (showRecovery) SettingSection(title = "Recovery") {
+            if (showRecovery) SettingSection(title = stringResource(R.string.settings_recovery)) {
                     SettingToggle(
-                        title = "Rest Mode",
+                        title = stringResource(R.string.settings_rest_mode),
                         checked = settings.restModeSince != null,
                         onCheckedChange = { viewModel.setRestMode(it) }
                     )
@@ -473,26 +472,24 @@ fun SettingsScreen(
                     // Spec §6.6: the gamification kill-switch. Off hides streaks,
                     // rings and badges everywhere, raw stage/duration data stays.
                     SettingToggle(
-                        title = "Show streaks and scores",
+                        title = stringResource(R.string.settings_show_streaks_and_scores),
                         checked = settings.showStreaksScores,
                         onCheckedChange = { viewModel.updateShowStreaksScores(it) }
                     )
                     Text(
-                        text = "Off shows just your sleep times and stages, no streak, " +
-                            "no rings, no badges. For nights when any score feels like pressure.",
+                        text = stringResource(R.string.settings_copy_off_shows_just_your_sleep_times_and_stages_no_streak_no_rings_no_badges_for_nights_when_any_score_feels_like_pressure),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     // Wind-down nudge: fires 45 min before your own revealed bedtime,
                     // never at a fixed hour. Silent until enough nights reveal the window.
                     SettingToggle(
-                        title = "Wind-down reminder",
+                        title = stringResource(R.string.settings_wind_down_reminder),
                         checked = settings.windDownReminder,
                         onCheckedChange = { viewModel.updateWindDownReminder(it) }
                     )
                     Text(
-                        text = "A gentle nudge before your usual bedtime. No scores, " +
-                            "no streaks, and never while Rest Mode is on.",
+                        text = stringResource(R.string.settings_copy_a_gentle_nudge_before_your_usual_bedtime_no_scores_no_streaks_and_never_while_rest_mode_is_on),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -500,9 +497,9 @@ fun SettingsScreen(
 
 
             // Anti-Snore Nudge
-            if (showSnore) SettingSection(title = "Anti-Snore Nudge") {
+            if (showSnore) SettingSection(title = stringResource(R.string.settings_anti_snore_nudge)) {
                     SettingToggle(
-                        title = "Vibrate on Snoring",
+                        title = stringResource(R.string.settings_vibrate_on_snoring),
                         checked = settings.snoreNudgeEnabled,
                         onCheckedChange = { viewModel.updateSnoreNudgeEnabled(it) }
                     )
@@ -511,7 +508,7 @@ fun SettingsScreen(
 
             // Sleep-talk recording retention. These clips are the most sensitive thing the app
             // stores, so the retention window is surfaced here rather than buried in a backup screen.
-            if (showSleepTalk) SettingSection(title = "Sleep-Talk Recordings") {
+            if (showSleepTalk) SettingSection(title = stringResource(R.string.settings_sleep_talk_recordings)) {
                     val retentionDays = settings.clipRetentionDays
                     Text(
                         text = "Somn saves a short audio clip when it detects you talking in your sleep. " +
@@ -535,18 +532,16 @@ fun SettingsScreen(
                         onClick = { confirmingClipDeletion = true },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Delete all recordings now")
+                        Text(stringResource(R.string.settings_copy_delete_all_recordings_now))
                     }
 
                     if (confirmingClipDeletion) {
                         AlertDialog(
                             onDismissRequest = { confirmingClipDeletion = false },
-                            title = { Text("Delete all recordings?") },
+                            title = { Text(stringResource(R.string.settings_delete_all_recordings)) },
                             text = {
                                 Text(
-                                    "Every sleep-talk audio clip on this device will be permanently " +
-                                        "deleted. Your sleep history and the events themselves are kept - " +
-                                        "only the audio goes. This cannot be undone."
+                                    stringResource(R.string.settings_copy_every_sleep_talk_audio_clip_on_this_device_will_be_permanently_deleted_your_sleep_history_and_the_events_themselves_are_kept_only_the_audio_goes_this_cannot_be_undone)
                                 )
                             },
                             confirmButton = {
@@ -554,12 +549,12 @@ fun SettingsScreen(
                                     confirmingClipDeletion = false
                                     viewModel.deleteAllAudioClips()
                                 }) {
-                                    Text("Delete")
+                                    Text(stringResource(R.string.settings_delete))
                                 }
                             },
                             dismissButton = {
                                 TextButton(onClick = { confirmingClipDeletion = false }) {
-                                    Text("Cancel")
+                                    Text(stringResource(R.string.settings_cancel))
                                 }
                             }
                         )
@@ -570,19 +565,19 @@ fun SettingsScreen(
 
         // Alarm
         if (showCaptcha || showWakeVerify) item {
-            SettingCategory(title = "Alarm", forceExpand = searchQuery.isNotBlank()) {
+            SettingCategory(title = stringResource(R.string.settings_alarm), forceExpand = searchQuery.isNotBlank()) {
 
         
 
             // Alarm CAPTCHA
-            if (showCaptcha) SettingSection(title = "Alarm CAPTCHA") {
+            if (showCaptcha) SettingSection(title = stringResource(R.string.settings_alarm_captcha)) {
                     val hasCameraPermission = ContextCompat.checkSelfPermission(
                         context, Manifest.permission.CAMERA
                     ) == PackageManager.PERMISSION_GRANTED
 
 
                     Text(
-                        text = "Require a task to dismiss the morning alarm.",
+                        text = stringResource(R.string.settings_require_a_task_to_dismiss_the_morning_alarm),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -635,12 +630,12 @@ fun SettingsScreen(
                             Icon(Icons.Default.QrCodeScanner, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = if (settings.qrCodeValue == null) "Set up QR Code" else "Update QR Code"
+                                text = if (settings.qrCodeValue == null) stringResource(R.string.settings_set_up_qr_code) else stringResource(R.string.settings_update_qr_code)
                             )
                         }
                         if (settings.qrCodeValue != null) {
                             Text(
-                                text = "QR Code configured",
+                                text = stringResource(R.string.settings_qr_code_configured),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(top = 4.dp)
@@ -661,9 +656,9 @@ fun SettingsScreen(
 
 
             // Wake-Up Verification (WAKE-01/02)
-            if (showWakeVerify) SettingSection(title = "Wake-Up Verification") {
+            if (showWakeVerify) SettingSection(title = stringResource(R.string.settings_wake_up_verification)) {
                     SettingToggle(
-                        title = "Confirm You Are Awake",
+                        title = stringResource(R.string.settings_confirm_you_are_awake),
                         checked = settings.wakeVerificationEnabled,
                         onCheckedChange = { viewModel.updateWakeVerificationEnabled(it) }
                     )
@@ -684,12 +679,12 @@ fun SettingsScreen(
 
         // Appearance
         if (showAppearance || showHaptics) item {
-            SettingCategory(title = "Appearance", forceExpand = searchQuery.isNotBlank()) {
+            SettingCategory(title = stringResource(R.string.settings_appearance), forceExpand = searchQuery.isNotBlank()) {
 
             // Appearance (THEME-01)
-            if (showAppearance) SettingSection(title = "Appearance") {
+            if (showAppearance) SettingSection(title = stringResource(R.string.settings_appearance)) {
                     Text(
-                        text = "Theme",
+                        text = stringResource(R.string.settings_theme),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary
@@ -716,12 +711,12 @@ fun SettingsScreen(
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     SettingToggle(
-                        title = "Match My Wallpaper",
+                        title = stringResource(R.string.settings_match_my_wallpaper),
                         checked = settings.useDynamicColor,
                         onCheckedChange = { viewModel.updateUseDynamicColor(it) }
                     )
                     SettingToggle(
-                        title = "Morning Ready Card",
+                        title = stringResource(R.string.settings_morning_ready_card),
                         checked = settings.showReadinessCard,
                         onCheckedChange = { viewModel.updateShowReadinessCard(it) }
                     )
@@ -732,21 +727,20 @@ fun SettingsScreen(
             // feel the current combo without triggering a real event, and a note when the system-level
             // toggle would mute some effects. Near the top because it affects the whole app, not a
             // single feature.
-            if (showHaptics) SettingSection(title = "Haptics") {
+            if (showHaptics) SettingSection(title = stringResource(R.string.settings_haptics)) {
                     SettingToggle(
-                        title = "Haptic Feedback",
+                        title = stringResource(R.string.settings_haptic_feedback),
                         checked = settings.hapticsEnabled,
                         onCheckedChange = { viewModel.updateHapticsEnabled(it) }
                     )
                     Text(
-                        text = "Feel a tap for toggles, confirmations, and completed background tasks.",
+                        text = stringResource(R.string.settings_feel_a_tap_for_toggles_confirmations_and_completed_background_tasks),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     if (!systemTouchFeedbackEnabled && settings.hapticsEnabled) {
                         Text(
-                            text = "System touch feedback is off - some effects may be muted. " +
-                                "Fix in phone settings.",
+                            text = stringResource(R.string.settings_copy_system_touch_feedback_is_off_some_effects_may_be_muted_fix_in_phone_settings),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error
                         )
@@ -754,7 +748,7 @@ fun SettingsScreen(
                     if (settings.hapticsEnabled) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Intensity",
+                            text = stringResource(R.string.settings_intensity),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary
@@ -784,7 +778,7 @@ fun SettingsScreen(
                             onClick = { haptics.preview() },
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("Tap to feel it")
+                            Text(stringResource(R.string.settings_copy_tap_to_feel_it))
                         }
                     }
                 }
@@ -793,7 +787,7 @@ fun SettingsScreen(
 
         // Health
         if (showHealth || showCycle) item {
-            SettingCategory(title = "Health", forceExpand = searchQuery.isNotBlank()) {
+            SettingCategory(title = stringResource(R.string.settings_health), forceExpand = searchQuery.isNotBlank()) {
 
         
 
@@ -807,7 +801,7 @@ fun SettingsScreen(
                     }
 
                     SettingToggle(
-                        title = "Sync with Health Connect",
+                        title = stringResource(R.string.settings_sync_with_health_connect),
                         checked = settings.healthConnectEnabled,
                         onCheckedChange = { viewModel.updateHealthConnectEnabled(it) }
                     )
@@ -832,7 +826,7 @@ fun SettingsScreen(
                                 onClick = { permissionLauncher.launch(viewModel.healthConnectRequiredPermissions) },
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text("Connect Health Connect")
+                                Text(stringResource(R.string.settings_copy_connect_health_connect))
                             }
                         }
 
@@ -860,11 +854,10 @@ fun SettingsScreen(
 
             // R5: menopause check-in lives here so the peri/meno stages Somn already
             // models get Oura's questionnaire mechanic as pure UI over prefs.
-            if (showCycle) SettingSection(title = "Cycle & hormones") {
+            if (showCycle) SettingSection(title = stringResource(R.string.settings_cycle_hormones)) {
                 if (profile?.showMenopauseFeatures == true) {
                         Text(
-                            text = "Menopause check-in: 10 questions on how symptoms have " +
-                                "bothered you the last 2 weeks, with an honest read at the end.",
+                            text = stringResource(R.string.settings_copy_menopause_check_in_10_questions_on_how_symptoms_have_bothered_you_the_last_2_weeks_with_an_honest_read_at_the_end),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -881,14 +874,14 @@ fun SettingsScreen(
 
         // Data
         if (showExport || showNas || showDeleteData) item {
-            SettingCategory(title = "Data", forceExpand = searchQuery.isNotBlank()) {
+            SettingCategory(title = stringResource(R.string.settings_data), forceExpand = searchQuery.isNotBlank()) {
         
         
 
             // Data export / backup / import is the one section that outgrew a card - pushing ~6 URLs,
             // file pickers and destructive actions into a single scrolling group. Moved to its own
             // screen, this row is just the pointer.
-            if (showExport) SettingSection(title = "Data Export & Backup") {
+            if (showExport) SettingSection(title = stringResource(R.string.settings_data_export_backup)) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -899,11 +892,11 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Backup, restore, export & import",
+                                text = stringResource(R.string.settings_backup_restore_export_import),
                                 style = MaterialTheme.typography.bodyMedium
                             )
                             Text(
-                                text = "Backups, recovery key, CSV/JSON export, Sleep as Android import",
+                                text = stringResource(R.string.settings_backups_recovery_key_csv_json_export_sleep_as_android_import),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -920,9 +913,9 @@ fun SettingsScreen(
         
 
             // NAS / Self-Hosted Backup
-            if (showNas) SettingSection(title = "NAS Sync (Self-Hosted)") {
+            if (showNas) SettingSection(title = stringResource(R.string.settings_nas_sync_self_hosted)) {
                     SettingToggle(
-                        title = "Enable NAS Sync",
+                        title = stringResource(R.string.settings_enable_nas_sync),
                         checked = settings.nasEnabled,
                         onCheckedChange = { viewModel.updateNasEnabled(it) }
                     )
@@ -934,7 +927,7 @@ fun SettingsScreen(
                         // labelled read-only row rather than a one-option picker so adding a second
                         // transport later is a UI change, not a re-layout.
                         Text(
-                            text = "Protocol",
+                            text = stringResource(R.string.settings_protocol),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -943,7 +936,7 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Text(
-                            text = "SMB and NFS support are planned for a future release.",
+                            text = stringResource(R.string.settings_smb_and_nfs_support_are_planned_for_a_future_release),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -954,7 +947,7 @@ fun SettingsScreen(
                         OutlinedTextField(
                             value = settings.nasHost,
                             onValueChange = { viewModel.updateNasHost(it) },
-                            label = { Text("Host / IP") },
+                            label = { Text(stringResource(R.string.settings_copy_host_ip)) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -973,14 +966,14 @@ fun SettingsScreen(
                                     nasPortInput = it
                                     it.toIntOrNull()?.let { viewModel.updateNasPort(it) }
                                 },
-                                label = { Text("Port") },
+                                label = { Text(stringResource(R.string.settings_copy_port)) },
                                 singleLine = true,
                                 modifier = Modifier.weight(0.3f)
                             )
                             OutlinedTextField(
                                 value = settings.nasPath,
                                 onValueChange = { viewModel.updateNasPath(it) },
-                                label = { Text("Path") },
+                                label = { Text(stringResource(R.string.settings_copy_path)) },
                                 singleLine = true,
                                 modifier = Modifier.weight(0.7f)
                             )
@@ -990,14 +983,13 @@ fun SettingsScreen(
 
                         // Transport security is an explicit switch, not something inferred from the port.
                         SettingToggle(
-                            title = "Use HTTPS",
+                            title = stringResource(R.string.settings_use_https),
                             checked = settings.nasUseHttps,
                             onCheckedChange = { viewModel.updateNasUseHttps(it) }
                         )
                         if (!settings.nasUseHttps) {
                             Text(
-                                text = "HTTPS is off. Credentials would be sent unencrypted, and the " +
-                                    "connection will be refused by Android.",
+                                text = stringResource(R.string.settings_copy_https_is_off_credentials_would_be_sent_unencrypted_and_the_connection_will_be_refused_by_android),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.error
                             )
@@ -1009,7 +1001,7 @@ fun SettingsScreen(
                         OutlinedTextField(
                             value = settings.nasUsername,
                             onValueChange = { viewModel.updateNasUsername(it) },
-                            label = { Text("Username") },
+                            label = { Text(stringResource(R.string.settings_copy_username)) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -1023,8 +1015,8 @@ fun SettingsScreen(
                                 nasPasswordInput = it
                                 viewModel.updateNasPassword(it)
                             },
-                            label = { Text("Password") },
-                            placeholder = { Text("Leave blank to keep existing") },
+                            label = { Text(stringResource(R.string.settings_copy_password)) },
+                            placeholder = { Text(stringResource(R.string.settings_copy_leave_blank_to_keep_existing)) },
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             modifier = Modifier.fillMaxWidth()
@@ -1042,19 +1034,19 @@ fun SettingsScreen(
                                 modifier = Modifier.weight(1f),
                                 colors = ButtonDefaults.outlinedButtonColors()
                             ) {
-                                Text("Test Connection")
+                                Text(stringResource(R.string.settings_copy_test_connection))
                             }
                             Button(
                                 onClick = { viewModel.triggerNasSync(context) },
                                 modifier = Modifier.weight(1f)
                             ) {
-                                Text("Sync Now")
+                                Text(stringResource(R.string.settings_copy_sync_now))
                             }
                         }
 
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "The app encrypts all uploads with AES-256-GCM via the Android Keystore.",
+                            text = stringResource(R.string.settings_the_app_encrypts_all_uploads_with_aes_256_gcm_via_the_android_keystore),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1065,22 +1057,20 @@ fun SettingsScreen(
             // R2 per-category purge, Oura-style selective deletion without an account to
             // delete. Each category confirms separately, each reports through the shared
             // deletion status snackbar.
-            if (showDeleteData) SettingSection(title = "Delete Data") {
+            if (showDeleteData) SettingSection(title = stringResource(R.string.settings_delete_data)) {
                     OutlinedButton(
                         onClick = { confirmingHabitPurge = true },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Clear all habit logs")
+                        Text(stringResource(R.string.settings_copy_clear_all_habit_logs))
                     }
                     if (confirmingHabitPurge) {
                         AlertDialog(
                             onDismissRequest = { confirmingHabitPurge = false },
-                            title = { Text("Clear habit logs?") },
+                            title = { Text(stringResource(R.string.settings_clear_habit_logs)) },
                             text = {
                                 Text(
-                                    "Every caffeine, alcohol, exercise, stress and medication " +
-                                        "entry will be permanently deleted. Sleep sessions are kept. " +
-                                        "This cannot be undone."
+                                    stringResource(R.string.settings_copy_every_caffeine_alcohol_exercise_stress_and_medication_entry_will_be_permanently_deleted_sleep_sessions_are_kept_this_cannot_be_undone)
                                 )
                             },
                             confirmButton = {
@@ -1088,12 +1078,12 @@ fun SettingsScreen(
                                     confirmingHabitPurge = false
                                     viewModel.purgeHabitLogs()
                                 }) {
-                                    Text("Delete")
+                                    Text(stringResource(R.string.settings_delete))
                                 }
                             },
                             dismissButton = {
                                 TextButton(onClick = { confirmingHabitPurge = false }) {
-                                    Text("Cancel")
+                                    Text(stringResource(R.string.settings_cancel))
                                 }
                             }
                         )
@@ -1105,17 +1095,15 @@ fun SettingsScreen(
                         onClick = { confirmingOldSessionPurge = true },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Delete sessions older than 90 days")
+                        Text(stringResource(R.string.settings_copy_delete_sessions_older_than_90_days))
                     }
                     if (confirmingOldSessionPurge) {
                         AlertDialog(
                             onDismissRequest = { confirmingOldSessionPurge = false },
-                            title = { Text("Delete old sessions?") },
+                            title = { Text(stringResource(R.string.settings_delete_old_sessions)) },
                             text = {
                                 Text(
-                                    "Completed sessions older than 90 days will be permanently " +
-                                        "deleted, with their audio clips, epochs and vitals. " +
-                                        "This cannot be undone."
+                                    stringResource(R.string.settings_copy_completed_sessions_older_than_90_days_will_be_permanently_deleted_with_their_audio_clips_epochs_and_vitals_this_cannot_be_undone)
                                 )
                             },
                             confirmButton = {
@@ -1123,12 +1111,12 @@ fun SettingsScreen(
                                     confirmingOldSessionPurge = false
                                     viewModel.purgeOldSessions()
                                 }) {
-                                    Text("Delete")
+                                    Text(stringResource(R.string.settings_delete))
                                 }
                             },
                             dismissButton = {
                                 TextButton(onClick = { confirmingOldSessionPurge = false }) {
-                                    Text("Cancel")
+                                    Text(stringResource(R.string.settings_cancel))
                                 }
                             }
                         )
@@ -1140,17 +1128,15 @@ fun SettingsScreen(
                         onClick = { confirmingFullWipe = true },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Delete everything")
+                        Text(stringResource(R.string.settings_copy_delete_everything))
                     }
                     if (confirmingFullWipe) {
                         AlertDialog(
                             onDismissRequest = { confirmingFullWipe = false },
-                            title = { Text("Delete everything?") },
+                            title = { Text(stringResource(R.string.settings_delete_everything)) },
                             text = {
                                 Text(
-                                    "Every sleep session, habit log, tag, recording, and setting " +
-                                        "on this device will be permanently deleted. Somn restarts " +
-                                        "as a fresh install. This cannot be undone."
+                                    stringResource(R.string.settings_copy_every_sleep_session_habit_log_tag_recording_and_setting_on_this_device_will_be_permanently_deleted_somn_restarts_as_a_fresh_install_this_cannot_be_undone)
                                 )
                             },
                             confirmButton = {
@@ -1159,14 +1145,14 @@ fun SettingsScreen(
                                     viewModel.wipeEverything()
                                 }) {
                                     Text(
-                                        "Delete everything",
+                                        stringResource(R.string.settings_copy_delete_everything),
                                         color = MaterialTheme.colorScheme.error
                                     )
                                 }
                             },
                             dismissButton = {
                                 TextButton(onClick = { confirmingFullWipe = false }) {
-                                    Text("Cancel")
+                                    Text(stringResource(R.string.settings_cancel))
                                 }
                             }
                         )
@@ -1177,15 +1163,15 @@ fun SettingsScreen(
 
         // About
         if (showAbout || showExperimental || showUpdates) item {
-            SettingCategory(title = "About", forceExpand = searchQuery.isNotBlank()) {
+            SettingCategory(title = stringResource(R.string.settings_about), forceExpand = searchQuery.isNotBlank()) {
 
             // About
-            if (showAbout) SettingSection(title = "About") {
+            if (showAbout) SettingSection(title = stringResource(R.string.settings_about)) {
                     Image(
                         painter = painterResource(
                             id = dev.vic41148.somn.core.ui.R.drawable.img_somn_logotype_mask
                         ),
-                        contentDescription = "Somn logo",
+                        contentDescription = stringResource(R.string.settings_somn_logo),
                         colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(
                             MaterialTheme.colorScheme.primary
                         ),
@@ -1197,13 +1183,12 @@ fun SettingsScreen(
                     HorizontalDivider()
                     Spacer(modifier = Modifier.height(8.dp))
                     SettingToggle(
-                        title = "Lock Somn on start",
+                        title = stringResource(R.string.settings_lock_somn_on_start),
                         checked = settings.appLockEnabled,
                         onCheckedChange = { viewModel.updateAppLockEnabled(it) }
                     )
                     Text(
-                        text = "Ask for biometrics or the device PIN before showing your sleep " +
-                            "data. Tracking, alarms, and backups keep running while locked.",
+                        text = stringResource(R.string.settings_ask_for_biometrics_or_the_device_pin_before_showing_your_sleep_data_tracking_alarms_and_backups_keep_running_while_locked),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1220,11 +1205,11 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Open source licenses",
+                                text = stringResource(R.string.settings_open_source_licenses),
                                 style = MaterialTheme.typography.bodyMedium
                             )
                             Text(
-                                text = "Every bundled library and its license",
+                                text = stringResource(R.string.settings_every_bundled_library_and_its_license),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1245,13 +1230,13 @@ fun SettingsScreen(
         
 
             // Experimental: YAMNet audio classification (Task 14, AUDIO-01)
-            if (showExperimental) SettingSection(title = "Experimental") {
+            if (showExperimental) SettingSection(title = stringResource(R.string.settings_experimental)) {
                     val yamnetState by viewModel.yamnetModelState.collectAsState()
 
                     // Toggling ON is consent-gated: with the model already verified on disk it turns on
                     // immediately, otherwise the download consent dialog is raised first.
                     SettingToggle(
-                        title = "ML Audio Classification (YAMNet)",
+                        title = stringResource(R.string.settings_ml_audio_classification_yamnet),
                         checked = settings.yamnetClassificationEnabled,
                         onCheckedChange = { viewModel.onYamnetToggle(it) }
                     )
@@ -1262,7 +1247,7 @@ fun SettingsScreen(
                             // the leftover setting on a fresh install whose model was never downloaded.
                             if (settings.yamnetClassificationEnabled) {
                                 Text(
-                                    text = "Model not downloaded yet - switch it off and on to download.",
+                                    text = stringResource(R.string.settings_model_not_downloaded_yet_switch_it_off_and_on_to_download),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -1271,23 +1256,20 @@ fun SettingsScreen(
                         is SettingsViewModel.YamnetModelState.ConfirmingDownload -> {
                             AlertDialog(
                                 onDismissRequest = { viewModel.dismissYamnetModelDialog() },
-                                title = { Text("Download ML model?") },
+                                title = { Text(stringResource(R.string.settings_download_ml_model)) },
                                 text = {
                                     Text(
-                                        "This downloads the ~4 MB YAMNet audio model once over the " +
-                                            "internet (HTTPS, checksum-verified, open-source Apache-2.0). " +
-                                            "It then runs entirely " +
-                                            "on-device - audio never leaves your phone."
+                                        stringResource(R.string.settings_copy_this_downloads_the_4_mb_yamnet_audio_model_once_over_the_internet_https_checksum_verified_open_source_apache_2_0_it_then_runs_entirely_on_device_audio_never_leaves_your_phone)
                                     )
                                 },
                                 confirmButton = {
                                     TextButton(onClick = { viewModel.confirmYamnetDownload() }) {
-                                        Text("Download")
+                                        Text(stringResource(R.string.settings_copy_download))
                                     }
                                 },
                                 dismissButton = {
                                     TextButton(onClick = { viewModel.dismissYamnetModelDialog() }) {
-                                        Text("Not now")
+                                        Text(stringResource(R.string.settings_not_now))
                                     }
                                 }
                             )
@@ -1300,7 +1282,7 @@ fun SettingsScreen(
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Downloading model...",
+                                    text = stringResource(R.string.settings_downloading_model),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -1309,12 +1291,12 @@ fun SettingsScreen(
                         is SettingsViewModel.YamnetModelState.Error -> {
                             Column(modifier = Modifier.padding(top = 8.dp)) {
                                 Text(
-                                    text = "Model download failed: ${state.message}",
+                                    text = stringResource(R.string.settings_model_download_failure, state.message),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.error
                                 )
                                 TextButton(onClick = { viewModel.confirmYamnetDownload() }) {
-                                    Text("Retry")
+                                    Text(stringResource(R.string.settings_retry))
                                 }
                             }
                         }
@@ -1355,7 +1337,7 @@ fun SettingsScreen(
         }
         if (searchTrimmed.isBlank()) item {
             Text(
-                text = "Open source • Privacy first • No subscriptions",
+                text = stringResource(R.string.settings_open_source_privacy_first_no_subscriptions),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1391,12 +1373,12 @@ private fun QRSetupDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Setup QR Code",
+                    text = stringResource(R.string.settings_setup_qr_code),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "Scan the QR code you want to use for alarm dismissal. Scan something far from your bed!",
+                    text = stringResource(R.string.settings_scan_the_qr_code_you_want_to_use_for_alarm_dismissal_scan_something_far_from_your_bed),
                     style = MaterialTheme.typography.bodySmall,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     modifier = Modifier.padding(vertical = 8.dp)
@@ -1460,7 +1442,7 @@ private fun QRSetupDialog(
                     onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.settings_cancel))
                 }
             }
         }

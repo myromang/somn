@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_deep_sleep_content">Your deep sleep was below 10% last night. Deep sleep is critical for glymphatic clearance (brain detox).</string>
+    <string name="notification_deep_sleep_title">Brain Detox Interrupted</string>
+    <string name="notification_luteal_content">You are entering the luteal phase. Progesterone levels may raise your core body temperature and fragment your sleep architecture. Keep your room cool.</string>
+    <string name="notification_luteal_title">Luteal Phase Alert</string>
+    <string name="notification_postpartum_content">You\'ve experienced 3 weeks of severe sleep fragmentation. Please remember to prioritize your mental health, and reach out to support resources if you\'re struggling.</string>
+    <string name="notification_postpartum_title">Postpartum Check-in</string>
+    <string name="weekly_report_empty">No sleep sessions were tracked this week. Try tracking tonight to start building insights!</string>
+    <string name="weekly_report_good">Great week of showing up.</string>
+    <string name="weekly_report_recovering">Recovering week. Logging matters more than scores.</string>
+    <string name="weekly_report_steady">Steady week.</string>
+    <string name="weekly_report_summary">%1$s | Avg Score: %2$d | Avg Duration: %3$dh %4$dm | Avg Efficiency: %5$d%%\n%6$s</string>
+    <string name="weekly_report_title">Weekly Sleep Report</string>
+    <string name="wind_down_bedtime">Your usual bedtime is around %1$s. Screens off, lights low, a short wind-down beats scrolling.</string>
+    <string name="wind_down_generic">Screens off, lights low. A short wind-down now beats scrolling.</string>
+    <string name="wind_down_title">Time to wind down \uD83C\uDF19</string>
+    <plurals name="weekly_report_nights">
+        <item quantity="one">%1$d night tracked</item>
+        <item quantity="other">%1$d nights tracked</item>
+    </plurals>
+</resources>

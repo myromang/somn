@@ -82,14 +82,19 @@ class SleepDebtWidget : AppWidgetProvider() {
 
                 views.setTextViewText(
                     R.id.widget_debt_value,
-                    formatDebt(debt.totalDebtMinutes) +
-                        if (debt.totalDebtMinutes <= 0) " · Ahead" else " · Behind"
+                    if (debt.totalDebtMinutes <= 0) {
+                        context.getString(R.string.widget_debt_none)
+                    } else {
+                        context.getString(
+                            R.string.widget_debt_behind, formatDebt(context, debt.totalDebtMinutes)
+                        )
+                    }
                 )
                 views.setProgressBar(
                     R.id.widget_debt_bar, BAR_MAX,
                     debt.totalDebtMinutes.coerceIn(0, BAR_MAX), false
                 )
-                views.setTextViewText(R.id.widget_debt_tip, tipFor(debt.totalDebtMinutes, plan.additionalMinutesPerNight))
+                views.setTextViewText(R.id.widget_debt_tip, tipFor(context, debt.totalDebtMinutes, plan.additionalMinutesPerNight))
             } catch (e: Exception) {
                 views.setTextViewText(R.id.widget_debt_value, "--")
                 views.setTextViewText(
@@ -115,22 +120,19 @@ class SleepDebtWidget : AppWidgetProvider() {
         /** 10h scale: the bar fills as debt grows, empty means caught up. */
         const val BAR_MAX = 600
 
-        fun formatDebt(totalMinutes: Int): String {
-            if (totalMinutes <= 0) return "None"
-            val h = totalMinutes / 60
-            val m = totalMinutes % 60
-            return if (h > 0) "${h}h ${m}m" else "${m}m"
+        private fun formatDebt(context: Context, minutes: Int): String {
+            val hours = minutes / 60
+            return if (hours > 0) {
+                context.getString(R.string.widget_debt_hours_minutes, hours, minutes % 60)
+            } else {
+                context.getString(R.string.widget_duration_minutes, minutes)
+            }
         }
 
-        fun tipFor(totalDebtMinutes: Int, additionalPerNight: Int): String = when {
-            totalDebtMinutes <= 0 -> "No debt. Bank this rhythm."
-            additionalPerNight > 0 -> {
-                val h = additionalPerNight / 60
-                val m = additionalPerNight % 60
-                val extra = if (h > 0) "${h}h ${m}m" else "${m}m"
-                "An extra $extra tonight pays it down fastest."
-            }
-            else -> "An earlier bedtime tonight helps most."
+        private fun tipFor(context: Context, debtMinutes: Int, extraMinutes: Int): String = when {
+            debtMinutes <= 0 -> context.getString(R.string.widget_debt_tip_none)
+            extraMinutes > 0 -> context.getString(R.string.widget_debt_tip_increase, formatDebt(context, extraMinutes))
+            else -> context.getString(R.string.widget_debt_tip_earlier)
         }
     }
 }

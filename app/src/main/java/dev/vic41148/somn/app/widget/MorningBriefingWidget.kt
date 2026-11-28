@@ -1,5 +1,6 @@
 package dev.vic41148.somn.app.widget
 
+import dev.vic41148.somn.core.ui.text.outlookText
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -90,18 +91,21 @@ class MorningBriefingWidget : AppWidgetProvider() {
                     val readiness = assessReadiness(domainSessions, null, null)
                     val hour = java.util.Calendar.getInstance()
                         .get(java.util.Calendar.HOUR_OF_DAY)
-                    val insight = buildOutlook(readiness, null, null, isMorning = hour < 12)
+                    val insight = buildOutlook(
+                        readiness, null, null,
+                        isMorning = hour < 12, text = context.outlookText()
+                    )
                     views.setTextViewText(R.id.widget_insight, insight)
                 } else {
                     views.setTextViewText(R.id.widget_score, "--")
-                    views.setTextViewText(R.id.widget_insight, "No sleep data yet. Track tonight!")
+                    views.setTextViewText(R.id.widget_insight, context.getString(R.string.widget_track_tonight))
                 }
 
                 appWidgetManager.updateAppWidget(appWidgetId, views)
             } catch (e: Exception) {
                 // Fallback if DB not available
                 views.setTextViewText(R.id.widget_score, "--")
-                views.setTextViewText(R.id.widget_insight, "Open Somn to start tracking")
+                views.setTextViewText(R.id.widget_insight, context.getString(R.string.widget_open_to_track))
                 appWidgetManager.updateAppWidget(appWidgetId, views)
             }
         }

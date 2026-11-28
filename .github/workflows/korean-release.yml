@@ -1,0 +1,250 @@
+name: Korean stable release
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+    inputs:
+      build_only:
+        description: Verify the build without signing or publishing
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: korean-stable-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository != 'Vic-41148/somn' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.upstream.outputs.tag }}
+      published: ${{ steps.upstream.outputs.published }}
+      revision: ${{ steps.package.outputs.revision }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Find stable upstream release
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_ONLY: ${{ inputs.build_only }}
+          CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api repos/Vic-41148/somn/releases/latest --jq '.tag_name')
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          published=$(gh release list --exclude-drafts --exclude-pre-releases --json tagName \
+            --jq '[.[] | .tagName | select(test("^ko-v[0-9]+[.][0-9]+[.][0-9]+$"))] | .[]' | sort -V | tail -1)
+          if [[ "ko-$tag" == "$published" && "$BUILD_ONLY" != true ]]; then
+            exit 0
+          fi
+          if [[ -n "$published" ]]; then
+            [[ "$(printf '%s\n' "${published#ko-}" "$tag" | sort -V | tail -1)" == "$tag" ]]
+          fi
+          if [[ "$BUILD_ONLY" != true && ! "$CERT_SHA256" =~ ^[a-fA-F0-9]{64}$ ]]; then
+            echo "::error::ANDROID_SIGNING_CERT_SHA256 설정을 확인하세요."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "published=$published" >> "$GITHUB_OUTPUT"
+
+      - name: Merge upstream and report resource changes
+        if: steps.upstream.outputs.tag != ''
+        env:
+          TAG: ${{ steps.upstream.outputs.tag }}
+          PUBLISHED: ${{ steps.upstream.outputs.published }}
+        run: |
+          set -euo pipefail
+          before=HEAD
+          if [[ -n "$PUBLISHED" ]]; then
+            before="refs/tags/$PUBLISHED"
+          fi
+          previous=$(git rev-parse "$before")
+          git remote add upstream https://github.com/Vic-41148/somn.git
+          git fetch --no-tags upstream "refs/tags/$TAG:refs/upstream/stable"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            merge --no-edit refs/upstream/stable
+          [[ "$(sed -n 's/^versionName=//p' version.properties | tr -d '[:space:]')" == "${TAG#v}" ]]
+          python3 scripts/audit-korean-resources.py "$previous" HEAD --include-source \
+            > "$RUNNER_TEMP/korean-resource-report.md"
+          python3 scripts/audit-korean-resources.py "$previous" HEAD >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Attach translation report
+        if: steps.upstream.outputs.tag != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: korean-resource-report
+          path: ${{ runner.temp }}/korean-resource-report.md
+
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        if: steps.upstream.outputs.tag != ''
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Test, lint and build the standalone APK
+        if: steps.upstream.outputs.tag != ''
+        run: |
+          set -euo pipefail
+          sdkmanager 'platforms;android-35' 'platforms;android-36'
+          ./gradlew testStandaloneDebugUnitTest testDebugUnitTest lintStandaloneRelease \
+            :app:assembleStandaloneRelease --no-daemon -Dorg.gradle.java.home="$JAVA_HOME" \
+            "-PsomnUpdateRepository=$GITHUB_REPOSITORY"
+
+      - name: Package the tested revision and APK
+        if: steps.upstream.outputs.tag != ''
+        id: package
+        run: |
+          set -euo pipefail
+          revision=$(git rev-parse HEAD)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          mkdir "$RUNNER_TEMP/somn-build"
+          cp app/build/outputs/apk/standalone/release/app-standalone-release-unsigned.apk \
+            "$RUNNER_TEMP/somn-build/unsigned.apk"
+          if [[ "$revision" != "$GITHUB_SHA" ]]; then
+            git update-ref refs/heads/korean-release-build "$revision"
+            git bundle create "$RUNNER_TEMP/somn-build/merged.bundle" refs/heads/korean-release-build "^$GITHUB_SHA"
+          fi
+
+      - name: Transfer the tested build
+        if: steps.upstream.outputs.tag != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: korean-release-build
+          path: ${{ runner.temp }}/somn-build/
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Report build failure
+        if: failure()
+        run: |
+          echo "::error::한국어 업데이트 검증 실패. 병합, 테스트 또는 빌드 로그를 확인하세요."
+          echo '업데이트 검증에 실패했습니다. 서명 및 게시 단계는 실행되지 않습니다.' >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: build
+    if: needs.build.outputs.tag != '' && inputs.build_only != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download the tested APK and revision bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: gh run download "$RUN_ID" --name korean-release-build --dir "$RUNNER_TEMP/somn-build"
+
+      - name: Restore the tested Git revision
+        env:
+          REVISION: ${{ needs.build.outputs.revision }}
+        run: |
+          set -euo pipefail
+          if [[ "$REVISION" != "$GITHUB_SHA" ]]; then
+            git fetch "$RUNNER_TEMP/somn-build/merged.bundle" refs/heads/korean-release-build
+            [[ "$(git rev-parse FETCH_HEAD)" == "$REVISION" ]]
+            git merge-base --is-ancestor HEAD "$REVISION"
+            git switch --detach "$REVISION"
+          fi
+          [[ "$(git rev-parse HEAD)" == "$REVISION" ]]
+
+      - name: Sign and verify the APK
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$CERT_SHA256" =~ ^[a-fA-F0-9]{64}$ ]]
+          umask 077
+          keystore=$(mktemp)
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$SIGNING_KEY" | base64 --decode > "$keystore"
+          sdk=${ANDROID_SDK_ROOT:-$ANDROID_HOME}
+          apksigner=$(find "$sdk/build-tools" -name apksigner | sort -V | tail -1)
+          aapt="$(dirname "$apksigner")/aapt"
+          cd "$RUNNER_TEMP"
+          apk="Somn-KO-$TAG.apk"
+          "$apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --v1-signing-enabled false --out "$apk" \
+            "$RUNNER_TEMP/somn-build/unsigned.apk"
+          actual=$("$apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          [[ "${actual,,}" == "${CERT_SHA256,,}" ]]
+          package=$("$aapt" dump badging "$apk" | sed -n '1p')
+          [[ "$package" == "package: name='dev.vic41148.somn' "* ]]
+          [[ "$package" == *" versionName='${TAG#v}'"* ]]
+          IFS=. read -r major minor patch <<< "${TAG#v}"
+          version_code=$((10#$major * 1000000 + 10#$minor * 1000 + 10#$patch))
+          [[ "$package" == *" versionCode='$version_code'"* ]]
+          sha256sum "$apk" > checksums.txt
+
+      - name: Verify continuity with the previous release
+        if: needs.build.outputs.published != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED: ${{ needs.build.outputs.published }}
+          CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          sdk=${ANDROID_SDK_ROOT:-$ANDROID_HOME}
+          apksigner=$(find "$sdk/build-tools" -name apksigner | sort -V | tail -1)
+          aapt="$(dirname "$apksigner")/aapt"
+          cd "$RUNNER_TEMP"
+          previous_apk="Somn-KO-${PUBLISHED#ko-}.apk"
+          gh release download "$PUBLISHED" --repo "$GITHUB_REPOSITORY" --pattern "$previous_apk"
+          actual=$("$apksigner" verify --print-certs "$previous_apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          [[ "${actual,,}" == "${CERT_SHA256,,}" ]]
+          old=$("$aapt" dump badging "$previous_apk" | sed -n "1s/.* versionCode='\([0-9]*\)'.*/\1/p")
+          new=$("$aapt" dump badging "Somn-KO-$TAG.apk" | sed -n "1s/.* versionCode='\([0-9]*\)'.*/\1/p")
+          [[ "$new" =~ ^[0-9]+$ && "$old" =~ ^[0-9]+$ && "$new" -gt "$old" ]]
+
+      - name: Publish release after verified build
+        env:
+          GH_TOKEN: ${{ secrets.SOMN_SYNC_TOKEN || github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          release_tag="ko-$TAG"
+          revision=$(git rev-parse HEAD)
+          if git show-ref --verify --quiet "refs/tags/$release_tag"; then
+            [[ "$(git rev-parse "$release_tag^{commit}")" == "$revision" ]]
+          else
+            git tag "$release_tag" "$revision"
+          fi
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push --atomic origin \
+            "HEAD:refs/heads/$GITHUB_REF_NAME" "refs/tags/$release_tag"
+          if gh release view "$release_tag" >/dev/null 2>&1; then
+            [[ "$(gh release view "$release_tag" --json isDraft --jq .isDraft)" == true ]]
+          else
+            gh release create "$release_tag" --verify-tag --draft --title "Somn 한국어 $TAG" \
+              --notes "공식 Somn $TAG 기반 한국어 빌드. 설치와 데이터 복구는 README_KO.md를 참고하세요."
+          fi
+          gh release upload "$release_tag" "$RUNNER_TEMP/Somn-KO-$TAG.apk" "$RUNNER_TEMP/checksums.txt" --clobber
+          gh release edit "$release_tag" --draft=false --latest
+
+      - name: Report failure
+        if: failure()
+        run: |
+          echo "::error::한국어 업데이트 실행에 실패했습니다. 실패한 단계의 로그를 확인하세요."
+          echo '병합, 테스트, 빌드, 서명 또는 게시 단계에서 실패했습니다. 실패한 단계의 로그를 확인하세요.' >> "$GITHUB_STEP_SUMMARY"

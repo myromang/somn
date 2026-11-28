@@ -82,8 +82,11 @@ class DailyStatsWidget : AppWidgetProvider() {
                     )
                     views.setTextViewText(
                         R.id.widget_daily_duration,
-                        "${formatDuration(session.sleepDurationMinutes)} " +
-                            "· ${session.sleepEfficiency.toInt()}%"
+                        context.getString(
+                            R.string.widget_daily_duration_summary,
+                            formatDuration(context, session.sleepDurationMinutes),
+                            session.sleepEfficiency.toInt()
+                        )
                     )
                     val wake = (100f - session.deepSleepPercent -
                         session.lightSleepPercent - session.remSleepPercent)
@@ -100,8 +103,10 @@ class DailyStatsWidget : AppWidgetProvider() {
                     )
                     views.setTextViewText(
                         R.id.widget_daily_legend,
-                        "Deep ${session.deepSleepPercent.toInt()}% " +
-                            "· REM ${session.remSleepPercent.toInt()}%"
+                        context.getString(
+                            R.string.widget_daily_stages_summary,
+                            session.deepSleepPercent.toInt(), session.remSleepPercent.toInt()
+                        )
                     )
                 } else {
                     views.setTextViewText(R.id.widget_daily_score, "--")
@@ -138,10 +143,14 @@ class DailyStatsWidget : AppWidgetProvider() {
     }
 
     companion object {
-        fun formatDuration(totalMinutes: Int): String {
+        fun formatDuration(context: Context, totalMinutes: Int): String {
             val h = totalMinutes / 60
             val m = totalMinutes % 60
-            return if (h > 0) "%dh %02dm".format(h, m) else "%dm".format(m)
+            return if (h > 0) {
+                context.getString(R.string.widget_duration_hours_minutes, h, m)
+            } else {
+                context.getString(R.string.widget_duration_minutes, m)
+            }
         }
     }
 }

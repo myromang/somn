@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="habits_14_day_breakdown">14일간의 상세 내역</string>
+    <string name="habits_1_unit_is_10_ml_of_pure_alcohol_a_small_wine_or_a_single_spirit">1단위는 순수 알코올 10mL입니다(작은 와인 한 잔 또는 증류주 한 잔).</string>
+    <string name="habits_activity">활동</string>
+    <string name="habits_back">뒤로</string>
+    <string name="habits_delete">삭제</string>
+    <string name="habits_dose">복용량</string>
+    <string name="habits_drink">음료</string>
+    <string name="habits_for_example_20mg">예: 20 mg</string>
+    <string name="habits_for_example_ritalin_adderall_vyvanse">예: 리탈린, 애더럴, 바이반스</string>
+    <string name="habits_heads_up">알림</string>
+    <string name="habits_how_your_habits_connect_to_your_sleep">습관과 수면의 관계</string>
+    <string name="habits_intensity">강도</string>
+    <string name="habits_log_a_dose">복용 기록 추가</string>
+    <string name="habits_log_dose">복용 기록하기</string>
+    <string name="habits_logged_today">오늘 기록</string>
+    <string name="habits_medication_log">복용 기록</string>
+    <string name="habits_medication_name">약 이름</string>
+    <string name="habits_no_data">데이터 없음</string>
+    <string name="habits_not_enough_data_yet">아직 데이터가 충분하지 않습니다</string>
+    <string name="habits_open_medication_log">복용 기록 보기 →</string>
+    <string name="habits_recent_doses">최근 복용 기록</string>
+    <string name="habits_recovery_plan">회복 계획</string>
+    <string name="habits_sleep_debt">수면 부족량</string>
+    <string name="habits_stimulant">각성제인가요?</string>
+    <string name="habits_stimulant_timing_matters">각성제 복용 시간이 중요합니다</string>
+    <string name="habits_this_affects_sleep_onset_tracking">잠들기 시작한 시점을 추적하는 데 사용됩니다</string>
+    <string name="habits_time">시간</string>
+    <string name="habits_today_s_log">오늘 기록</string>
+    <string name="habits_track_what_affects_your_sleep">수면에 영향을 주는 요소를 기록하세요</string>
+    <string name="habits_view_how_habits_affect_your_sleep">습관이 수면에 미치는 영향 보기 →</string>
+    <string name="habits_your_last_14_nights">최근 14일간의 수면</string>
+    <string name="habits_your_patterns">나의 수면 패턴</string>
+</resources>

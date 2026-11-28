@@ -4,6 +4,9 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val updateRepository = providers.gradleProperty("somnUpdateRepository")
+    .orElse("Vic-41148/somn")
+
 android {
     namespace = "dev.vic41148.somn.core.data"
     compileSdk = 35
@@ -41,10 +44,17 @@ android {
         }
     }
 
+    buildFeatures { buildConfig = true }
+
     flavorDimensions += "channel"
     productFlavors {
         create("standalone") {
             dimension = "channel"
+            val repository = updateRepository.get()
+            require(repository.matches(Regex("[A-Za-z0-9-]+/[A-Za-z0-9_.-]+"))) {
+                "somnUpdateRepository must be a GitHub owner/repository pair"
+            }
+            buildConfigField("String", "UPDATE_REPOSITORY", "\"$repository\"")
         }
         create("store") {
             dimension = "channel"

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winddown_section_adhd_cooldown">ADHD Cooldown</string>
+    <string name="winddown_section_break_hyperfocus">Break hyperfocus with a tap-through pattern</string>
+    <string name="winddown_section_breathing_subtitle">The breath follows a box: 4s in, 7s hold, 8s out</string>
+    <string name="winddown_section_breathing_title">Breathing Exercise (4-7-8)</string>
+    <string name="winddown_section_cognitive_dump">Cognitive Dump</string>
+    <string name="winddown_section_write_the_loop">Write the loop. Then release it.</string>
+</resources>

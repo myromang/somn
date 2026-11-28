@@ -74,9 +74,9 @@ object ReleaseParser {
         )
     }
 
-    /** "v0.1.2" -> "0.1.2", anything else is returned as-is (never empty for a real release). */
+    /** Strip the tag prefix used by official and Korean standalone releases. */
     fun versionNameFromTag(tag: String): String {
-        val trimmed = tag.trim()
+        val trimmed = tag.trim().removePrefix("ko-")
         if (trimmed.length > 1 && (trimmed[0] == 'v' || trimmed[0] == 'V')) return trimmed.substring(1)
         return trimmed
     }

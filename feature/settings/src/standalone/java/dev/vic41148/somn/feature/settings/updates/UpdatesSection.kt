@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.settings.updates
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.settings.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -100,13 +102,13 @@ fun UpdatesSection(
     val phaseCanTakeWork = phase is UpdatesViewModel.Phase.Idle || phase is UpdatesViewModel.Phase.Error
     val checkingEnabled = phaseCanTakeWork && !checking
 
-    SettingSection(title = "Updates") {
+    SettingSection(title = stringResource(R.string.settings_updates)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Check for updates automatically",
+                text = stringResource(R.string.settings_update_auto),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -123,7 +125,7 @@ fun UpdatesSection(
 
         if (autoCheck) {
             Spacer(modifier = Modifier.height(8.dp))
-            val options = listOf(1 to "Daily", 7 to "Weekly")
+            val options = listOf(1 to stringResource(R.string.settings_update_daily), 7 to stringResource(R.string.settings_update_weekly))
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 options.forEachIndexed { index, (days, label) ->
                     SegmentedButton(
@@ -147,7 +149,7 @@ fun UpdatesSection(
         if (staged.isPresent) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Somn ${staged.versionName} is ready to install",
+                    text = stringResource(R.string.settings_update_ready, staged.versionName),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -155,7 +157,7 @@ fun UpdatesSection(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.size(8.dp))
-                        Text("Backing up your data first...")
+                        Text(stringResource(R.string.settings_backing_up_your_data_first))
                     }
                 }
                 if (phase is UpdatesViewModel.Phase.Downloading) {
@@ -170,7 +172,7 @@ fun UpdatesSection(
                             }
                         }
                     )
-                    Text("Downloading + verifying...", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.settings_downloading_verifying), style = MaterialTheme.typography.bodySmall)
                 }
                 Button(
                     onClick = {
@@ -182,19 +184,19 @@ fun UpdatesSection(
                 ) {
                     Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.size(8.dp))
-                    Text("Backup then Update")
+                    Text(stringResource(R.string.settings_backup_then_update))
                 }
                 TextButton(
                     onClick = { viewModel.skip(staged) },
                     modifier = Modifier.align(Alignment.End)
                 ) {
-                    Text("Not now")
+                    Text(stringResource(R.string.settings_not_now))
                 }
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = if (checking) "Checking for updates..." else "You're up to date",
+                    text = if (checking) stringResource(R.string.settings_update_checking) else stringResource(R.string.settings_update_current),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
@@ -205,7 +207,7 @@ fun UpdatesSection(
             }
             if (lastChecked != null) {
                 Text(
-                    text = "Last checked ${formatTimestamp(lastChecked)}",
+                    text = stringResource(R.string.settings_update_last_checked, formatTimestamp(lastChecked, stringResource(R.string.settings_update_never))),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -223,7 +225,7 @@ fun UpdatesSection(
             enabled = checkingEnabled,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Check for updates now")
+            Text(stringResource(R.string.settings_update_check_now))
         }
 
         Row(
@@ -233,14 +235,14 @@ fun UpdatesSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Version history",
+                text = stringResource(R.string.settings_update_version_history),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.weight(1f)
             )
             OutlinedButton(onClick = { haptics.tick(); onNavigateToUpdates() }) {
-                Text("Open")
+                Text(stringResource(R.string.settings_update_open_history))
             }
         }
     }
@@ -248,23 +250,20 @@ fun UpdatesSection(
     if (showInterstitial) {
         AlertDialog(
             onDismissRequest = { viewModel.onBackupInterstitialContinue() },
-            title = { Text("Back up your data first") },
+            title = { Text(stringResource(R.string.settings_back_up_your_data_first)) },
             text = {
                 Text(
-                    "Updating wipes nothing, but if the new version has a problem you'll want " +
-                        "your data safe before you tap Update. You haven't configured NAS Sync or a " +
-                        "recovery passphrase yet. A backup will still be created automatically either " +
-                        "way."
+                    stringResource(R.string.settings_copy_updating_wipes_nothing_but_if_the_new_version_has_a_problem_you_ll_want_your_data_safe_before_you_tap_update_you_haven_t_configured_nas_sync_or_a_recovery_passphrase_yet_a_backup_will_still_be_created_automatically_either_way)
                 )
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.onBackupInterstitialSetup(onNavigateToBackupSetup) }) {
-                    Text("Set Up Backup")
+                    Text(stringResource(R.string.settings_set_up_backup))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.onBackupInterstitialContinue() }) {
-                    Text("Continue Anyway")
+                    Text(stringResource(R.string.settings_continue_anyway))
                 }
             }
         )
@@ -273,7 +272,7 @@ fun UpdatesSection(
     SnackbarHost(hostState = snackbarHostState)
 }
 
-internal fun formatTimestamp(ms: Long?): String {
-    if (ms == null) return "never"
-    return SimpleDateFormat("MMM d, HH:mm", Locale.US).format(Date(ms))
+internal fun formatTimestamp(ms: Long?, never: String): String {
+    if (ms == null) return never
+    return SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "MMMdHm"), Locale.getDefault()).format(Date(ms))
 }

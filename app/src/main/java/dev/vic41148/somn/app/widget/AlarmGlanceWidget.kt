@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.text.format.DateFormat
 import android.widget.RemoteViews
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
@@ -20,6 +21,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import java.util.Calendar
 
 /**
  * 2x1 smart-alarm glance (spec §4.5): next enabled alarm large, its smart
@@ -82,10 +84,11 @@ class AlarmGlanceWidget : AppWidgetProvider() {
                         context.getString(R.string.widget_alarm_none_hint)
                     )
                 } else {
-                    views.setTextViewText(R.id.widget_alarm_time, next.alarm.timeFormatted)
+                    val alarmMinutes = next.alarm.hour * 60 + next.alarm.minute
+                    views.setTextViewText(R.id.widget_alarm_time, formatClock(context, alarmMinutes))
                     views.setTextViewText(
                         R.id.widget_alarm_window,
-                        windowLabel(next)
+                        windowLabel(context, next)
                     )
                 }
             } catch (e: Exception) {
@@ -120,28 +123,27 @@ class AlarmGlanceWidget : AppWidgetProvider() {
             return NextAlarm(next, next.hour * 60 + next.minute > nowMinutes)
         }
 
-        fun windowLabel(next: NextAlarm): String {
-            val start = (next.alarm.hour * 60 + next.alarm.minute -
-                next.alarm.wakeWindowMinutes + 1440) % 1440
-            val day = if (next.isToday) "Today" else "Tomorrow"
-            val label = next.alarm.label.ifBlank { null }
-            return buildString {
-                append("$day · ${formatClock(start)} – ${next.alarm.timeFormatted}")
-                if (label != null) append(" · $label")
-            }
+        fun windowLabel(context: Context, next: NextAlarm): String {
+            val end = next.alarm.hour * 60 + next.alarm.minute
+            val start = (end - next.alarm.wakeWindowMinutes + 1440) % 1440
+            val day = context.getString(if (next.isToday) R.string.widget_alarm_today else R.string.widget_alarm_tomorrow)
+            val window = context.getString(
+                R.string.widget_alarm_window, day, formatClock(context, start), formatClock(context, end)
+            )
+            return if (next.alarm.label.isBlank()) window else "$window · ${next.alarm.label}"
         }
 
-        fun formatClock(totalMinutes: Int): String {
-            val wrapped = ((totalMinutes % 1440) + 1440) % 1440
-            val h24 = wrapped / 60
-            val h = if (h24 % 12 == 0) 12 else h24 % 12
-            return "%d:%02d %s".format(h, wrapped % 60, if (h24 < 12) "AM" else "PM")
+        private fun formatClock(context: Context, minutes: Int): String {
+            val time = Calendar.getInstance().apply {
+                clear()
+                set(2000, Calendar.JANUARY, 1, minutes / 60, minutes % 60)
+            }
+            return DateFormat.getTimeFormat(context).format(time.time)
         }
 
         private fun nowMinutes(): Int {
-            val cal = java.util.Calendar.getInstance()
-            return cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 +
-                cal.get(java.util.Calendar.MINUTE)
+            val now = Calendar.getInstance()
+            return now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
         }
     }
 }

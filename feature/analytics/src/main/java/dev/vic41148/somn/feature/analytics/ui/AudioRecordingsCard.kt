@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.analytics.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.analytics.R
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.util.Log
@@ -298,7 +300,7 @@ private fun NowPlayingCard(
 ) {
     val playback = player.state
     val index = player.currentIndex
-    SleepCard(title = "Now Playing", modifier = modifier) {
+    SleepCard(title = stringResource(R.string.analytics_section_now_playing), modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             androidx.compose.foundation.layout.Box(
                 contentAlignment = Alignment.Center,
@@ -317,7 +319,7 @@ private fun NowPlayingCard(
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${event.type.label()} at ${formatTime(event.timestampMillis)}",
+                    text = stringResource(R.string.analytics_recording_event_time, event.type.label(), formatTime(event.timestampMillis)),
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
@@ -327,7 +329,7 @@ private fun NowPlayingCard(
                 )
             }
             IconButton(onClick = { player.stop() }) {
-                Icon(Icons.Default.Close, contentDescription = "Close player")
+                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.analytics_close_player))
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -336,7 +338,7 @@ private fun NowPlayingCard(
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Loading…",
+                    text = stringResource(R.string.analytics_loading),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -348,7 +350,7 @@ private fun NowPlayingCard(
                     color = MaterialTheme.colorScheme.error
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                TextButton(onClick = { player.play(event) }) { Text("Retry") }
+                TextButton(onClick = { player.play(event) }) { Text(stringResource(R.string.analytics_retry)) }
             }
             is ClipPlayback.Active -> {
                 var scrubbing by remember(event.id) { mutableStateOf(false) }
@@ -390,7 +392,7 @@ private fun NowPlayingCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = { player.previous() }) {
-                        Icon(Icons.Default.SkipPrevious, contentDescription = "Previous clip")
+                        Icon(Icons.Default.SkipPrevious, contentDescription = stringResource(R.string.analytics_previous_clip))
                     }
                     FilledTonalIconButton(
                         onClick = { player.toggle(event) },
@@ -406,7 +408,7 @@ private fun NowPlayingCard(
                         onClick = { player.next() },
                         enabled = index in 0 until player.queue.lastIndex
                     ) {
-                        Icon(Icons.Default.SkipNext, contentDescription = "Next clip")
+                        Icon(Icons.Default.SkipNext, contentDescription = stringResource(R.string.analytics_next_clip))
                     }
                     TextButton(onClick = { player.cycleSpeed() }) {
                         Text(speedLabel(playback.speed), style = MaterialTheme.typography.titleSmall)
@@ -496,13 +498,13 @@ fun AudioRecordingsCard(
                         ListItem(
                             headlineContent = {
                                 Text(
-                                    text = "${event.type.label()} at ${formatTime(event.timestampMillis)}",
+                                    text = stringResource(R.string.analytics_recording_event_time, event.type.label(), formatTime(event.timestampMillis)),
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                             },
                             supportingContent = {
                                 Text(
-                                    text = "${event.durationSeconds}s · ${event.intensityDecibels} dB",
+                                    text = stringResource(R.string.analytics_recording_duration_intensity, event.durationSeconds.toString(), event.intensityDecibels.toString()),
                                     style = MaterialTheme.typography.labelSmall
                                 )
                             },
@@ -519,7 +521,7 @@ fun AudioRecordingsCard(
                                     IconButton(onClick = { onShareClick(event) }) {
                                         Icon(
                                             Icons.Default.Share,
-                                            contentDescription = "Export ${event.type.label().lowercase()} clip"
+                                            contentDescription = stringResource(R.string.analytics_recording_export, event.type.label().lowercase())
                                         )
                                     }
                                     IconButton(onClick = { player.toggle(event) }) {
@@ -527,7 +529,7 @@ fun AudioRecordingsCard(
                                             if (activeId == event.id &&
                                                 (playback as? ClipPlayback.Active)?.paused == false
                                             ) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                            contentDescription = "Play ${event.type.label().lowercase()} clip"
+                                            contentDescription = stringResource(R.string.analytics_recording_play, event.type.label().lowercase())
                                         )
                                     }
                                 }

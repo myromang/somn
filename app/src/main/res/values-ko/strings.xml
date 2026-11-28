@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Somn</string>
+    <string name="widget_score_placeholder">--</string>
+    <string name="widget_no_data">아직 수면 데이터가 없습니다</string>
+    <string name="widget_toggle_idle">수면</string>
+    <string name="widget_toggle_hint_idle">눌러서 수면 추적 시작</string>
+    <string name="widget_toggle_desc">수면 추적을 시작하거나 진행 중인 추적 화면을 엽니다</string>
+    <string name="widget_daily_title">지난밤</string>
+    <string name="widget_daily_desc">지난밤의 수면 점수, 수면 시간 및 수면 효율</string>
+    <string name="widget_weekly_title">최근 7일</string>
+    <string name="widget_weekly_desc">최근 7일의 평균 점수, 수면 시간 및 기록한 밤 수</string>
+    <string name="widget_debt_title">수면 부족량</string>
+    <string name="widget_debt_desc">누적 수면 부족량 및 회복 팁</string>
+    <string name="widget_alarm_none">알람 없음</string>
+    <string name="widget_alarm_none_hint">눌러서 알람 설정</string>
+    <string name="widget_alarm_title">다음 알람</string>
+    <string name="widget_alarm_desc">다음 알람과 스마트 기상 시간 범위</string>
+    <string name="widget_rhythm_title">이번 주</string>
+    <string name="widget_rhythm_desc">이번 주 수면 기록과 기록한 밤 수</string>
+    <string name="widget_rhythm_count">7일 중 %1$d일 기록</string>
+    <string name="widget_track_tonight">아직 수면 데이터가 없습니다. 오늘 밤부터 추적해 보세요!</string>
+    <string name="widget_open_to_track">Somn을 열어 수면 추적을 시작하세요</string>
+    <string name="widget_duration_average">평균 %1$s</string>
+    <string name="widget_best_score">최고 %1$d점</string>
+    <plurals name="widget_nights_tracked">
+        <item quantity="other">%1$d일 기록</item>
+    </plurals>
+    <string name="widget_duration_hours_minutes">%1$d시간 %2$d분</string>
+    <string name="widget_duration_minutes">%1$d분</string>
+    <string name="nav_home">홈</string>
+    <string name="nav_habits">습관</string>
+    <string name="nav_history">기록</string>
+    <string name="nav_alarms">알람</string>
+    <string name="nav_settings">설정</string>
+    <string name="nav_select">%1$s 선택</string>
+</resources>

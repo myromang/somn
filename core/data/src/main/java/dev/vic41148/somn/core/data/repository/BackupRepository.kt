@@ -6,6 +6,7 @@ import android.provider.OpenableColumns
 import android.util.Log
 import androidx.documentfile.provider.DocumentFile
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.vic41148.somn.core.data.R
 import dev.vic41148.somn.core.data.backup.BoundedInputStream
 import dev.vic41148.somn.core.data.backup.PortableCrypto
 import dev.vic41148.somn.core.data.database.SleepDatabase
@@ -125,7 +126,7 @@ class BackupRepository @Inject constructor(
                     if (cursor.moveToFirst()) cursor.getLong(0) else -1L
                 } ?: -1L
             if (declaredSize > MAX_RESTORE_BYTES) {
-                return@withContext RestoreResult.Failure("Backup file is larger than expected")
+                return@withContext RestoreResult.Failure(context.getString(R.string.somn_restore_size))
             }
 
             val prefix = resolver.openInputStream(backupUri)?.use { input ->
@@ -137,11 +138,11 @@ class BackupRepository @Inject constructor(
                         offset += read
                     }
                 }
-            } ?: return@withContext RestoreResult.Failure("Could not open the backup file")
+            } ?: return@withContext RestoreResult.Failure(context.getString(R.string.somn_restore_open))
 
             val encrypted = portableCrypto.isPortableEnvelope(prefix)
             if (encrypted && passphrase.isNullOrBlank()) {
-                return@withContext RestoreResult.Failure("This backup is encrypted. Enter your recovery passphrase.")
+                return@withContext RestoreResult.Failure(context.getString(R.string.somn_restore_key_required))
             }
 
             // A device-bound Keystore blob from an older Somn names its own failure: no key
@@ -149,9 +150,7 @@ class BackupRepository @Inject constructor(
             // including raw ciphertext backups, which carry no SQLite header by design.
             if (!encrypted && !prefix.startsWithSqliteHeader() && looksLikeLegacyKeystoreBlob(prefix)) {
                 return@withContext RestoreResult.Failure(
-                    "This backup was encrypted with a device-bound key from an older version of " +
-                        "Somn and can only be restored on the device that wrote it. No recovery " +
-                        "key can open it."
+                    context.getString(R.string.somn_restore_legacy_key)
                 )
             }
 
@@ -166,10 +165,10 @@ class BackupRepository @Inject constructor(
                         bounded.copyTo(output)
                     }
                 }
-            } ?: return@withContext RestoreResult.Failure("Could not open the backup file")
+            } ?: return@withContext RestoreResult.Failure(context.getString(R.string.somn_restore_open))
 
             if (staging.length() > MAX_RESTORE_BYTES) {
-                return@withContext RestoreResult.Failure("Backup file is larger than expected")
+                return@withContext RestoreResult.Failure(context.getString(R.string.somn_restore_size))
             }
 
             val key = keyManager.getOrCreatePassphrase()
@@ -177,7 +176,7 @@ class BackupRepository @Inject constructor(
             if (looksLikeSqlite(staging)) {
                 if (!keyManager.passesIntegrityCheck(staging, null)) {
                     return@withContext RestoreResult.Failure(
-                        "Backup failed its integrity check and was not restored"
+                        context.getString(R.string.somn_restore_integrity)
                     )
                 }
                 // Only now is it safe to touch the live database.
@@ -189,7 +188,7 @@ class BackupRepository @Inject constructor(
                 // file). It only opens with this install's key.
                 if (!keyManager.passesIntegrityCheck(staging, key)) {
                     return@withContext RestoreResult.Failure(
-                        "Backup failed its integrity check and was not restored"
+                        context.getString(R.string.somn_restore_integrity)
                     )
                 }
                 checkpointWal()
@@ -200,7 +199,7 @@ class BackupRepository @Inject constructor(
                 File("${target.path}-shm").delete()
             } else {
                 return@withContext RestoreResult.Failure(
-                    "This file is not a readable Somn backup"
+                    context.getString(R.string.somn_restore_invalid)
                 )
             }
 
@@ -208,7 +207,7 @@ class BackupRepository @Inject constructor(
             RestoreResult.SuccessRestartRequired
         } catch (e: Exception) {
             Log.e(TAG, "Restore failed (${e.javaClass.simpleName})")
-            RestoreResult.Failure(e.message ?: "Restore failed")
+            RestoreResult.Failure(e.message ?: context.getString(R.string.somn_restore_failed))
         } finally {
             staging.delete()
         }

@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -27,26 +28,26 @@ class NotificationEngine @Inject constructor(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val alertsChannel = NotificationChannel(
                 CHANNEL_ALERTS,
-                "Health Alerts",
+                context.getString(R.string.health_alerts),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Critical alerts like PPDRisk or Deep Sleep Deficit"
+                description = context.getString(R.string.health_alerts_description)
             }
 
             val reportsChannel = NotificationChannel(
                 CHANNEL_REPORTS,
-                "Weekly Reports",
+                context.getString(R.string.weekly_reports),
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = "Weekly sleep summaries and habit insights"
+                description = context.getString(R.string.weekly_reports_description)
             }
 
             val remindersChannel = NotificationChannel(
                 CHANNEL_REMINDERS,
-                "Habit Reminders",
+                context.getString(R.string.habit_reminders),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Gentle reminders for wind-down and habits"
+                description = context.getString(R.string.habit_reminders_description)
             }
 
             notificationManager.createNotificationChannels(
@@ -54,6 +55,14 @@ class NotificationEngine @Inject constructor(
             )
         }
     }
+
+    fun showNotification(
+        id: Int,
+        channelId: String,
+        @StringRes title: Int,
+        @StringRes content: Int,
+        intent: Intent? = null
+    ) = showNotification(id, channelId, context.getString(title), context.getString(content), intent)
 
     fun showNotification(
         id: Int,

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_section">Backup</string>
+    <string name="settings_change_directory">Change Directory</string>
+    <string name="settings_encrypted_backup">Your recovery key encrypts the backups</string>
+    <string name="settings_export_import_section">Export &amp; Import</string>
+    <string name="settings_generate_recovery_key">Generate Recovery Key</string>
+    <string name="settings_import_limitations">Best effort import. Sleep as Android documents no official export format, so cycle and biological context, sleep stages, and audio events do not transfer.</string>
+    <string name="settings_local_backup_only">You set no recovery key. Backups stay on this device only. Off-site sync stays off. An upload is not a backup when it dies with the phone.</string>
+    <string name="settings_recovery_key_section">Recovery Key</string>
+    <string name="settings_replace_key_warning">You can open the existing backups only with the current key. Keep the key somewhere safe. Without the key you lose access to the backups.</string>
+    <string name="settings_replace_recovery_key_action">Replace Recovery Key</string>
+    <string name="settings_restore_key_prompt">This replaces all sleep data on this device. Enter your recovery key if the backup is encrypted. Leave the field blank if the backup is not encrypted.</string>
+    <string name="settings_restore_overwrites_data">Replace everything on this device with the contents of a backup file. The app re-arms the restored alarms automatically on the next app start.</string>
+    <string name="settings_restore_section">Restore</string>
+    <string name="settings_save_key_warning">You see this key once. Without the key you cannot open an encrypted backup. We cannot open it either.</string>
+    <string name="settings_select_backup_directory">Select Backup Directory</string>
+    <string name="settings_update_auto">Check for updates automatically</string>
+    <string name="settings_update_check_now">Check for updates now</string>
+    <string name="settings_update_checking">Checking for updates...</string>
+    <string name="settings_update_current">You\'re up to date</string>
+    <string name="settings_update_daily">Daily</string>
+    <string name="settings_update_last_checked">Last checked %1$s</string>
+    <string name="settings_update_never">never</string>
+    <string name="settings_update_open_history">Open</string>
+    <string name="settings_update_ready">Somn %1$s is ready to install</string>
+    <string name="settings_update_version_history">Version history</string>
+    <string name="settings_update_weekly">Weekly</string>
+</resources>

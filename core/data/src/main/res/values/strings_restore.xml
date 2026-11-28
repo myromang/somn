@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="somn_restore_size">Backup file is larger than expected</string>
+    <string name="somn_restore_open">Could not open the backup file</string>
+    <string name="somn_restore_key_required">This backup is encrypted. Enter your recovery passphrase.</string>
+    <string name="somn_restore_legacy_key">This backup was encrypted with a device-bound key from an older version of Somn and can only be restored on the device that wrote it. No recovery key can open it.</string>
+    <string name="somn_restore_integrity">Backup failed its integrity check and was not restored</string>
+    <string name="somn_restore_invalid">This file is not a readable Somn backup</string>
+    <string name="somn_restore_failed">Restore failed</string>
+</resources>

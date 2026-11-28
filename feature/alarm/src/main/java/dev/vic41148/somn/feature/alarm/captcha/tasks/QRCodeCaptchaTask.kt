@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.alarm.captcha.tasks
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.alarm.R
 import android.util.Log
 import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -130,7 +132,7 @@ class QRCodeCaptchaTask : CaptchaTask {
                     shape = MaterialTheme.shapes.medium
                 ) {
                     Text(
-                        text = "Scan your configured QR code to dismiss the alarm",
+                        text = stringResource(R.string.alarm_scan_your_configured_qr_code_to_dismiss_the_alarm),
                         modifier = Modifier.padding(16.dp),
                         style = MaterialTheme.typography.bodyLarge
                     )

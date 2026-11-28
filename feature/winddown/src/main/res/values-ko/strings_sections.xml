@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winddown_section_adhd_cooldown">ADHD 긴장 완화</string>
+    <string name="winddown_section_break_hyperfocus">패턴을 눌러 과집중 상태에서 벗어나세요</string>
+    <string name="winddown_section_breathing_subtitle">4초 들이마시고, 7초 참고, 8초 내쉬세요</string>
+    <string name="winddown_section_breathing_title">4-7-8 호흡 운동</string>
+    <string name="winddown_section_cognitive_dump">생각 내려놓기</string>
+    <string name="winddown_section_write_the_loop">반복되는 생각을 적고 마음에서 내려놓으세요.</string>
+</resources>

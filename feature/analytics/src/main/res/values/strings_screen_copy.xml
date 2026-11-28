@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analytics_copy_connect_a_wearable_in_settings_through_health_connect_your_resting_heart_rate_hrv_oxygen_and_skin_temperature_appear_here_against_your_own_usual_range">Connect a wearable in Settings through Health Connect. Your resting heart rate, HRV, oxygen, and skin temperature appear here against your own usual range.</string>
+    <string name="analytics_copy_ranges_are_your_own_last_14_nights_they_are_not_population_averages_a_flag_means_you_moved_from_your_usual_it_does_not_mean_that_a_number_is_wrong">Ranges are your own last 14 nights. They are not population averages. A flag means you moved from your usual. It does not mean that a number is wrong.</string>
+    <string name="analytics_copy_the_app_needs_nights_on_weekdays_and_weekends_to_compare_your_midpoints_weekend_tracking_fills_this_gap">The app needs nights on weekdays and weekends to compare your midpoints. Weekend tracking fills this gap.</string>
+    <string name="analytics_copy_track_a_few_more_nights_include_at_least_one_weekend_night_your_chronotype_social_jet_lag_and_seasonal_patterns_appear_here">Track a few more nights. Include at least one weekend night. Your chronotype, social jet lag, and seasonal patterns appear here.</string>
+    <string name="analytics_copy_you_forgot_to_start_tracking_enter_the_best_times_you_remember_the_app_stores_only_the_bed_and_wake_times_it_has_no_sensor_data_it_estimates_the_score_from_duration_alone">You forgot to start tracking. Enter the best times you remember. The app stores only the bed and wake times. It has no sensor data. It estimates the score from duration alone.</string>
+</resources>

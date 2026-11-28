@@ -1,5 +1,7 @@
 package dev.vic41148.somn.app.updates
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.app.R
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -33,7 +35,7 @@ fun UpdateRestorePrompt(
     if (currentOffer != null) {
         AlertDialog(
             onDismissRequest = { viewModel.decline() },
-            title = { Text("Restore your data?") },
+            title = { Text(stringResource(R.string.app_restore_your_data)) },
             text = {
                 if (restoring) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp))
@@ -49,12 +51,12 @@ fun UpdateRestorePrompt(
                     onClick = { viewModel.restore(currentOffer) },
                     enabled = !restoring
                 ) {
-                    Text("Restore")
+                    Text(stringResource(R.string.app_restore))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.decline() }, enabled = !restoring) {
-                    Text("Not now")
+                    Text(stringResource(R.string.app_not_now))
                 }
             }
         )
@@ -65,7 +67,7 @@ fun UpdateRestorePrompt(
             onDismissRequest = { viewModel.dismissResult() },
             title = { Text(message) },
             confirmButton = {
-                TextButton(onClick = { viewModel.dismissResult() }) { Text("OK") }
+                TextButton(onClick = { viewModel.dismissResult() }) { Text(stringResource(R.string.app_ok)) }
             }
         )
     }

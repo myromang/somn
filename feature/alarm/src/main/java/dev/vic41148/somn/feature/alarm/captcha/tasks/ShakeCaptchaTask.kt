@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.alarm.captcha.tasks
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.alarm.R
 import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -72,7 +74,7 @@ class ShakeCaptchaTask : CaptchaTask {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Shake your phone hard!",
+                text = stringResource(R.string.alarm_shake_your_phone_hard),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -85,7 +87,7 @@ class ShakeCaptchaTask : CaptchaTask {
             )
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                text = "${(progress * 100).toInt()}% Done",
+                text = stringResource(R.string.alarm_shake_progress, (progress * 100).toInt()),
                 style = MaterialTheme.typography.bodyLarge
             )
         }

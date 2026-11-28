@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.analytics.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.analytics.R
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -73,10 +75,10 @@ fun ReportsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Reports") },
+                title = { Text(stringResource(R.string.analytics_reports)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.analytics_back))
                     }
                 }
             )
@@ -100,7 +102,7 @@ fun ReportsScreen(
             if (summary == null) {
                 SleepCard {
                     Text(
-                        "No nights in this period yet.",
+                        stringResource(R.string.analytics_no_nights_in_this_period_yet),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -240,7 +242,7 @@ fun ReportsScreen(
                             }
                         },
                         modifier = Modifier.weight(1f)
-                    ) { Text("Share PDF") }
+                    ) { Text(stringResource(R.string.analytics_share_pdf)) }
                 }
             }
             status?.let {

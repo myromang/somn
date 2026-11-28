@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_baseline_nights">개인 기준에 반영된 수면 %1$d일</string>
+    <string name="tracking_baseline_starting">3일 중 %1$d일 기록 · 개인 기준 설정 중</string>
+    <string name="tracking_epochs_recorded">측정 구간 %1$d개 기록</string>
+    <string name="tracking_home_duration">%1$d시간 %2$d분</string>
+</resources>

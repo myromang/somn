@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.habits.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.habits.R
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -68,10 +70,10 @@ fun SleepDebtDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Sleep Debt") },
+                title = { Text(stringResource(R.string.habits_sleep_debt)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.habits_back))
                     }
                 }
             )
@@ -86,7 +88,7 @@ fun SleepDebtDetailScreen(
     ) {
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "Your last 14 nights",
+            text = stringResource(R.string.habits_your_last_14_nights),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -113,7 +115,7 @@ fun SleepDebtDetailScreen(
 
         // ---- 14-day bar chart ----
         Text(
-            text = "14-Day Breakdown",
+            text = stringResource(R.string.habits_14_day_breakdown),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onBackground
@@ -134,7 +136,7 @@ fun SleepDebtDetailScreen(
             if (recoveryPlan.additionalMinutesPerNight > 0) {
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
-                    text = "Recovery Plan",
+                    text = stringResource(R.string.habits_recovery_plan),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onBackground

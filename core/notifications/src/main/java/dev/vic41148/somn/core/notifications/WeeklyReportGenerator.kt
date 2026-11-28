@@ -35,8 +35,8 @@ class WeeklyReportGenerator @AssistedInject constructor(
                 // ringing alarm's notification (alerts must never share ids, per the 1001 fix).
                 id = 2002,
                     channelId = NotificationEngine.CHANNEL_REPORTS,
-                    title = "Weekly Sleep Report",
-                    content = "No sleep sessions were tracked this week. Try tracking tonight to start building insights!"
+                    title = applicationContext.getString(R.string.weekly_report_title),
+                    content = applicationContext.getString(R.string.weekly_report_empty)
                 )
                 return Result.success()
             }
@@ -50,24 +50,24 @@ class WeeklyReportGenerator @AssistedInject constructor(
             val durationMins = (avgDuration % 60).toInt()
 
             val trend = when {
-                avgScore >= 80 -> "Great week of showing up."
-                avgScore >= 60 -> "Steady week."
-                else -> "Recovering week. Logging matters more than scores."
+                avgScore >= 80 -> applicationContext.getString(R.string.weekly_report_good)
+                avgScore >= 60 -> applicationContext.getString(R.string.weekly_report_steady)
+                else -> applicationContext.getString(R.string.weekly_report_recovering)
             }
 
-            val content = buildString {
-                append("$totalNights nights tracked | ")
-                append("Avg Score: ${avgScore.toInt()} | ")
-                append("Avg Duration: ${durationHours}h ${durationMins}m | ")
-                append("Avg Efficiency: ${avgEfficiency.toInt()}%\n")
-                append(trend)
-            }
+            val nights = applicationContext.resources.getQuantityString(
+                R.plurals.weekly_report_nights, totalNights, totalNights
+            )
+            val content = applicationContext.getString(
+                R.string.weekly_report_summary,
+                nights, avgScore.toInt(), durationHours, durationMins, avgEfficiency.toInt(), trend
+            )
 
             notificationEngine.showNotification(
                 // 2002, NOT 2001: same rationale as the sibling call above (alarm FGS owns 2001).
                 id = 2002,
                 channelId = NotificationEngine.CHANNEL_REPORTS,
-                title = "Weekly Sleep Report",
+                title = applicationContext.getString(R.string.weekly_report_title),
                 content = content
             )
 

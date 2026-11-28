@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analytics_add_a_manual_entry">수동 기록 추가</string>
+    <string name="analytics_add_a_missed_night">놓친 수면 기록 추가</string>
+    <string name="analytics_add_manual_entry">수면 수동 기록 추가</string>
+    <string name="analytics_add_session">수면 기록 추가</string>
+    <string name="analytics_back">뒤로</string>
+    <string name="analytics_bed_time">취침 시간</string>
+    <string name="analytics_change">변경</string>
+    <string name="analytics_circadian_insights">생체 리듬 분석</string>
+    <string name="analytics_clear">지우기</string>
+    <string name="analytics_close_player">재생기 닫기</string>
+    <string name="analytics_delete">삭제</string>
+    <string name="analytics_export">내보내기</string>
+    <string name="analytics_loading">불러오는 중…</string>
+    <string name="analytics_next_clip">다음 녹음</string>
+    <string name="analytics_no_nights_in_this_period_yet">이 기간에 기록된 수면이 없습니다.</string>
+    <string name="analytics_no_recording_kept_for_this_event">이 이벤트에 저장된 녹음이 없습니다.</string>
+    <string name="analytics_no_tags_yet_they_appear_here_after_your_first_tagged_night">아직 태그가 없습니다. 수면 기록에 태그를 추가하면 여기에 표시됩니다.</string>
+    <string name="analytics_previous_clip">이전 녹음</string>
+    <string name="analytics_reports">보고서</string>
+    <string name="analytics_retry">다시 시도</string>
+    <string name="analytics_share_pdf">PDF 공유</string>
+    <string name="analytics_the_app_reviews_your_recent_nights">앱이 최근 수면 기록을 분석합니다.</string>
+    <string name="analytics_the_night_appears_in_history_and_trends_like_any_other_session">이 수면 기록도 다른 기록과 함께 기록 및 추이 화면에 표시됩니다.</string>
+    <string name="analytics_track_a_few_more_nights_to_see_trends_over_time">수면을 며칠 더 기록하면 추이를 볼 수 있습니다.</string>
+    <string name="analytics_trends">추이</string>
+    <string name="analytics_view_circadian_insights">생체 리듬 분석 보기</string>
+    <string name="analytics_view_reports">보고서 보기</string>
+    <string name="analytics_view_trends">추이 보기</string>
+    <string name="analytics_view_vitals">생체 지표 보기</string>
+    <string name="analytics_vitals">생체 지표</string>
+    <string name="analytics_wake_time">기상 시간</string>
+    <string name="analytics_weekday_midpoint">평일 수면 중간 시각:</string>
+    <string name="analytics_weekend_midpoint">주말 수면 중간 시각:</string>
+</resources>

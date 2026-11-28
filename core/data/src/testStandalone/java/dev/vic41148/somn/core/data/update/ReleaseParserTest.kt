@@ -47,6 +47,11 @@ class ReleaseParserTest {
         assertEquals("https://github.com/x/somn/releases/download/v0.2.0/somn-release.apk", release.apkUrl)
         assertEquals("2026-08-30T12:00:00Z", release.publishedAt)
         assertTrue(!release.isPrerelease)
+
+        val korean = ReleaseParser.parseLatest(releaseJson(tag = "ko-v0.2.1"))
+        assertEquals("ko-v0.2.1", korean.tag)
+        assertEquals("0.2.1", korean.versionName)
+        assertEquals("https://github.com/x/somn/releases/download/ko-v0.2.1/somn-release.apk", korean.apkUrl)
     }
 
     @Test
