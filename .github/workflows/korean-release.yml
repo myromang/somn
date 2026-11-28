@@ -96,7 +96,6 @@ jobs:
         if: steps.upstream.outputs.tag != ''
         run: |
           set -euo pipefail
-          sdkmanager 'platforms;android-35' 'platforms;android-36'
           ./gradlew testStandaloneDebugUnitTest testDebugUnitTest lintStandaloneRelease \
             :app:assembleStandaloneRelease --no-daemon -Dorg.gradle.java.home="$JAVA_HOME" \
             "-PsomnUpdateRepository=$GITHUB_REPOSITORY"
