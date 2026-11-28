@@ -188,13 +188,25 @@ jobs:
             --v1-signing-enabled false --out "$apk" \
             "$RUNNER_TEMP/somn-build/unsigned.apk"
           actual=$("$apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
-          [[ "${actual,,}" == "${CERT_SHA256,,}" ]]
+          if [[ "${actual,,}" != "${CERT_SHA256,,}" ]]; then
+            echo "::error::APK certificate fingerprint differs from ANDROID_SIGNING_CERT_SHA256. APK fingerprint: $actual"
+            exit 1
+          fi
           package=$("$aapt" dump badging "$apk" | sed -n '1p')
-          [[ "$package" == "package: name='dev.vic41148.somn' "* ]]
-          [[ "$package" == *" versionName='${TAG#v}'"* ]]
+          if [[ "$package" != "package: name='dev.vic41148.somn' "* ]]; then
+            echo "::error::Unexpected APK package metadata: $package"
+            exit 1
+          fi
+          if [[ "$package" != *" versionName='${TAG#v}'"* ]]; then
+            echo "::error::APK version name is not ${TAG#v}: $package"
+            exit 1
+          fi
           IFS=. read -r major minor patch <<< "${TAG#v}"
           version_code=$((10#$major * 1000000 + 10#$minor * 1000 + 10#$patch))
-          [[ "$package" == *" versionCode='$version_code'"* ]]
+          if [[ "$package" != *" versionCode='$version_code'"* ]]; then
+            echo "::error::APK version code is not $version_code: $package"
+            exit 1
+          fi
           sha256sum "$apk" > checksums.txt
 
       - name: Verify continuity with the previous release
