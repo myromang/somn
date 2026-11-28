@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winddown_adhd_cooldown">ADHD 긴장 완화</string>
+    <string name="winddown_back">뒤로</string>
+    <string name="winddown_breathing_exercise">호흡 운동</string>
+    <string name="winddown_cognitive_dump">생각 내려놓기</string>
+    <string name="winddown_disengage_hyperfocus">과집중 풀기</string>
+    <string name="winddown_enter_any_lingering_thoughts_or_worries_the_app_saves_nothing_permanently_the_entry_leaves_your_mind_for_now">머릿속에 남은 생각이나 걱정을 적어 보세요. 내용은 저장되지 않습니다. 잠시 마음에서 내려놓으세요.</string>
+    <string name="winddown_exercises_to_settle_your_mind_before_bed">잠들기 전 마음을 가라앉히는 연습</string>
+    <string name="winddown_let_it_go">내려놓기</string>
+    <string name="winddown_tap_the_pattern_to_break_cognitive_loops">패턴을 눌러 반복되는 생각에서 벗어나세요.</string>
+    <string name="winddown_what_is_on_your_mind">어떤 생각이 드나요?</string>
+    <string name="winddown_wind_down_toolkit">취침 준비 도구</string>
+</resources>

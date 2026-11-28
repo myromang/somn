@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.settings.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.settings.R
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -51,12 +53,11 @@ fun CrashLogRow(context: Context) {
     }
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = "Crash log",
+            text = stringResource(R.string.settings_crash_log),
             style = MaterialTheme.typography.bodyMedium
         )
         Text(
-            text = "Somn keeps the last few crash reports on this device only. " +
-                "Copy the latest one to attach it to a bug report.",
+            text = stringResource(R.string.settings_copy_somn_keeps_the_last_few_crash_reports_on_this_device_only_copy_the_latest_one_to_attach_it_to_a_bug_report),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -75,7 +76,7 @@ fun CrashLogRow(context: Context) {
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Copy latest crash report")
+            Text(stringResource(R.string.settings_copy_latest_crash_report))
         }
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedButton(
@@ -88,7 +89,7 @@ fun CrashLogRow(context: Context) {
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Export latest crash report")
+            Text(stringResource(R.string.settings_export_latest_crash_report))
         }
         status?.let {
             Spacer(modifier = Modifier.height(4.dp))

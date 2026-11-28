@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.settings.updates
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.settings.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,18 +68,18 @@ fun UpdatesScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
             }
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-                text = "Version History",
+                text = stringResource(R.string.settings_copy_version_history),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
         }
 
         Text(
-            text = "Installed: Somn ${currentVersionName}",
+            text = stringResource(R.string.settings_installed_version, currentVersionName),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -91,7 +93,7 @@ fun UpdatesScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Somn ${staged.versionName} is ready to install",
+                        text = stringResource(R.string.settings_update_ready, staged.versionName),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -115,7 +117,7 @@ fun UpdatesScreen(
                     ) {
                         Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.size(8.dp))
-                        Text("Backup then Update")
+                        Text(stringResource(R.string.settings_backup_then_update))
                     }
                 }
             }
@@ -127,7 +129,7 @@ fun UpdatesScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(12.dp))
-                    Text("Loading releases...")
+                    Text(stringResource(R.string.settings_copy_loading_releases))
                 }
             }
 
@@ -137,7 +139,7 @@ fun UpdatesScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error
                 )
-                TextButton(onClick = { viewModel.loadHistory() }) { Text("Retry") }
+                TextButton(onClick = { viewModel.loadHistory() }) { Text(stringResource(R.string.settings_retry)) }
             }
 
             else -> {
@@ -157,7 +159,7 @@ fun UpdatesScreen(
     downgradeCandidate?.let { release ->
         AlertDialog(
             onDismissRequest = { viewModel.cancelDowngrade() },
-            title = { Text("Downgrade to Somn ${release.versionName}?") },
+            title = { Text(stringResource(R.string.settings_downgrade_confirmation, release.versionName)) },
             text = {
                 Text(
                     "Android won't install an older version over a newer one. You'll download " +
@@ -168,11 +170,11 @@ fun UpdatesScreen(
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.confirmDowngrade(release) }) {
-                    Text("Download & Remove")
+                    Text(stringResource(R.string.settings_copy_download_remove))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { viewModel.cancelDowngrade() }) { Text("Cancel") }
+                TextButton(onClick = { viewModel.cancelDowngrade() }) { Text(stringResource(R.string.settings_cancel)) }
             }
         )
     }
@@ -214,7 +216,7 @@ private fun ReleaseHistoryRow(
                     onClick = onDowngrade,
                     enabled = !isDisabled
                 ) {
-                    Text("Downgrade")
+                    Text(stringResource(R.string.settings_copy_downgrade))
                 }
             }
         }

@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.tracking.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.tracking.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -86,7 +88,7 @@ fun MorningReviewScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Good Morning!",
+            text = stringResource(R.string.tracking_good_morning),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold
         )
@@ -96,11 +98,11 @@ fun MorningReviewScreen(
         // Incomplete-night banner (REL-02): tracking stopped early, e.g. app/service was killed
         if (session.isPartial) {
             SleepCard(
-                title = "Incomplete Night",
+                title = stringResource(R.string.tracking_section_incomplete_night),
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer
             ) {
                 Text(
-                    text = "Tracking stopped early. This session may be missing data from later in the night.",
+                    text = stringResource(R.string.tracking_tracking_stopped_early_this_session_may_be_missing_data_from_later_in_the_night),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
@@ -111,12 +113,11 @@ fun MorningReviewScreen(
         // Oversleep banner (SESS-03)
         if (session.isOversleep) {
             SleepCard(
-                title = "Oversleep Detected",
+                title = stringResource(R.string.tracking_section_oversleep_detected),
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer
             ) {
                 Text(
-                    text = "This session ran well beyond your target sleep duration. Oversleeping can " +
-                        "leave you groggy. Consider a consistent wake time even on rest days.",
+                    text = stringResource(R.string.tracking_copy_this_session_ran_well_beyond_your_target_sleep_duration_oversleeping_can_leave_you_groggy_consider_a_consistent_wake_time_even_on_rest_days),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
@@ -147,7 +148,7 @@ fun MorningReviewScreen(
 
         // Hypnogram
         if (epochs.isNotEmpty()) {
-            SleepCard(title = "Sleep Stages") {
+            SleepCard(title = stringResource(R.string.tracking_section_sleep_stages)) {
                 val hypnogramStages = remember(epochs) { epochs.map { it.stage } }
                 HypnogramWithTable(
                     stages = hypnogramStages,
@@ -172,7 +173,7 @@ fun MorningReviewScreen(
         // Sickness Flag Card
         if (session.coughEventCount >= 3) {
             SleepCard(
-                title = "Health Alert",
+                title = stringResource(R.string.tracking_section_health_alert),
                 containerColor = MaterialTheme.colorScheme.errorContainer
             ) {
                 Row(
@@ -188,13 +189,13 @@ fun MorningReviewScreen(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
-                            text = "Unusual breathing patterns detected",
+                            text = stringResource(R.string.tracking_unusual_breathing_patterns_detected),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
                         Text(
-                            text = "We noticed frequent coughing during the night. Monitor your symptoms.",
+                            text = stringResource(R.string.tracking_we_noticed_frequent_coughing_during_the_night_monitor_your_symptoms),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -205,7 +206,7 @@ fun MorningReviewScreen(
         }
 
         // Key metrics
-        SleepCard(title = "Sleep Stats") {
+        SleepCard(title = stringResource(R.string.tracking_section_sleep_stats)) {
             PillRow {
                 val hours = session.sleepDurationMinutes / 60
                 val mins = session.sleepDurationMinutes % 60
@@ -223,7 +224,7 @@ fun MorningReviewScreen(
 
         // Audio Events
         if (audioEvents.isNotEmpty()) {
-            SleepCard(title = "Audio Events") {
+            SleepCard(title = stringResource(R.string.tracking_section_audio_events)) {
                 PillRow {
                     val snoreCount = audioEvents.count { it.type == AudioEventType.SNORE }
                     val coughCount = audioEvents.count { it.type == AudioEventType.COUGH }
@@ -273,8 +274,8 @@ fun MorningReviewScreen(
             value = notes,
             onValueChange = { notes = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Notes (optional)") },
-            placeholder = { Text("How was your night?") },
+            label = { Text(stringResource(R.string.tracking_notes_optional)) },
+            placeholder = { Text(stringResource(R.string.tracking_how_was_your_night)) },
             minLines = 2,
             maxLines = 4
         )
@@ -293,7 +294,7 @@ fun MorningReviewScreen(
         ) {
             Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Done", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.tracking_done), style = MaterialTheme.typography.titleMedium)
         }
 
         Spacer(modifier = Modifier.height(16.dp))

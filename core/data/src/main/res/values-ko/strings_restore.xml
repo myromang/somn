@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="somn_restore_size">백업 파일의 용량이 너무 큽니다</string>
+    <string name="somn_restore_open">백업 파일을 열 수 없습니다</string>
+    <string name="somn_restore_key_required">암호화한 백업입니다. 복구 키를 입력하세요.</string>
+    <string name="somn_restore_legacy_key">이전 버전의 Somn에서 기기에 묶인 키로 암호화한 백업입니다. 백업을 만든 기기에서만 복원할 수 있으며 복구 키로는 열 수 없습니다.</string>
+    <string name="somn_restore_integrity">백업 파일의 무결성 검사에 실패하여 복원하지 않았습니다</string>
+    <string name="somn_restore_invalid">이 파일을 Somn 백업으로 읽을 수 없습니다</string>
+    <string name="somn_restore_failed">복원 실패</string>
+</resources>

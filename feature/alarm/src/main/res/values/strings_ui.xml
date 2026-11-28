@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarm_a_missed_alarm_never_got_a_wake_confirmation">A missed alarm never got a wake confirmation.</string>
+    <string name="alarm_add_alarm">Add alarm</string>
+    <string name="alarm_alarm_history">Alarm history</string>
+    <string name="alarm_alarm_history_label">Alarm History</string>
+    <string name="alarm_alarms">Alarms</string>
+    <string name="alarm_alarms_that_ring_get_snoozed_dismissed_or_missed_appear_here">Alarms that ring, get snoozed, dismissed, or missed appear here.</string>
+    <string name="alarm_are_you_awake">Are You Awake?</string>
+    <string name="alarm_back">Back</string>
+    <string name="alarm_clear">Clear</string>
+    <string name="alarm_delete">Delete</string>
+    <string name="alarm_i_am_awake">I am Awake</string>
+    <string name="alarm_label_optional">Label (optional)</string>
+    <string name="alarm_no_alarm_events_yet">No alarm events yet</string>
+    <string name="alarm_no_alarms_set">No alarms set</string>
+    <string name="alarm_place_the_back_of_your_phone_against_the_tag">Place the back of your phone against the tag.</string>
+    <string name="alarm_repeat_on">Repeat on</string>
+    <string name="alarm_result">Result</string>
+    <string name="alarm_scan_your_configured_qr_code_to_dismiss_the_alarm">Scan your configured QR code to dismiss the alarm</string>
+    <string name="alarm_sequence">Sequence</string>
+    <string name="alarm_shake_your_phone_hard">Shake your phone hard!</string>
+    <string name="alarm_snooze">Snooze</string>
+    <string name="alarm_solve_to_dismiss_the_alarm">Solve to dismiss the alarm</string>
+    <string name="alarm_submit">Submit</string>
+    <string name="alarm_tap_to_create_your_first_smart_alarm">Tap + to create your first smart alarm</string>
+    <string name="alarm_tap_your_nfc_tag_to_dismiss_the_alarm">Tap your NFC tag to dismiss the alarm</string>
+    <string name="alarm_the_alarm_will_try_to_wake_you_during_light_sleep_within_this_window_before_your_set_time">The alarm will try to wake you during light sleep within this window before your set time.</string>
+    <string name="alarm_type_the_sequence_exactly_to_dismiss_the_alarm">Type the sequence exactly to dismiss the alarm</string>
+    <string name="alarm_unlocked">Unlocked!</string>
+</resources>

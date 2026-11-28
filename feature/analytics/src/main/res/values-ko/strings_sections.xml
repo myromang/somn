@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analytics_section_audio_events">오디오 이벤트</string>
+    <string name="analytics_section_audio_timeline">오디오 타임라인</string>
+    <string name="analytics_section_chronotype">수면 시간 유형</string>
+    <string name="analytics_section_contributors">영향을 준 요인</string>
+    <string name="analytics_section_cycle_phase">주기 단계</string>
+    <string name="analytics_section_filter_event_type">이벤트 유형으로 필터링</string>
+    <string name="analytics_section_filter_session_type">수면 유형으로 필터링</string>
+    <string name="analytics_section_morning_mood">아침 기분</string>
+    <string name="analytics_section_no_wearable_data">웨어러블 데이터가 아직 없습니다</string>
+    <string name="analytics_section_not_enough_nights">수면 기록이 아직 부족합니다</string>
+    <string name="analytics_section_notes">메모</string>
+    <string name="analytics_section_now_playing">재생 중</string>
+    <string name="analytics_section_overnight_vitals">밤사이 생체 지표</string>
+    <string name="analytics_section_rhythm_loading">수면 리듬을 분석하는 중</string>
+    <string name="analytics_section_seasonal_trends">계절별 추이</string>
+    <string name="analytics_section_sleep_metrics">수면 지표</string>
+    <string name="analytics_section_social_jet_lag">사회적 시차</string>
+    <string name="analytics_section_tags">태그</string>
+    <string name="analytics_section_trends_comparison">최근 기록과 평균 비교</string>
+    <string name="analytics_section_vitals_loading">생체 지표를 불러오는 중</string>
+</resources>

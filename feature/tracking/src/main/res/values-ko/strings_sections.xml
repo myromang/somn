@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_section_audio_events">오디오 이벤트</string>
+    <string name="tracking_section_health_alert">건강 알림</string>
+    <string name="tracking_section_incomplete_night">추적이 중단된 수면</string>
+    <string name="tracking_section_last_night">지난밤</string>
+    <string name="tracking_section_morning_ready">아침 컨디션</string>
+    <string name="tracking_section_oversleep_detected">과다 수면 감지</string>
+    <string name="tracking_section_session_type">수면 유형</string>
+    <string name="tracking_section_sleep_debt">수면 부족량</string>
+    <string name="tracking_section_sleep_stages">수면 단계</string>
+    <string name="tracking_section_sleep_stats">수면 통계</string>
+    <string name="tracking_section_smart_alarm">스마트 알람</string>
+    <string name="tracking_section_this_week">이번 주</string>
+    <string name="tracking_section_today">오늘</string>
+    <string name="tracking_section_weekly_rhythm">주간 수면 리듬</string>
+    <string name="tracking_section_wind_down">취침 준비</string>
+</resources>

@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.settings.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.settings.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -58,10 +60,10 @@ fun MenopauseSurveyScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Menopause check-in") },
+                title = { Text(stringResource(R.string.settings_menopause_check_in)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 }
             )
@@ -78,7 +80,7 @@ fun MenopauseSurveyScreen(
         ) {
             SleepCard {
                 Text(
-                    "How much did each symptom bother you in the last 2 weeks?",
+                    stringResource(R.string.settings_how_much_did_each_symptom_bother_you_in_the_last_2_weeks),
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
@@ -106,7 +108,7 @@ fun MenopauseSurveyScreen(
                 onClick = { viewModel.saveMenoAnswers(answers) },
                 enabled = complete,
                 modifier = Modifier.fillMaxWidth()
-            ) { Text("Save check-in") }
+            ) { Text(stringResource(R.string.settings_save_check_in)) }
             if (complete) {
                 val band: MenoBand = scoreMenopause(answers)
                 SleepCard(title = "Your result: ${band.displayName}") {

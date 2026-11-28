@@ -7,6 +7,8 @@ the tag — keep section headers unique and tag-containing (for example
 
 ## Unreleased
 
+- **Korean localization.** Add Korean resources for navigation, settings, onboarding and its questionnaire, sleep tracking, analytics, alarms, notifications, widgets, backup restore messages, and the daily outlook.
+
 - **Reproducible versioning.** `versionName` now lives in `version.properties` (with `versionCode` derived from it) instead of `git describe`, so source-tarball builds such as F-Droid's get the real version. The release workflow rejects a tag that disagrees with the file.
 
 ## Somn v0.2.0 — widgets & consistency

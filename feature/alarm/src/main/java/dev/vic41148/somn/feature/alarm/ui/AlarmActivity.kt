@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.alarm.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.alarm.R
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
@@ -271,7 +273,7 @@ private fun AlarmFiringContent(
                 }
             } else if (isCaptchaComplete || currentTask == null) {
                 Text(
-                    text = "Unlocked!",
+                    text = stringResource(R.string.alarm_unlocked),
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.headlineSmall
                 )
@@ -291,7 +293,7 @@ private fun AlarmFiringContent(
                         },
                         modifier = Modifier.weight(1f).height(56.dp)
                     ) {
-                        Text("Snooze")
+                        Text(stringResource(R.string.alarm_snooze))
                     }
                     Spacer(modifier = Modifier.width(16.dp))
                 }
@@ -347,7 +349,7 @@ private fun WakeConfirmScreen(deadlineMillis: Long?, onConfirmAwake: () -> Unit)
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "Are You Awake?",
+                text = stringResource(R.string.alarm_are_you_awake),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -355,7 +357,7 @@ private fun WakeConfirmScreen(deadlineMillis: Long?, onConfirmAwake: () -> Unit)
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Confirm within $windowLabel or the alarm will ring again.",
+                text = stringResource(R.string.alarm_wake_confirm_deadline, windowLabel),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -369,7 +371,7 @@ private fun WakeConfirmScreen(deadlineMillis: Long?, onConfirmAwake: () -> Unit)
                 },
                 modifier = Modifier.fillMaxWidth().height(56.dp)
             ) {
-                Text("I am Awake")
+                Text(stringResource(R.string.alarm_i_am_awake))
             }
         }
     }

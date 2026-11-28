@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_battery_optimization_is_on">Battery optimization is on</string>
+    <string name="tracking_device_settings">Device settings</string>
+    <string name="tracking_dismiss">Dismiss</string>
+    <string name="tracking_done">Done</string>
+    <string name="tracking_fix">Fix</string>
+    <string name="tracking_good_morning">Good Morning!</string>
+    <string name="tracking_good_night_sleep_tight">Good night, sleep tight</string>
+    <string name="tracking_how_was_your_night">How was your night?</string>
+    <string name="tracking_live_movement">Live Movement</string>
+    <string name="tracking_next_alarm">Next alarm</string>
+    <string name="tracking_notes_optional">Notes (optional)</string>
+    <string name="tracking_open_wind_down_toolkit">Open wind-down toolkit</string>
+    <string name="tracking_overnight_tracking_may_stop">Overnight tracking may stop.</string>
+    <string name="tracking_place_your_phone_on_the_bed_then_relax">Place your phone on the bed. Then relax.</string>
+    <string name="tracking_rest_mode_is_on_sick_nights_do_not_count">Rest Mode is on. Sick nights do not count.</string>
+    <string name="tracking_set_an_alarm">Set an alarm</string>
+    <string name="tracking_sleep_debt_trend">Sleep debt trend</string>
+    <string name="tracking_sleep_duration">sleep duration</string>
+    <string name="tracking_sonar_active_contactless_sensing">Sonar active: contactless sensing</string>
+    <string name="tracking_sonar_mode_high_battery_usage">Sonar mode: high battery usage</string>
+    <string name="tracking_start_sleep_tracking">Start sleep tracking</string>
+    <string name="tracking_stop_tracking">Stop tracking</string>
+    <string name="tracking_tap_for_your_14_day_breakdown_and_recovery_plan">Tap for your 14-day breakdown and recovery plan →</string>
+    <string name="tracking_tap_the_moon_to_start_tracking_your_first_night_of_sleep">Tap the moon to start tracking your first night of sleep.</string>
+    <string name="tracking_track_tonight_and_read_the_verdict_for_tomorrow_here">Track tonight and read the verdict for tomorrow here.</string>
+    <string name="tracking_tracking_stopped_early_this_session_may_be_missing_data_from_later_in_the_night">Tracking stopped early. This session may be missing data from later in the night.</string>
+    <string name="tracking_unusual_breathing_patterns_detected">Unusual breathing patterns detected</string>
+    <string name="tracking_wake_up">Wake Up</string>
+    <string name="tracking_we_noticed_frequent_coughing_during_the_night_monitor_your_symptoms">We noticed frequent coughing during the night. Monitor your symptoms.</string>
+    <string name="tracking_we_set_the_acoustic_baseline_60s_keep_still">We set the acoustic baseline (60s). Keep still…</string>
+</resources>

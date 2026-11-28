@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarm_shake_progress">%1$d%% Done</string>
+    <string name="alarm_smart_wake_length">Smart Wake Window: %1$d min</string>
+    <string name="alarm_smart_window">Smart wake: %1$d min window</string>
+    <string name="alarm_wake_confirm_deadline">Confirm within %1$s or the alarm will ring again.</string>
+</resources>

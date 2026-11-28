@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_back_up_your_data_first">먼저 데이터를 백업하세요</string>
+    <string name="app_backing_up_your_data_first">먼저 데이터를 백업하는 중…</string>
+    <string name="app_backup_then_update">백업 후 업데이트</string>
+    <string name="app_continue_anyway">그래도 계속</string>
+    <string name="app_done">완료</string>
+    <string name="app_downloading_verifying">다운로드 및 검증 중…</string>
+    <string name="app_not_now">나중에</string>
+    <string name="app_ok">확인</string>
+    <string name="app_open_source_licenses">오픈 소스 라이선스</string>
+    <string name="app_restore">복원</string>
+    <string name="app_restore_your_data">데이터를 복원할까요?</string>
+    <string name="app_set_up_backup">백업 설정</string>
+    <string name="app_somn_is_locked">Somn이 잠겨 있습니다</string>
+    <string name="app_unlock">잠금 해제</string>
+    <string name="app_why_somn_asks_for_health_data">Somn에서 건강 데이터를 요청하는 이유</string>
+</resources>

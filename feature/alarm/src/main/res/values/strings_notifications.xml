@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_alarm">Alarm</string>
+    <string name="channel_alarm_description">Alarm notifications</string>
+    <string name="alarm_wake_message">Time to wake!</string>
+</resources>

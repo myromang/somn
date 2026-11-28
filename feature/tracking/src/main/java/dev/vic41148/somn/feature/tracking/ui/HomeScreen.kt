@@ -1,5 +1,8 @@
 package dev.vic41148.somn.feature.tracking.ui
 
+import dev.vic41148.somn.core.ui.text.outlookText
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.tracking.R
 import androidx.activity.ComponentActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -49,6 +52,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import dev.vic41148.somn.core.ui.theme.DebtMild
 import dev.vic41148.somn.core.ui.theme.DebtModerate
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -132,7 +136,8 @@ fun HomeScreen(
     // R5: luteal coaching + widened debt hint inside the cycle's luteal window.
     val cycleCoaching by viewModel.cycleCoaching.collectAsState()
     val lutealExtra by viewModel.lutealExtraMinutes.collectAsState()
-    val outlook = remember(readiness, sleepDebt, correlationReport, recoveryPlan, restMode, cycleCoaching, lutealExtra, readinessActivity) {
+    val locales = LocalConfiguration.current.locales
+    val outlook = remember(locales, readiness, sleepDebt, correlationReport, recoveryPlan, restMode, cycleCoaching, lutealExtra, readinessActivity) {
         val topInsight = correlationReport?.availableCorrelations
             ?.maxByOrNull { kotlin.math.abs(it.correlation) }?.insight
         val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
@@ -145,7 +150,8 @@ fun HomeScreen(
             isMorning = hour in 4..16,
             restMode = restMode,
             cycleCoaching = cycleCoaching,
-            activity = readinessActivity
+            activity = readinessActivity,
+            text = context.outlookText()
         )
     }
     // 7-day rollup for the rings, the same math the History header uses, so the numbers agree.
@@ -171,7 +177,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Good night, sleep tight",
+            text = stringResource(R.string.tracking_good_night_sleep_tight),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -228,7 +234,7 @@ fun HomeScreen(
                                 IconButton(onClick = { context.startActivity(oemIntent) }) {
                                     Icon(
                                         imageVector = Icons.Default.Warning,
-                                        contentDescription = "Device settings",
+                                        contentDescription = stringResource(R.string.tracking_device_settings),
                                         tint = MaterialTheme.colorScheme.error
                                     )
                                 }
@@ -242,13 +248,13 @@ fun HomeScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Battery optimization is on",
+                                    text = stringResource(R.string.tracking_battery_optimization_is_on),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onErrorContainer
                                 )
                                 Text(
-                                    text = "Overnight tracking may stop.",
+                                    text = stringResource(R.string.tracking_overnight_tracking_may_stop),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onErrorContainer
                                 )
@@ -256,7 +262,7 @@ fun HomeScreen(
                             IconButton(onClick = { batteryBannerDismissed = true }) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "Dismiss",
+                                    contentDescription = stringResource(R.string.tracking_dismiss),
                                     tint = MaterialTheme.colorScheme.onErrorContainer
                                 )
                             }
@@ -270,7 +276,7 @@ fun HomeScreen(
                                     dev.vic41148.somn.core.ui.battery.BatteryExemptionState.buildFixIntent(context)
                                 )
                             }) {
-                                Text("Fix")
+                                Text(stringResource(R.string.tracking_fix))
                             }
                         }
                     }
@@ -287,7 +293,7 @@ fun HomeScreen(
         }
         AnimatedVisibility(visible = trackingState == TrackingState.IDLE, enter = fadeIn(), exit = fadeOut()) {
             dev.vic41148.somn.core.ui.components.ExpandablePickerCard(
-                title = "Session Type",
+                title = stringResource(R.string.tracking_section_session_type),
                 icon = Icons.Default.Nightlight,
                 iconColor = MaterialTheme.colorScheme.primary,
                 options = dev.vic41148.somn.core.domain.model.SessionType.entries.map { it.displayName },
@@ -331,7 +337,7 @@ fun HomeScreen(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(
                     imageVector = Icons.Default.Nightlight,
-                    contentDescription = "Start sleep tracking",
+                    contentDescription = stringResource(R.string.tracking_start_sleep_tracking),
                     modifier = Modifier.size(56.dp),
                     tint = if (trackingState == TrackingState.TRACKING)
                         MaterialTheme.colorScheme.onTertiaryContainer
@@ -367,7 +373,7 @@ fun HomeScreen(
 
             // Daily Outlook, one template-built sentence, morning vs evening variants.
             Spacer(modifier = Modifier.height(16.dp))
-            SleepCard(title = "Today") {
+            SleepCard(title = stringResource(R.string.tracking_section_today)) {
                 Text(
                     text = outlook,
                     style = MaterialTheme.typography.bodyMedium,
@@ -388,7 +394,7 @@ fun HomeScreen(
             exit = fadeOut()
         ) {
             lastSession?.let { session ->
-                SleepCard(title = "Last Night") {
+                SleepCard(title = stringResource(R.string.tracking_section_last_night)) {
                     if (showScores) {
                         Text(
                             text = scoreTone(session.sleepScore),
@@ -408,12 +414,12 @@ fun HomeScreen(
                             val hours = session.sleepDurationMinutes / 60
                             val mins = session.sleepDurationMinutes % 60
                             Text(
-                                text = "${hours}h ${mins}m",
+                                text = stringResource(R.string.tracking_home_duration, hours, mins),
                                 style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "sleep duration",
+                                text = stringResource(R.string.tracking_sleep_duration),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -469,7 +475,7 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(24.dp))
             SleepCard {
                 Text(
-                    text = "Tap the moon to start tracking your first night of sleep.",
+                    text = stringResource(R.string.tracking_tap_the_moon_to_start_tracking_your_first_night_of_sleep),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -481,7 +487,7 @@ fun HomeScreen(
         // This week, per-stat rings so each stat's current state reads at a glance.
         weekSummary?.let { summary ->
             Spacer(modifier = Modifier.height(16.dp))
-            SleepCard(title = "This Week") {
+            SleepCard(title = stringResource(R.string.tracking_section_this_week)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceEvenly
@@ -562,10 +568,9 @@ fun HomeScreen(
         }
         if (eveningNow) {
             Spacer(modifier = Modifier.height(16.dp))
-            SleepCard(title = "Wind down") {
+            SleepCard(title = stringResource(R.string.tracking_section_wind_down)) {
                 Text(
-                    text = "Screens off, lights low. A short wind-down now makes sleep come easier " +
-                        "than scrolling until you feel tired.",
+                    text = stringResource(R.string.tracking_copy_screens_off_lights_low_a_short_wind_down_now_makes_sleep_come_easier_than_scrolling_until_you_feel_tired),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.fillMaxWidth()
@@ -581,7 +586,7 @@ fun HomeScreen(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Open wind-down toolkit")
+                    Text(stringResource(R.string.tracking_open_wind_down_toolkit))
                 }
             }
         }
@@ -601,7 +606,7 @@ fun HomeScreen(
         if (nextAlarmToday != null) {
             val (alarm, isToday) = nextAlarmToday
             SleepCard(
-                title = "Smart Alarm",
+                title = stringResource(R.string.tracking_section_smart_alarm),
                 modifier = Modifier.clickable { onNavigateToAlarms() }
             ) {
                 Row(
@@ -626,17 +631,16 @@ fun HomeScreen(
                     }
                     Icon(
                         imageVector = Icons.Default.Alarm,
-                        contentDescription = "Next alarm",
+                        contentDescription = stringResource(R.string.tracking_next_alarm),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(36.dp)
                     )
                 }
             }
         } else {
-            SleepCard(title = "Smart Alarm") {
+            SleepCard(title = stringResource(R.string.tracking_section_smart_alarm)) {
                 Text(
-                    text = "No alarm set. A smart window wakes you at the lightest moment, " +
-                        "not mid-deep-sleep.",
+                    text = stringResource(R.string.tracking_copy_no_alarm_set_a_smart_window_wakes_you_at_the_lightest_moment_not_mid_deep_sleep),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.fillMaxWidth()
@@ -645,7 +649,7 @@ fun HomeScreen(
                 Button(
                     onClick = onNavigateToAlarms,
                     modifier = Modifier.fillMaxWidth()
-                ) { Text("Set an alarm") }
+                ) { Text(stringResource(R.string.tracking_set_an_alarm)) }
             }
         }
 
@@ -684,7 +688,7 @@ private fun WeeklyRhythmCard(
     onRingClick: () -> Unit
 ) {
     val logged = days.count { it.second != null }
-    SleepCard(title = "Weekly Rhythm") {
+    SleepCard(title = stringResource(R.string.tracking_section_weekly_rhythm)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -770,9 +774,9 @@ private fun MorningReadyCard(
     Spacer(modifier = Modifier.height(16.dp))
     if (readiness == null) {
         if (!hasAnySessions) return
-        SleepCard(title = "Morning Ready") {
+        SleepCard(title = stringResource(R.string.tracking_section_morning_ready)) {
             Text(
-                text = "Track tonight and read the verdict for tomorrow here.",
+                text = stringResource(R.string.tracking_track_tonight_and_read_the_verdict_for_tomorrow_here),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth(),
@@ -791,10 +795,10 @@ private fun MorningReadyCard(
         dev.vic41148.somn.core.domain.usecase.ReadinessZone.REST ->
             "Take it easy. Rest beats training today."
     }
-    SleepCard(title = "Morning Ready") {
+    SleepCard(title = stringResource(R.string.tracking_section_morning_ready)) {
         if (restMode) {
             Text(
-                text = "Rest Mode is on. Sick nights do not count.",
+                text = stringResource(R.string.tracking_rest_mode_is_on_sick_nights_do_not_count),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.tertiary,
@@ -841,13 +845,13 @@ private fun MorningReadyCard(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "${readiness.nightsUsed}/3 nights, settling your baseline",
+                        text = stringResource(R.string.tracking_baseline_starting, readiness.nightsUsed),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else {
                     Text(
-                        text = "${readiness.nightsUsed} nights in your baseline",
+                        text = stringResource(R.string.tracking_baseline_nights, readiness.nightsUsed),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -909,7 +913,7 @@ private fun SleepDebtHomeCard(debt: SleepDebt, tip: String?, onClick: () -> Unit
     }
 
     SleepCard(
-        title = "Sleep Debt",
+        title = stringResource(R.string.tracking_section_sleep_debt),
         modifier = Modifier.clickable { onClick() }
     ) {
         Row(
@@ -939,7 +943,7 @@ private fun SleepDebtHomeCard(debt: SleepDebt, tip: String?, onClick: () -> Unit
             }
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.TrendingDown,
-                contentDescription = "Sleep debt trend",
+                contentDescription = stringResource(R.string.tracking_sleep_debt_trend),
                 tint = levelColor,
                 modifier = Modifier.size(36.dp)
             )
@@ -956,7 +960,7 @@ private fun SleepDebtHomeCard(debt: SleepDebt, tip: String?, onClick: () -> Unit
             Spacer(modifier = Modifier.height(4.dp))
         }
         Text(
-            text = "Tap for your 14-day breakdown and recovery plan →",
+            text = stringResource(R.string.tracking_tap_for_your_14_day_breakdown_and_recovery_plan),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analytics_add_a_manual_entry">Add a manual entry</string>
+    <string name="analytics_add_a_missed_night">Add a missed night</string>
+    <string name="analytics_add_manual_entry">Add Manual Entry</string>
+    <string name="analytics_add_session">Add Session</string>
+    <string name="analytics_back">Back</string>
+    <string name="analytics_bed_time">Bed time</string>
+    <string name="analytics_change">Change</string>
+    <string name="analytics_circadian_insights">Circadian Insights</string>
+    <string name="analytics_clear">Clear</string>
+    <string name="analytics_close_player">Close player</string>
+    <string name="analytics_delete">Delete</string>
+    <string name="analytics_export">Export</string>
+    <string name="analytics_loading">Loading…</string>
+    <string name="analytics_next_clip">Next clip</string>
+    <string name="analytics_no_nights_in_this_period_yet">No nights in this period yet.</string>
+    <string name="analytics_no_recording_kept_for_this_event">No recording kept for this event.</string>
+    <string name="analytics_no_tags_yet_they_appear_here_after_your_first_tagged_night">No tags yet. They appear here after your first tagged night.</string>
+    <string name="analytics_previous_clip">Previous clip</string>
+    <string name="analytics_reports">Reports</string>
+    <string name="analytics_retry">Retry</string>
+    <string name="analytics_share_pdf">Share PDF</string>
+    <string name="analytics_the_app_reviews_your_recent_nights">The app reviews your recent nights.</string>
+    <string name="analytics_the_night_appears_in_history_and_trends_like_any_other_session">The night appears in History and Trends like any other session.</string>
+    <string name="analytics_track_a_few_more_nights_to_see_trends_over_time">Track a few more nights to see trends over time.</string>
+    <string name="analytics_trends">Trends</string>
+    <string name="analytics_view_circadian_insights">View Circadian Insights</string>
+    <string name="analytics_view_reports">View Reports</string>
+    <string name="analytics_view_trends">View Trends</string>
+    <string name="analytics_view_vitals">View Vitals</string>
+    <string name="analytics_vitals">Vitals</string>
+    <string name="analytics_wake_time">Wake time</string>
+    <string name="analytics_weekday_midpoint">Weekday Midpoint:</string>
+    <string name="analytics_weekend_midpoint">Weekend Midpoint:</string>
+</resources>

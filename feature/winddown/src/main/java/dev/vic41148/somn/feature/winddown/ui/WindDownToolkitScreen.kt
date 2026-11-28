@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.winddown.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.winddown.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,10 +47,10 @@ fun WindDownToolkitScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Wind-Down Toolkit") },
+                title = { Text(stringResource(R.string.winddown_wind_down_toolkit)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.winddown_back))
                     }
                 }
             )
@@ -62,7 +64,7 @@ fun WindDownToolkitScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "Exercises to settle your mind before bed",
+                text = stringResource(R.string.winddown_exercises_to_settle_your_mind_before_bed),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -70,20 +72,20 @@ fun WindDownToolkitScreen(
 
             WindDownRow(
                 icon = Icons.Filled.SelfImprovement,
-                title = "Breathing Exercise (4-7-8)",
-                subtitle = "The breath follows a box: 4s in, 7s hold, 8s out",
+                title = stringResource(R.string.winddown_section_breathing_title),
+                subtitle = stringResource(R.string.winddown_section_breathing_subtitle),
                 onClick = onNavigateToBreathing
             )
             WindDownRow(
                 icon = Icons.Filled.Edit,
-                title = "Cognitive Dump",
-                subtitle = "Write the loop. Then release it.",
+                title = stringResource(R.string.winddown_section_cognitive_dump),
+                subtitle = stringResource(R.string.winddown_section_write_the_loop),
                 onClick = onNavigateToCognitiveWindDown
             )
             WindDownRow(
                 icon = Icons.Filled.Psychology,
-                title = "ADHD Cooldown",
-                subtitle = "Break hyperfocus with a tap-through pattern",
+                title = stringResource(R.string.winddown_section_adhd_cooldown),
+                subtitle = stringResource(R.string.winddown_section_break_hyperfocus),
                 onClick = onNavigateToADHDCooldown
             )
         }

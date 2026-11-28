@@ -68,12 +68,11 @@ class TrackingToggleWidget : AppWidgetProvider() {
         )
         views.setTextViewText(
             R.id.widget_toggle_label,
-            if (tracking) "Live" else "Sleep"
+            context.getString(if (tracking) R.string.widget_toggle_live else R.string.widget_toggle_idle)
         )
         views.setTextViewText(
             R.id.widget_toggle_hint,
-            if (tracking) "Tracking now — tap to open"
-            else context.getString(R.string.widget_toggle_hint_idle)
+            context.getString(if (tracking) R.string.widget_toggle_hint_live else R.string.widget_toggle_hint_idle)
         )
 
         val launch = Intent(context, MainActivity::class.java).apply {

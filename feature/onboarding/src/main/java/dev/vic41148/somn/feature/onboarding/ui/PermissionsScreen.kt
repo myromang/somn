@@ -1,5 +1,8 @@
 package dev.vic41148.somn.feature.onboarding.ui
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.onboarding.R
 import android.Manifest
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
@@ -32,10 +35,10 @@ import androidx.compose.ui.unit.dp
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 
-data class PermissionItem(
+private data class PermissionItem(
     val permission: String,
-    val title: String,
-    val description: String,
+    @StringRes val title: Int,
+    @StringRes val description: Int,
     val required: Boolean
 )
 
@@ -50,8 +53,8 @@ fun PermissionsScreen(
                 add(
                     PermissionItem(
                         Manifest.permission.POST_NOTIFICATIONS,
-                        "Notifications",
-                        "Bedtime reminders, morning briefings, and sleep insights",
+                        R.string.onboarding_permission_notifications,
+                        R.string.onboarding_permission_notifications_details,
                         required = true
                     )
                 )
@@ -70,10 +73,8 @@ fun PermissionsScreen(
             add(
                 PermissionItem(
                     Manifest.permission.RECORD_AUDIO,
-                    "Microphone (optional)",
-                    "Snoring detection, sleep talk recording, and breathing analysis. " +
-                        "The mic hears the whole room, not just you. If someone shares " +
-                        "your bed or bedroom, they should know recording is on.",
+                    R.string.onboarding_permission_microphone,
+                    R.string.onboarding_permission_microphone_details,
                     required = false
                 )
             )
@@ -86,8 +87,8 @@ fun PermissionsScreen(
                 add(
                     PermissionItem(
                         Manifest.permission.BODY_SENSORS,
-                        "Body Sensors (optional)",
-                        "Required by Android 14+ to run sleep tracking as a health service",
+                        R.string.onboarding_permission_sensors,
+                        R.string.onboarding_permission_sensors_details,
                         required = false
                     )
                 )
@@ -122,13 +123,13 @@ fun PermissionsScreen(
                 .verticalScroll(rememberScrollState())
         ) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.onboarding_back))
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Permissions",
+            text = stringResource(R.string.onboarding_permissions),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )
@@ -136,8 +137,7 @@ fun PermissionsScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "We need a few permissions to track your sleep accurately. " +
-                "We process everything on your device.",
+            text = stringResource(R.string.onboarding_copy_we_need_a_few_permissions_to_track_your_sleep_accurately_we_process_everything_on_your_device),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -146,6 +146,7 @@ fun PermissionsScreen(
 
         permissions.forEach { item ->
             val isGranted = grantedPermissions[item.permission] == true
+            val title = stringResource(item.title)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -159,18 +160,18 @@ fun PermissionsScreen(
                     // it is the only indicator of grant status. item.title/description never say
                     // whether the permission was actually granted, so a screen reader user had no
                     // way to tell which permissions still needed granting.
-                    contentDescription = if (isGranted) "${item.title} granted" else "${item.title} not granted",
+                    contentDescription = stringResource(if (isGranted) R.string.onboarding_permission_granted else R.string.onboarding_permission_not_granted, title),
                     tint = if (isGranted) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = item.title,
+                        text = title,
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = item.description,
+                        text = stringResource(item.description),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -186,7 +187,7 @@ fun PermissionsScreen(
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Grant Permissions")
+            Text(stringResource(R.string.onboarding_grant_permissions))
         }
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -198,7 +199,7 @@ fun PermissionsScreen(
                 .fillMaxWidth()
                 .padding(bottom = 24.dp)
         ) {
-            Text("Continue")
+            Text(stringResource(R.string.onboarding_continue))
         }
     }
 }

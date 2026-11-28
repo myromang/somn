@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="habits_caffeine_choice">%1$s (%2$dmg)</string>
+    <string name="habits_caffeine_log">Log %1$s (%2$smg)</string>
+    <string name="habits_dose_time">Time of dose: %1$s</string>
+    <string name="habits_exercise_duration">Duration: %1$d min</string>
+    <string name="habits_exercise_log">Log %1$d min %2$s</string>
+    <string name="habits_pattern_nights">Log data for %1$d+ nights</string>
+    <string name="habits_pattern_nights_detail">Log your habits for %1$d+ nights to reveal your personal sleep patterns.</string>
+    <string name="habits_stress_log">Log stress level %1$d</string>
+    <string name="habits_tag_name">Tag · %1$s</string>
+    <string name="habits_tag_score">%1$s tagged scores vs %2$s untagged scores</string>
+</resources>

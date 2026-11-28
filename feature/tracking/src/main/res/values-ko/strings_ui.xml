@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_battery_optimization_is_on">배터리 최적화가 켜져 있습니다</string>
+    <string name="tracking_device_settings">기기 설정</string>
+    <string name="tracking_dismiss">닫기</string>
+    <string name="tracking_done">완료</string>
+    <string name="tracking_fix">해결</string>
+    <string name="tracking_good_morning">좋은 아침이에요!</string>
+    <string name="tracking_good_night_sleep_tight">안녕히 주무세요</string>
+    <string name="tracking_how_was_your_night">지난밤은 어땠나요?</string>
+    <string name="tracking_live_movement">실시간 움직임</string>
+    <string name="tracking_next_alarm">다음 알람</string>
+    <string name="tracking_notes_optional">메모(선택 사항)</string>
+    <string name="tracking_open_wind_down_toolkit">취침 준비 도구 열기</string>
+    <string name="tracking_overnight_tracking_may_stop">밤중에 수면 추적이 중단될 수 있습니다.</string>
+    <string name="tracking_place_your_phone_on_the_bed_then_relax">휴대전화를 침대에 놓고 편히 쉬세요.</string>
+    <string name="tracking_rest_mode_is_on_sick_nights_do_not_count">휴식 모드가 켜져 있습니다. 아픈 날 밤은 집계에 포함되지 않습니다.</string>
+    <string name="tracking_set_an_alarm">알람 설정</string>
+    <string name="tracking_sleep_debt_trend">수면 부족량 추이</string>
+    <string name="tracking_sleep_duration">수면 시간</string>
+    <string name="tracking_sonar_active_contactless_sensing">소나 작동 중: 비접촉 감지</string>
+    <string name="tracking_sonar_mode_high_battery_usage">소나 모드: 배터리 사용량 높음</string>
+    <string name="tracking_start_sleep_tracking">수면 추적 시작</string>
+    <string name="tracking_stop_tracking">추적 중지</string>
+    <string name="tracking_tap_for_your_14_day_breakdown_and_recovery_plan">14일간의 상세 내역 및 회복 계획 보기 →</string>
+    <string name="tracking_tap_the_moon_to_start_tracking_your_first_night_of_sleep">달을 눌러 수면 추적을 시작하세요.</string>
+    <string name="tracking_track_tonight_and_read_the_verdict_for_tomorrow_here">오늘 밤 수면을 추적하면 내일 여기서 결과를 볼 수 있습니다.</string>
+    <string name="tracking_tracking_stopped_early_this_session_may_be_missing_data_from_later_in_the_night">추적이 일찍 중단되었습니다. 밤 후반의 데이터가 누락되었을 수 있습니다.</string>
+    <string name="tracking_unusual_breathing_patterns_detected">평소와 다른 호흡 패턴이 감지되었습니다</string>
+    <string name="tracking_wake_up">일어나기</string>
+    <string name="tracking_we_noticed_frequent_coughing_during_the_night_monitor_your_symptoms">밤중에 기침이 자주 감지되었습니다. 증상을 살펴보세요.</string>
+    <string name="tracking_we_set_the_acoustic_baseline_60s_keep_still">소리 기준선을 설정 중입니다(60초). 움직이지 마세요…</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="low_breath_rate_title">호흡수 저하 알림</string>
+    <string name="low_breath_rate_message">호흡수가 분당 %1$d회로 떨어졌습니다.</string>
+    <string name="channel_tracking">수면 추적</string>
+    <string name="channel_tracking_description">수면을 추적하는 동안 표시됩니다</string>
+    <string name="channel_alerts">수면 알림</string>
+    <string name="channel_alerts_description">호흡수 저하 등 긴급 수면 알림</string>
+    <string name="tracking_active">수면 추적 중</string>
+    <string name="tracking_message">수면을 추적하고 있습니다. 눌러서 앱 열기</string>
+    <string name="stop_tracking">중지</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="outlook_baseline_morning">오늘 밤 수면을 추적하면 내일의 계획을 세울 수 있어요.</string>
+    <string name="outlook_baseline_evening">내일 아침을 위해 오늘은 일찍 잠들 준비를 해 보세요.</string>
+    <string name="outlook_rest_mode">휴식 모드가 켜져 있어요. 오늘은 회복에 집중하세요. 지금 기록하는 수면은 연속 기록이나 개인 기준에 반영되지 않습니다.</string>
+    <string name="outlook_no_debt">수면 부족량이 없습니다</string>
+    <string name="outlook_debt">수면 부족량은 %1$s입니다(%2$s)</string>
+    <string name="outlook_debt_improving">줄어드는 중</string>
+    <string name="outlook_debt_stable">유지 중</string>
+    <string name="outlook_debt_worsening">늘어나는 중</string>
+    <string name="outlook_duration_hours_minutes">%1$d시간 %2$d분</string>
+    <string name="outlook_duration_minutes">%1$d분</string>
+    <string name="outlook_ready">오늘은 컨디션이 좋아요</string>
+    <string name="outlook_steady">오늘은 컨디션이 안정적이에요</string>
+    <string name="outlook_recovery">오늘은 회복이 필요한 날이에요</string>
+    <string name="outlook_ready_advice">조금 더 적극적으로 활동해도 좋겠어요.</string>
+    <string name="outlook_steady_advice">평소대로 활동해도 좋아요.</string>
+    <string name="outlook_recovery_advice">가볍게 활동하고 충분히 쉬세요.</string>
+    <string name="outlook_morning">%1$s. %2$s</string>
+    <string name="outlook_morning_with_debt">%1$s. %2$s. %3$s</string>
+    <string name="outlook_evening_rest">오늘은 많이 지쳤을 수 있어요. 오늘 밤에는 충분히 쉬세요.</string>
+    <string name="outlook_evening_default">하루를 차분하게 마무리하세요.</string>
+    <string name="outlook_extra_sleep">오늘 밤 %1$d분쯤 더 자면 부족한 수면을 계획대로 보충할 수 있어요.</string>
+    <string name="outlook_consistent_bedtime">완벽한 취침 시간보다 꾸준히 같은 시간에 자는 게 더 중요해요.</string>
+    <string name="outlook_activity_high">어제 꾸준히 움직인 덕분에 오늘 활동할 준비가 됐어요. 이 리듬을 유지해 보세요.</string>
+    <string name="outlook_activity_moderate">어제의 활동이 오늘 컨디션에 도움이 됐어요.</string>
+    <string name="outlook_activity_low">어제는 움직임이 적었어요. 오늘 짧게 산책하면 밤에 잠드는 데 도움이 됩니다.</string>
+</resources>

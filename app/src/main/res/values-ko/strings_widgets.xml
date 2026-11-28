@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_alarm_today">오늘</string>
+    <string name="widget_alarm_tomorrow">내일</string>
+    <string name="widget_alarm_window">%1$s · %2$s ~ %3$s</string>
+    <string name="widget_daily_duration_summary">%1$s · %2$d%%</string>
+    <string name="widget_daily_stages_summary">깊은 수면 %1$d%% · 렘수면 %2$d%%</string>
+    <string name="widget_debt_behind">%1$s · 부족</string>
+    <string name="widget_debt_hours_minutes">%1$d시간 %2$d분</string>
+    <string name="widget_debt_none">없음 · 충분</string>
+    <string name="widget_debt_tip_earlier">오늘 밤 평소보다 일찍 잠드는 게 가장 도움이 됩니다.</string>
+    <string name="widget_debt_tip_increase">오늘 밤 %1$s 더 자면 부족한 수면을 가장 빨리 보충할 수 있어요.</string>
+    <string name="widget_debt_tip_none">수면이 부족하지 않아요. 지금 리듬을 유지하세요.</string>
+    <string name="widget_preview_alarm_time">오전 6:45</string>
+    <string name="widget_preview_alarm_window">오늘 · 오전 6:15 ~ 오전 6:45</string>
+    <string name="widget_preview_briefing">컨디션이 안정적이에요. 평소대로 활동하되 무리하지 마세요.</string>
+    <string name="widget_preview_daily_duration" formatted="false">7시간 12분 · 91%</string>
+    <string name="widget_preview_daily_stages" formatted="false">깊은 수면 18% · 렘수면 22%</string>
+    <string name="widget_preview_debt_tip">오늘 밤 30분 더 자면 부족한 수면을 가장 빨리 보충할 수 있어요.</string>
+    <string name="widget_preview_debt_value">3시간 20분 · 부족</string>
+    <string name="widget_preview_rhythm">7일 중 6일 기록</string>
+    <string name="widget_preview_weekly_avg">평균 6시간 58분</string>
+    <string name="widget_preview_weekly_best">최고 88점</string>
+    <string name="widget_preview_weekly_count">6일 기록</string>
+    <string name="widget_toggle_hint_live">추적 중 · 눌러서 열기</string>
+    <string name="widget_toggle_live">추적 중</string>
+</resources>

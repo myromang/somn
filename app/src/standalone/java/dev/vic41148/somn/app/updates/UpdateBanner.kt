@@ -1,5 +1,7 @@
 package dev.vic41148.somn.app.updates
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.app.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -73,7 +75,7 @@ fun UpdateBanner(
                     )
                     Spacer(modifier = Modifier.size(8.dp))
                     Text(
-                        text = "Somn ${staged.versionName} is available",
+                        text = stringResource(R.string.app_update_available, staged.versionName),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -90,7 +92,7 @@ fun UpdateBanner(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.size(8.dp))
-                            Text("Backing up your data first...", style = MaterialTheme.typography.bodySmall)
+                            Text(stringResource(R.string.app_backing_up_your_data_first), style = MaterialTheme.typography.bodySmall)
                         }
                     }
 
@@ -106,7 +108,7 @@ fun UpdateBanner(
                                 }
                             }
                         )
-                        Text("Downloading + verifying...", style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.app_downloading_verifying), style = MaterialTheme.typography.bodySmall)
                     }
 
                     UpdateBannerViewModel.DownloadPhase.Idle -> {}
@@ -120,10 +122,10 @@ fun UpdateBanner(
                         enabled = phase == UpdateBannerViewModel.DownloadPhase.Idle,
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Backup then Update")
+                        Text(stringResource(R.string.app_backup_then_update))
                     }
                     TextButton(onClick = { viewModel.dismiss() }) {
-                        Text("Not now")
+                        Text(stringResource(R.string.app_not_now))
                     }
                 }
             }
@@ -133,21 +135,20 @@ fun UpdateBanner(
     if (showInterstitial) {
         AlertDialog(
             onDismissRequest = { viewModel.onInterstitialContinue() },
-            title = { Text("Back up your data first") },
+            title = { Text(stringResource(R.string.app_back_up_your_data_first)) },
             text = {
                 Text(
-                    "You haven't configured NAS Sync or a recovery passphrase. A backup will " +
-                        "still be created automatically before the update."
+                    stringResource(R.string.app_copy_you_haven_t_configured_nas_sync_or_a_recovery_passphrase_a_backup_will_still_be_created_automatically_before_the_update)
                 )
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.onInterstitialSetup(); onGoToBackup() }) {
-                    Text("Set Up Backup")
+                    Text(stringResource(R.string.app_set_up_backup))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.onInterstitialContinue() }) {
-                    Text("Continue Anyway")
+                    Text(stringResource(R.string.app_continue_anyway))
                 }
             }
         )

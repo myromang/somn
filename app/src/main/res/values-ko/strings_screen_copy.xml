@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_copy_somn_reads_sleep_and_vitals_from_health_connect_only_to_enrich_your_sleep_history_heart_rate_hrv_spo2_and_skin_temperature_next_to_your_tracked_nights_nothing_leaves_your_phone_there_is_no_account_no_analytics_no_cloud_you_can_pause_sync_any_time_in_settings_without_revoking_the_system_permission">Somn은 수면 기록을 보완하기 위해 Health Connect에서 수면과 생체 지표를 읽습니다. 기록에 심박수, 심박 변이도, 산소 포화도, 피부 온도가 함께 표시됩니다. 이 데이터는 휴대전화 밖으로 전송되지 않으며, 계정·사용 통계·클라우드를 사용하지 않습니다. 시스템 권한을 취소하지 않고도 설정에서 동기화를 일시 중지할 수 있습니다.</string>
+    <string name="app_copy_yamnet_audio_model_by_google_apache_2_0_downloaded_on_request_settings_experimental_checksum_verified_runs_on_device">Google의 YAMNet 오디오 모델(Apache-2.0)입니다. 설정의 실험 기능에서 요청하면 체크섬을 검증해 다운로드하고 기기에서 실행합니다.</string>
+    <string name="app_copy_you_haven_t_configured_nas_sync_or_a_recovery_passphrase_a_backup_will_still_be_created_automatically_before_the_update">NAS 동기화 또는 복구 암호가 아직 설정되지 않았습니다. 업데이트 전에는 자동으로 백업을 만듭니다.</string>
+</resources>

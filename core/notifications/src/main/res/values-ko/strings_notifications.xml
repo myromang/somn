@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_alerts">건강 알림</string>
+    <string name="health_alerts_description">산후 우울증 위험 또는 깊은 수면 부족 등 주요 알림</string>
+    <string name="weekly_reports">주간 보고서</string>
+    <string name="weekly_reports_description">주간 수면 요약 및 습관 분석</string>
+    <string name="habit_reminders">습관 리마인더</string>
+    <string name="habit_reminders_description">취침 준비와 습관을 챙길 수 있도록 알려줍니다</string>
+</resources>

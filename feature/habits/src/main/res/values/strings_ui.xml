@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="habits_14_day_breakdown">14-Day Breakdown</string>
+    <string name="habits_1_unit_is_10_ml_of_pure_alcohol_a_small_wine_or_a_single_spirit">1 unit is 10 ml of pure alcohol (a small wine or a single spirit)</string>
+    <string name="habits_activity">Activity</string>
+    <string name="habits_back">Back</string>
+    <string name="habits_delete">Delete</string>
+    <string name="habits_dose">Dose</string>
+    <string name="habits_drink">Drink</string>
+    <string name="habits_for_example_20mg">For example: 20mg</string>
+    <string name="habits_for_example_ritalin_adderall_vyvanse">For example: Ritalin, Adderall, Vyvanse</string>
+    <string name="habits_heads_up">Heads up</string>
+    <string name="habits_how_your_habits_connect_to_your_sleep">How your habits connect to your sleep</string>
+    <string name="habits_intensity">Intensity</string>
+    <string name="habits_log_a_dose">Log a Dose</string>
+    <string name="habits_log_dose">Log dose</string>
+    <string name="habits_logged_today">Logged today</string>
+    <string name="habits_medication_log">Medication Log</string>
+    <string name="habits_medication_name">Medication name</string>
+    <string name="habits_no_data">No data</string>
+    <string name="habits_not_enough_data_yet">Not enough data yet</string>
+    <string name="habits_open_medication_log">Open medication log →</string>
+    <string name="habits_recent_doses">Recent doses</string>
+    <string name="habits_recovery_plan">Recovery Plan</string>
+    <string name="habits_sleep_debt">Sleep Debt</string>
+    <string name="habits_stimulant">Stimulant?</string>
+    <string name="habits_stimulant_timing_matters">Stimulant Timing Matters</string>
+    <string name="habits_this_affects_sleep_onset_tracking">This affects sleep onset tracking</string>
+    <string name="habits_time">Time</string>
+    <string name="habits_today_s_log">Today\'s Log</string>
+    <string name="habits_track_what_affects_your_sleep">Track what affects your sleep</string>
+    <string name="habits_view_how_habits_affect_your_sleep">View how habits affect your sleep →</string>
+    <string name="habits_your_last_14_nights">Your last 14 nights</string>
+    <string name="habits_your_patterns">Your Patterns</string>
+</resources>

@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.analytics.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.analytics.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -70,7 +72,7 @@ fun TrendsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Trends") },
+                title = { Text(stringResource(R.string.analytics_trends)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
@@ -88,7 +90,7 @@ fun TrendsScreen(
         ) {
             if (sessions.size < 2) {
                 Text(
-                    text = "Track a few more nights to see trends over time.",
+                    text = stringResource(R.string.analytics_track_a_few_more_nights_to_see_trends_over_time),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -193,7 +195,7 @@ fun TrendsScreen(
 
             // Contributors: what moved under the score, so a dip reads as
             // duration vs efficiency vs deep sleep without switching pills.
-            SleepCard(title = "Contributors") {
+            SleepCard(title = stringResource(R.string.analytics_section_contributors)) {
                 val factors = listOf(
                     TrendMetric.SCORE,
                     TrendMetric.DURATION_HOURS,
@@ -278,7 +280,7 @@ private fun TrendRangeRow(
 /** Headline numbers above the chart, the screen used to show a bare line with no values. */
 @Composable
 private fun TrendStatsCard(stats: TrendStats, metric: TrendMetric) {
-    SleepCard(title = "Now against the average") {
+    SleepCard(title = stringResource(R.string.analytics_section_trends_comparison)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
@@ -295,7 +297,7 @@ private fun TrendStatsCard(stats: TrendStats, metric: TrendMetric) {
                     else MaterialTheme.colorScheme.error
                 )
                 Text(
-                    text = "Change",
+                    text = stringResource(R.string.analytics_change),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -332,7 +334,7 @@ private fun MenstrualCyclePhase.toBandColor(): Color = when (this) {
 @Composable
 private fun CyclePhaseLegend() {
     ColorLegend(
-        title = "Cycle phase",
+        title = stringResource(R.string.analytics_section_cycle_phase),
         entries = MenstrualCyclePhase.entries.map { phase ->
             phase.toBandColor().copy(alpha = 1f) to "${phase.displayName} · ${phase.sleepImpact}"
         }

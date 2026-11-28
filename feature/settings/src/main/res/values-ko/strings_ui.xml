@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_adhd_cooldown">ADHD 긴장 완화</string>
+    <string name="settings_auto_backup_runs_on_alarm_dismiss">알람을 해제할 때 자동으로 백업합니다</string>
+    <string name="settings_back">뒤로</string>
+    <string name="settings_back_up_your_data_first">먼저 데이터를 백업하세요</string>
+    <string name="settings_backing_up_your_data_first">먼저 데이터를 백업하는 중…</string>
+    <string name="settings_backup_directory">백업 폴더</string>
+    <string name="settings_backup_now">지금 백업</string>
+    <string name="settings_backup_then_update">백업 후 업데이트</string>
+    <string name="settings_cancel">취소</string>
+    <string name="settings_clear_search">검색어 지우기</string>
+    <string name="settings_cognitive_dump">생각 내려놓기</string>
+    <string name="settings_continue_anyway">그래도 계속</string>
+    <string name="settings_copy_latest_crash_report">최근 비정상 종료 보고서 복사</string>
+    <string name="settings_crash_log">비정상 종료 기록</string>
+    <string name="settings_data_export_backup">데이터 내보내기 및 백업</string>
+    <string name="settings_delete">삭제</string>
+    <string name="settings_downloading_verifying">다운로드 및 검증 중…</string>
+    <string name="settings_export_all_data_csv">모든 데이터 내보내기(CSV)</string>
+    <string name="settings_export_all_data_json_csv_zip">모든 데이터 내보내기(JSON + CSV, .zip)</string>
+    <string name="settings_export_latest_crash_report">최근 비정상 종료 보고서 내보내기</string>
+    <string name="settings_got_it">알겠습니다</string>
+    <string name="settings_how_much_did_each_symptom_bother_you_in_the_last_2_weeks">지난 2주 동안 각 증상이 얼마나 불편했나요?</string>
+    <string name="settings_i_saved_it">저장했어요</string>
+    <string name="settings_import_from_sleep_as_android">Sleep as Android에서 가져오기</string>
+    <string name="settings_intensity">강도</string>
+    <string name="settings_menopause_check_in">폐경기 증상 확인</string>
+    <string name="settings_not_now">나중에</string>
+    <string name="settings_open_source_licenses">오픈 소스 라이선스</string>
+    <string name="settings_others_in_the_room_can_be_heard_too">같은 방에 있는 사람의 소리도 녹음될 수 있습니다</string>
+    <string name="settings_recovery_key">복구 키</string>
+    <string name="settings_replace">교체</string>
+    <string name="settings_replace_recovery_key">복구 키를 교체할까요?</string>
+    <string name="settings_restore">복원</string>
+    <string name="settings_restore_database">데이터베이스를 복원할까요?</string>
+    <string name="settings_restore_from_backup_file">백업 파일에서 복원</string>
+    <string name="settings_restore_is_complete_close_somn_fully_reopen_somn_to_load_the_restored_data">복원이 완료되었습니다. Somn을 완전히 종료한 뒤 다시 열면 복원된 데이터를 불러옵니다.</string>
+    <string name="settings_retry">다시 시도</string>
+    <string name="settings_save_check_in">응답 저장</string>
+    <string name="settings_save_your_recovery_key">복구 키를 저장하세요</string>
+    <string name="settings_search_settings">설정 검색</string>
+    <string name="settings_select_sleep_export_csv">sleep-export.csv 선택</string>
+    <string name="settings_set_up_backup">백업 설정</string>
+    <string name="settings_somn_logo">Somn 로고</string>
+</resources>

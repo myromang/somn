@@ -1,5 +1,7 @@
 package dev.vic41148.somn.app.health
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.app.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -33,21 +35,17 @@ class HealthRationaleActivity : ComponentActivity() {
                         .padding(24.dp)
                 ) {
                     Text(
-                        text = "Why Somn asks for health data",
+                        text = stringResource(R.string.app_why_somn_asks_for_health_data),
                         style = MaterialTheme.typography.headlineSmall
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "Somn reads sleep and vitals from Health Connect only to enrich " +
-                            "your sleep history: heart rate, HRV, SpO2, and skin temperature " +
-                            "next to your tracked nights. Nothing leaves your phone: there is " +
-                            "no account, no analytics, no cloud. You can pause sync any time " +
-                            "in Settings without revoking the system permission.",
+                        text = stringResource(R.string.app_copy_somn_reads_sleep_and_vitals_from_health_connect_only_to_enrich_your_sleep_history_heart_rate_hrv_spo2_and_skin_temperature_next_to_your_tracked_nights_nothing_leaves_your_phone_there_is_no_account_no_analytics_no_cloud_you_can_pause_sync_any_time_in_settings_without_revoking_the_system_permission),
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(24.dp))
                     Button(onClick = { finish() }) {
-                        Text("Done")
+                        Text(stringResource(R.string.app_done))
                     }
                 }
             }

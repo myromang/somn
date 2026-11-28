@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_alarm_today">Today</string>
+    <string name="widget_alarm_tomorrow">Tomorrow</string>
+    <string name="widget_alarm_window">%1$s · %2$s – %3$s</string>
+    <string name="widget_daily_duration_summary">%1$s · %2$d%%</string>
+    <string name="widget_daily_stages_summary">Deep %1$d%% · REM %2$d%%</string>
+    <string name="widget_debt_behind">%1$s · Behind</string>
+    <string name="widget_debt_hours_minutes">%1$dh %2$dm</string>
+    <string name="widget_debt_none">None · Ahead</string>
+    <string name="widget_debt_tip_earlier">An earlier bedtime tonight helps most.</string>
+    <string name="widget_debt_tip_increase">An extra %1$s tonight pays it down fastest.</string>
+    <string name="widget_debt_tip_none">No debt. Bank this rhythm.</string>
+    <string name="widget_preview_alarm_time">6:45 AM</string>
+    <string name="widget_preview_alarm_window">Today · 6:15 AM – 6:45 AM</string>
+    <string name="widget_preview_briefing">A steady day. Normal load is fine, save max efforts.</string>
+    <string name="widget_preview_daily_duration" formatted="false">7h 12m · 91%</string>
+    <string name="widget_preview_daily_stages" formatted="false">Deep 18% · REM 22%</string>
+    <string name="widget_preview_debt_tip">An extra 30m tonight pays it down fastest.</string>
+    <string name="widget_preview_debt_value">3h 20m · Behind</string>
+    <string name="widget_preview_rhythm">6/7 nights</string>
+    <string name="widget_preview_weekly_avg">6h 58m avg</string>
+    <string name="widget_preview_weekly_best">Best 88</string>
+    <string name="widget_preview_weekly_count">6 nights tracked</string>
+    <string name="widget_toggle_hint_live">Tracking now — tap to open</string>
+    <string name="widget_toggle_live">Live</string>
+</resources>

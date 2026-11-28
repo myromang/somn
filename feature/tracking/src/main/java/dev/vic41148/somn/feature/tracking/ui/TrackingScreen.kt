@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.tracking.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.tracking.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -81,7 +83,7 @@ fun TrackingScreen(
 
         if (isCalibrating) {
             Text(
-                text = "We set the acoustic baseline (60s). Keep still…",
+                text = stringResource(R.string.tracking_we_set_the_acoustic_baseline_60s_keep_still),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -90,25 +92,25 @@ fun TrackingScreen(
             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Sonar mode: high battery usage",
+                text = stringResource(R.string.tracking_sonar_mode_high_battery_usage),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.error
             )
         } else if (isSonar) {
             Text(
-                text = "Sonar active: contactless sensing",
+                text = stringResource(R.string.tracking_sonar_active_contactless_sensing),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.tertiary,
                 textAlign = TextAlign.Center
             )
             Text(
-                text = "Sonar mode: high battery usage",
+                text = stringResource(R.string.tracking_sonar_mode_high_battery_usage),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.error
             )
         } else {
             Text(
-                text = "Place your phone on the bed. Then relax.",
+                text = stringResource(R.string.tracking_place_your_phone_on_the_bed_then_relax),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -125,7 +127,7 @@ fun TrackingScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "${epochs.size} epochs recorded",
+            text = stringResource(R.string.tracking_epochs_recorded, epochs.size),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -135,7 +137,7 @@ fun TrackingScreen(
         // Live hypnogram (last 60 epochs = ~30 min)
         if (epochs.isNotEmpty() && !isCalibrating) {
             Text(
-                text = "Live Movement",
+                text = stringResource(R.string.tracking_live_movement),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -162,12 +164,12 @@ fun TrackingScreen(
         ) {
             Icon(
                 imageVector = Icons.Default.Stop,
-                contentDescription = "Stop tracking",
+                contentDescription = stringResource(R.string.tracking_stop_tracking),
                 modifier = Modifier.size(24.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Wake Up",
+                text = stringResource(R.string.tracking_wake_up),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )

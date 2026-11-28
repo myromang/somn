@@ -1,5 +1,7 @@
 package dev.vic41148.somn.app.lock
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.app.R
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.layout.Arrangement
@@ -110,7 +112,7 @@ fun AppLockGate(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Somn is locked",
+            text = stringResource(R.string.app_somn_is_locked),
             style = MaterialTheme.typography.headlineSmall,
             textAlign = TextAlign.Center
         )
@@ -126,7 +128,7 @@ fun AppLockGate(
             error = null
             prompt.authenticate(promptInfo)
         }) {
-            Text("Unlock")
+            Text(stringResource(R.string.app_unlock))
         }
     }
 }

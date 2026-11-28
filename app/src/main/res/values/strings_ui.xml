@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_back_up_your_data_first">Back up your data first</string>
+    <string name="app_backing_up_your_data_first">Backing up your data first...</string>
+    <string name="app_backup_then_update">Backup then Update</string>
+    <string name="app_continue_anyway">Continue Anyway</string>
+    <string name="app_done">Done</string>
+    <string name="app_downloading_verifying">Downloading + verifying...</string>
+    <string name="app_not_now">Not now</string>
+    <string name="app_ok">OK</string>
+    <string name="app_open_source_licenses">Open source licenses</string>
+    <string name="app_restore">Restore</string>
+    <string name="app_restore_your_data">Restore your data?</string>
+    <string name="app_set_up_backup">Set Up Backup</string>
+    <string name="app_somn_is_locked">Somn is locked</string>
+    <string name="app_unlock">Unlock</string>
+    <string name="app_why_somn_asks_for_health_data">Why Somn asks for health data</string>
+</resources>

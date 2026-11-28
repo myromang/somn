@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analytics_section_audio_events">Audio Events</string>
+    <string name="analytics_section_audio_timeline">Audio timeline</string>
+    <string name="analytics_section_chronotype">Chronotype</string>
+    <string name="analytics_section_contributors">Contributors</string>
+    <string name="analytics_section_cycle_phase">Cycle phase</string>
+    <string name="analytics_section_filter_event_type">Filter by event type</string>
+    <string name="analytics_section_filter_session_type">Filter by the session type</string>
+    <string name="analytics_section_morning_mood">Morning Mood</string>
+    <string name="analytics_section_no_wearable_data">No wearable data yet</string>
+    <string name="analytics_section_not_enough_nights">Not enough nights yet</string>
+    <string name="analytics_section_notes">Notes</string>
+    <string name="analytics_section_now_playing">Now Playing</string>
+    <string name="analytics_section_overnight_vitals">Overnight vitals</string>
+    <string name="analytics_section_rhythm_loading">The app reads your rhythm</string>
+    <string name="analytics_section_seasonal_trends">Seasonal Trends</string>
+    <string name="analytics_section_sleep_metrics">Sleep Metrics</string>
+    <string name="analytics_section_social_jet_lag">Social Jet Lag</string>
+    <string name="analytics_section_tags">Tags</string>
+    <string name="analytics_section_trends_comparison">Now against the average</string>
+    <string name="analytics_section_vitals_loading">The app reads your vitals</string>
+</resources>

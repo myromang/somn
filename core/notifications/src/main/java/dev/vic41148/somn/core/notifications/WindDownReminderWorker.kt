@@ -48,12 +48,11 @@ class WindDownReminderWorker @AssistedInject constructor(
                 // 2003: 2001 owns the alarm FGS, 2002 the weekly report, ids never share.
                 id = 2003,
                 channelId = NotificationEngine.CHANNEL_REMINDERS,
-                title = "Time to wind down \uD83C\uDF19",
+                title = applicationContext.getString(R.string.wind_down_title),
                 content = if (bedtime != null) {
-                    "Your usual bedtime is around ${formatClock(bedtime)}. " +
-                        "Screens off, lights low, a short wind-down beats scrolling."
+                    applicationContext.getString(R.string.wind_down_bedtime, formatClock(bedtime))
                 } else {
-                    "Screens off, lights low. A short wind-down now beats scrolling."
+                    applicationContext.getString(R.string.wind_down_generic)
                 }
             )
             Result.success()

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analytics_agreement">Agreement: %1$s</string>
+    <string name="analytics_chronotype_base">Base: %1$s</string>
+    <string name="analytics_current_season">Current Season: %1$s</string>
+    <string name="analytics_history_duration_efficiency">%1$dh %2$dm • %3$d%% efficiency</string>
+    <string name="analytics_history_sessions">Sessions (%1$d)</string>
+    <string name="analytics_midpoint_difference">Difference: %1$d minutes</string>
+    <string name="analytics_natural_midpoint">Natural Midpoint: %1$s</string>
+    <string name="analytics_recording_duration_intensity">%1$ss · %2$s dB</string>
+    <string name="analytics_recording_event_time">%1$s at %2$s</string>
+    <string name="analytics_recording_export">Export %1$s clip</string>
+    <string name="analytics_recording_play">Play %1$s clip</string>
+    <string name="analytics_risk_level">Risk Level: %1$s</string>
+    <string name="analytics_season_trend">Trend: %1$s</string>
+</resources>

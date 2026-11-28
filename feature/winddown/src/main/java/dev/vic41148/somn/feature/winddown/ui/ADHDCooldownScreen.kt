@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.winddown.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.winddown.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -26,10 +28,10 @@ fun ADHDCooldownScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("ADHD Cooldown") },
+                title = { Text(stringResource(R.string.winddown_adhd_cooldown)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.winddown_back))
                     }
                 }
             )
@@ -43,12 +45,12 @@ fun ADHDCooldownScreen(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "Disengage Hyperfocus",
+                text = stringResource(R.string.winddown_disengage_hyperfocus),
                 style = MaterialTheme.typography.headlineMedium
             )
             Spacer(modifier = Modifier.height(32.dp))
             Text(
-                text = "Tap the pattern to break cognitive loops.",
+                text = stringResource(R.string.winddown_tap_the_pattern_to_break_cognitive_loops),
                 style = MaterialTheme.typography.bodyMedium
             )
             Spacer(modifier = Modifier.height(32.dp))

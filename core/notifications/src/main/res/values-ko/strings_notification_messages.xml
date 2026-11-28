@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_deep_sleep_content">지난밤 깊은 수면이 10% 미만이었습니다. 깊은 수면은 뇌의 노폐물을 제거하는 글림프계의 기능에 중요합니다.</string>
+    <string name="notification_deep_sleep_title">깊은 수면 부족</string>
+    <string name="notification_luteal_content">황체기에 접어들고 있습니다. 프로게스테론 수치가 높아지면 체온이 오르고 잠이 자주 깰 수 있습니다. 방을 시원하게 유지하세요.</string>
+    <string name="notification_luteal_title">황체기 알림</string>
+    <string name="notification_postpartum_content">지난 3주 동안 수면이 여러 차례 끊겼습니다. 마음 건강을 우선으로 챙기고, 힘들다면 주변이나 전문 기관에 도움을 요청하세요.</string>
+    <string name="notification_postpartum_title">출산 후 건강 확인</string>
+    <string name="weekly_report_empty">이번 주에 기록한 수면이 없습니다. 오늘 밤부터 추적해 수면을 분석해 보세요!</string>
+    <string name="weekly_report_good">이번 주에도 꾸준히 기록했어요.</string>
+    <string name="weekly_report_recovering">회복 중인 한 주였어요. 점수보다 꾸준히 기록하는 것이 중요합니다.</string>
+    <string name="weekly_report_steady">이번 주에도 일정한 수면을 유지했어요.</string>
+    <string name="weekly_report_summary">%1$s | 평균 점수: %2$d점 | 평균 수면 시간: %3$d시간 %4$d분 | 평균 수면 효율: %5$d%%\n%6$s</string>
+    <string name="weekly_report_title">주간 수면 보고서</string>
+    <string name="wind_down_bedtime">평소 취침 시간은 %1$s쯤입니다. 화면을 끄고 조명을 낮춘 뒤 잠들 준비를 해 보세요.</string>
+    <string name="wind_down_generic">화면을 끄고 조명을 낮춰 보세요. 잠시 마음을 가라앉히면 잠들 준비에 도움이 됩니다.</string>
+    <string name="wind_down_title">잠들 준비를 할 시간이에요 \uD83C\uDF19</string>
+    <plurals name="weekly_report_nights">
+        <item quantity="other">%1$d일 기록</item>
+    </plurals>
+</resources>

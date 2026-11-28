@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.alarm.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.alarm.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -168,7 +170,7 @@ fun AlarmEditScreen(
 
             // Repeat Days
             Text(
-                text = "Repeat on",
+                text = stringResource(R.string.alarm_repeat_on),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.Start)
@@ -250,7 +252,7 @@ fun AlarmEditScreen(
                 value = label,
                 onValueChange = { label = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Label (optional)") },
+                label = { Text(stringResource(R.string.alarm_label_optional)) },
                 singleLine = true
             )
 
@@ -258,7 +260,7 @@ fun AlarmEditScreen(
 
             // Wake window slider
             Text(
-                text = "Smart Wake Window: ${wakeWindow.toInt()} min",
+                text = stringResource(R.string.alarm_smart_wake_length, wakeWindow.toInt()),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -273,7 +275,7 @@ fun AlarmEditScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "The alarm will try to wake you during light sleep within this window before your set time.",
+                text = stringResource(R.string.alarm_the_alarm_will_try_to_wake_you_during_light_sleep_within_this_window_before_your_set_time),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

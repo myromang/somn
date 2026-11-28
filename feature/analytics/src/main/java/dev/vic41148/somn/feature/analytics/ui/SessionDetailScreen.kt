@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.analytics.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.analytics.R
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -155,7 +157,7 @@ fun SessionDetailScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             // Metrics, uniform 3-column grid so every stat reads at the same weight.
-            SleepCard(title = "Sleep Metrics") {
+            SleepCard(title = stringResource(R.string.analytics_section_sleep_metrics)) {
                 val hours = session.sleepDurationMinutes / 60
                 val mins = session.sleepDurationMinutes % 60
                 PillRow {
@@ -181,7 +183,7 @@ fun SessionDetailScreen(
 
             // Notes
             if (session.notes.isNotBlank()) {
-                SleepCard(title = "Notes") {
+                SleepCard(title = stringResource(R.string.analytics_section_notes)) {
                     Text(
                         text = session.notes,
                         style = MaterialTheme.typography.bodyMedium,
@@ -195,7 +197,7 @@ fun SessionDetailScreen(
             // below the fold past the audio sections.
             if (session.moodRating > 0) {
                 val moods = listOf("", "Exhausted", "Tired", "Okay", "Good", "Great")
-                SleepCard(title = "Morning Mood") {
+                SleepCard(title = stringResource(R.string.analytics_section_morning_mood)) {
                     Text(
                         text = moods.getOrElse(session.moodRating) { "" },
                         style = MaterialTheme.typography.titleMedium,
@@ -215,7 +217,7 @@ fun SessionDetailScreen(
             // in Audio Events stay global.
             if (audioEvents.isNotEmpty()) {
                 ExpandablePickerCard(
-                    title = "Filter by event type",
+                    title = stringResource(R.string.analytics_section_filter_event_type),
                     icon = Icons.Default.FilterList,
                     iconColor = MaterialTheme.colorScheme.primary,
                     options = listOf("All") + AudioEventType.entries.map { it.label() },
@@ -234,7 +236,7 @@ fun SessionDetailScreen(
             // Audio timeline: tapping a marker selects it and plays its clip, if kept.
             if (visibleEvents.isNotEmpty()) {
                 SleepCard(
-                    title = "Audio timeline",
+                    title = stringResource(R.string.analytics_section_audio_timeline),
                     action = {
                         IconButton(onClick = { timelineExpanded = !timelineExpanded }) {
                             Icon(
@@ -276,7 +278,7 @@ fun SessionDetailScreen(
                     if (selected != null && selected.clipPath == null) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "No recording kept for this event.",
+                            text = stringResource(R.string.analytics_no_recording_kept_for_this_event),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -289,7 +291,7 @@ fun SessionDetailScreen(
 
             // Audio Events Summary
             if (audioEvents.isNotEmpty()) {
-                SleepCard(title = "Audio Events") {
+                SleepCard(title = stringResource(R.string.analytics_section_audio_events)) {
                     PillRow {
                         val snoreCount = audioEvents.count { it.type == AudioEventType.SNORE }
                         val coughCount = audioEvents.count { it.type == AudioEventType.COUGH }
@@ -381,7 +383,7 @@ private fun SessionTagsCard(sessionId: Long, viewModel: AnalyticsViewModel) {
     val attachedIds = attached.map { it.id }.toSet()
     var tagsExpanded by remember { mutableStateOf(false) }
     SleepCard(
-        title = "Tags",
+        title = stringResource(R.string.analytics_section_tags),
         action = {
             IconButton(onClick = { tagsExpanded = !tagsExpanded }) {
                 Icon(
@@ -409,7 +411,7 @@ private fun SessionTagsCard(sessionId: Long, viewModel: AnalyticsViewModel) {
             Column {
                 if (allTags.isEmpty()) {
                     Text(
-                        "No tags yet. They appear here after your first tagged night.",
+                        stringResource(R.string.analytics_no_tags_yet_they_appear_here_after_your_first_tagged_night),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

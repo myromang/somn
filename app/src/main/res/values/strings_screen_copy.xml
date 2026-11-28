@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_copy_somn_reads_sleep_and_vitals_from_health_connect_only_to_enrich_your_sleep_history_heart_rate_hrv_spo2_and_skin_temperature_next_to_your_tracked_nights_nothing_leaves_your_phone_there_is_no_account_no_analytics_no_cloud_you_can_pause_sync_any_time_in_settings_without_revoking_the_system_permission">Somn reads sleep and vitals from Health Connect only to enrich your sleep history: heart rate, HRV, SpO2, and skin temperature next to your tracked nights. Nothing leaves your phone: there is no account, no analytics, no cloud. You can pause sync any time in Settings without revoking the system permission.</string>
+    <string name="app_copy_yamnet_audio_model_by_google_apache_2_0_downloaded_on_request_settings_experimental_checksum_verified_runs_on_device">YAMNet audio model by Google, Apache-2.0. Downloaded on request (Settings → Experimental), checksum-verified, runs on-device.</string>
+    <string name="app_copy_you_haven_t_configured_nas_sync_or_a_recovery_passphrase_a_backup_will_still_be_created_automatically_before_the_update">You haven\'t configured NAS Sync or a recovery passphrase. A backup will still be created automatically before the update.</string>
+</resources>

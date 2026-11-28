@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.analytics.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.analytics.R
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import androidx.compose.foundation.layout.WindowInsets
@@ -45,7 +47,11 @@ import java.time.format.DateTimeFormatter
 import java.util.Calendar
 import java.util.Locale
 
-private val dateTimeFormatter = DateTimeFormatter.ofPattern("EEE, MMM d 'at' h:mm a", Locale.getDefault())
+private fun dateTimeFormatter(): DateTimeFormatter {
+    val locale = Locale.getDefault()
+    val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "MMMEdjm")
+    return DateTimeFormatter.ofPattern(pattern, locale)
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -84,7 +90,7 @@ fun ManualSessionScreen(
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets(0, 0, 0, 0),
-                title = { Text("Add Manual Entry") },
+                title = { Text(stringResource(R.string.analytics_add_manual_entry)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
@@ -102,7 +108,7 @@ fun ManualSessionScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Add a missed night",
+                text = stringResource(R.string.analytics_add_a_missed_night),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -110,9 +116,7 @@ fun ManualSessionScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "You forgot to start tracking. Enter the best times you remember. " +
-                    "The app stores only the bed and wake times. It has no sensor data. " +
-                    "It estimates the score from duration alone.",
+                text = stringResource(R.string.analytics_copy_you_forgot_to_start_tracking_enter_the_best_times_you_remember_the_app_stores_only_the_bed_and_wake_times_it_has_no_sensor_data_it_estimates_the_score_from_duration_alone),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -121,7 +125,7 @@ fun ManualSessionScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             Text(
-                text = "Bed time",
+                text = stringResource(R.string.analytics_bed_time),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -136,7 +140,7 @@ fun ManualSessionScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "Wake time",
+                text = stringResource(R.string.analytics_wake_time),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -177,13 +181,13 @@ fun ManualSessionScreen(
                     .fillMaxWidth()
                     .height(56.dp)
             ) {
-                Text("Add Session")
+                Text(stringResource(R.string.analytics_add_session))
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "The night appears in History and Trends like any other session.",
+                text = stringResource(R.string.analytics_the_night_appears_in_history_and_trends_like_any_other_session),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -238,7 +242,7 @@ private fun DateTimeField(
         Text(
             text = Instant.ofEpochMilli(valueMillis)
                 .atZone(ZoneId.systemDefault())
-                .format(dateTimeFormatter),
+                .format(dateTimeFormatter()),
             style = MaterialTheme.typography.titleMedium
         )
     }

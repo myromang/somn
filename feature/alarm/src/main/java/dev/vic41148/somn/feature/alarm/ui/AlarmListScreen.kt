@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.alarm.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.alarm.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -60,7 +62,7 @@ fun AlarmListScreen(
                 onClick = onAddAlarm,
                 containerColor = MaterialTheme.colorScheme.primaryContainer
             ) {
-                Icon(Icons.Default.Add, contentDescription = "Add alarm")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.alarm_add_alarm))
             }
         }
     ) { padding ->
@@ -76,14 +78,14 @@ fun AlarmListScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Alarms",
+                        text = stringResource(R.string.alarm_alarms),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = onHistory) {
-                        Icon(Icons.Default.History, contentDescription = "Alarm history")
+                        Icon(Icons.Default.History, contentDescription = stringResource(R.string.alarm_alarm_history))
                     }
                 }
                 Box(
@@ -94,13 +96,13 @@ fun AlarmListScreen(
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = "No alarms set",
+                            text = stringResource(R.string.alarm_no_alarms_set),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Tap + to create your first smart alarm",
+                            text = stringResource(R.string.alarm_tap_to_create_your_first_smart_alarm),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -121,14 +123,14 @@ fun AlarmListScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Alarms",
+                            text = stringResource(R.string.alarm_alarms),
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.weight(1f)
                         )
                         IconButton(onClick = onHistory) {
-                            Icon(Icons.Default.History, contentDescription = "Alarm history")
+                            Icon(Icons.Default.History, contentDescription = stringResource(R.string.alarm_alarm_history))
                         }
                     }
                 }
@@ -169,7 +171,7 @@ fun AlarmListScreen(
                                     )
                                 }
                                 Text(
-                                    text = "Smart wake: ${alarm.wakeWindowMinutes} min window",
+                                    text = stringResource(R.string.alarm_smart_window, alarm.wakeWindowMinutes),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -180,7 +182,7 @@ fun AlarmListScreen(
                                 IconButton(onClick = { viewModel.deleteAlarm(alarm) }) {
                                     Icon(
                                         Icons.Default.Delete,
-                                        contentDescription = "Delete",
+                                        contentDescription = stringResource(R.string.alarm_delete),
                                         tint = MaterialTheme.colorScheme.error
                                     )
                                 }

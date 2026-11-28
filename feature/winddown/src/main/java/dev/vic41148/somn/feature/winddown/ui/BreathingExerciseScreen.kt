@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.winddown.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.winddown.R
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
@@ -61,10 +63,10 @@ fun BreathingExerciseScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Breathing Exercise") },
+                title = { Text(stringResource(R.string.winddown_breathing_exercise)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.winddown_back))
                     }
                 }
             )

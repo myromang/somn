@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winddown_adhd_cooldown">ADHD Cooldown</string>
+    <string name="winddown_back">Back</string>
+    <string name="winddown_breathing_exercise">Breathing Exercise</string>
+    <string name="winddown_cognitive_dump">Cognitive Dump</string>
+    <string name="winddown_disengage_hyperfocus">Disengage Hyperfocus</string>
+    <string name="winddown_enter_any_lingering_thoughts_or_worries_the_app_saves_nothing_permanently_the_entry_leaves_your_mind_for_now">Enter any lingering thoughts or worries. The app saves nothing permanently. The entry leaves your mind for now.</string>
+    <string name="winddown_exercises_to_settle_your_mind_before_bed">Exercises to settle your mind before bed</string>
+    <string name="winddown_let_it_go">Let it go</string>
+    <string name="winddown_tap_the_pattern_to_break_cognitive_loops">Tap the pattern to break cognitive loops.</string>
+    <string name="winddown_what_is_on_your_mind">What is on your mind?</string>
+    <string name="winddown_wind_down_toolkit">Wind-Down Toolkit</string>
+</resources>

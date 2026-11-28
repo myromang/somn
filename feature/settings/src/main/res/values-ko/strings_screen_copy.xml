@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_copy_a_gentle_nudge_before_your_usual_bedtime_no_scores_no_streaks_and_never_while_rest_mode_is_on">평소 취침 시간 전에 가볍게 알려줍니다. 점수나 연속 기록은 표시하지 않으며, 휴식 모드에서는 알림을 보내지 않습니다.</string>
+    <string name="settings_copy_breathing_exercise_4_7_8">4-7-8 호흡 운동</string>
+    <string name="settings_copy_clear_all_habit_logs">습관 기록 모두 지우기</string>
+    <string name="settings_copy_completed_sessions_older_than_90_days_will_be_permanently_deleted_with_their_audio_clips_epochs_and_vitals_this_cannot_be_undone">90일이 지난 완료된 수면 기록과 연결된 녹음, 구간 데이터, 생체 지표를 영구 삭제합니다. 이 작업은 되돌릴 수 없습니다.</string>
+    <string name="settings_copy_connect_health_connect">Health Connect 연결</string>
+    <string name="settings_copy_delete_all_recordings_now">지금 녹음 모두 삭제</string>
+    <string name="settings_copy_delete_everything">모든 데이터 삭제</string>
+    <string name="settings_copy_delete_sessions_older_than_90_days">90일이 지난 수면 기록 삭제</string>
+    <string name="settings_copy_downgrade">이전 버전 설치</string>
+    <string name="settings_copy_download">다운로드</string>
+    <string name="settings_copy_download_remove">다운로드 및 삭제</string>
+    <string name="settings_copy_every_caffeine_alcohol_exercise_stress_and_medication_entry_will_be_permanently_deleted_sleep_sessions_are_kept_this_cannot_be_undone">카페인, 음주, 운동, 스트레스, 복용 기록을 모두 영구 삭제합니다. 수면 기록은 유지됩니다. 이 작업은 되돌릴 수 없습니다.</string>
+    <string name="settings_copy_every_sleep_session_habit_log_tag_recording_and_setting_on_this_device_will_be_permanently_deleted_somn_restarts_as_a_fresh_install_this_cannot_be_undone">이 기기의 수면 기록, 습관 기록, 태그, 녹음, 설정을 모두 영구 삭제합니다. Somn이 초기 상태로 다시 시작됩니다. 이 작업은 되돌릴 수 없습니다.</string>
+    <string name="settings_copy_every_sleep_talk_audio_clip_on_this_device_will_be_permanently_deleted_your_sleep_history_and_the_events_themselves_are_kept_only_the_audio_goes_this_cannot_be_undone">이 기기의 잠꼬대 녹음을 모두 영구 삭제합니다. 수면 기록과 잠꼬대 감지 내역은 유지됩니다. 이 작업은 되돌릴 수 없습니다.</string>
+    <string name="settings_copy_host_ip">호스트 / IP</string>
+    <string name="settings_copy_https_is_off_credentials_would_be_sent_unencrypted_and_the_connection_will_be_refused_by_android">HTTPS가 꺼져 있습니다. 로그인 정보가 암호화되지 않아 Android가 연결을 차단합니다.</string>
+    <string name="settings_copy_leave_blank_to_keep_existing">기존 값을 유지하려면 비워 두세요</string>
+    <string name="settings_copy_loading_releases">릴리스를 불러오는 중…</string>
+    <string name="settings_copy_menopause_check_in_10_questions_on_how_symptoms_have_bothered_you_the_last_2_weeks_with_an_honest_read_at_the_end">폐경기 증상 확인: 지난 2주 동안 증상이 얼마나 불편했는지 10개 문항에 답하면 결과를 볼 수 있습니다.</string>
+    <string name="settings_copy_off_shows_just_your_sleep_times_and_stages_no_streak_no_rings_no_badges_for_nights_when_any_score_feels_like_pressure">끄면 수면 시간과 단계만 표시합니다. 점수가 부담스러운 날에는 연속 기록, 원형 지표, 배지 없이 확인할 수 있습니다.</string>
+    <string name="settings_copy_password">비밀번호</string>
+    <string name="settings_copy_path">경로</string>
+    <string name="settings_copy_port">포트</string>
+    <string name="settings_copy_seasons_are_detected_from_your_timezone_if_the_app_labels_the_wrong_season_for_your_location_set_your_hemisphere_here">시간대를 기준으로 계절을 판단합니다. 사는 곳의 계절이 다르게 표시되면 여기서 반구를 설정하세요.</string>
+    <string name="settings_copy_somn_keeps_the_last_few_crash_reports_on_this_device_only_copy_the_latest_one_to_attach_it_to_a_bug_report">Somn은 최근 비정상 종료 보고서 몇 개를 이 기기에만 보관합니다. 오류를 제보하려면 최근 보고서를 복사해 첨부하세요.</string>
+    <string name="settings_copy_sonar_mode_keeps_the_microphone_on_all_night_it_records_snoring_sleep_talk_and_breathing_from_anyone_in_the_room_not_just_you_if_someone_shares_your_bed_or_bedroom_make_sure_they_know_recording_is_on_before_you_track">소나 모드는 밤새 마이크를 켜 둡니다. 같은 방에 있는 누구의 코골이, 잠꼬대, 호흡 소리든 녹음될 수 있습니다. 침대나 침실을 함께 쓰는 사람이 있다면 추적 전에 녹음된다는 점을 알려 주세요.</string>
+    <string name="settings_copy_sync_now">지금 동기화</string>
+    <string name="settings_copy_system_touch_feedback_is_off_some_effects_may_be_muted_fix_in_phone_settings">시스템 터치 진동이 꺼져 있어 일부 진동이 느껴지지 않을 수 있습니다. 휴대전화 설정에서 켤 수 있습니다.</string>
+    <string name="settings_copy_tap_to_feel_it">눌러서 진동 체험</string>
+    <string name="settings_copy_test_connection">연결 테스트</string>
+    <string name="settings_copy_this_downloads_the_4_mb_yamnet_audio_model_once_over_the_internet_https_checksum_verified_open_source_apache_2_0_it_then_runs_entirely_on_device_audio_never_leaves_your_phone">약 4MB의 YAMNet 오디오 모델을 한 번 다운로드합니다(HTTPS, 체크섬 검증, Apache-2.0 오픈 소스). 이후 기기에서만 실행되며 녹음이 휴대전화 밖으로 전송되지 않습니다.</string>
+    <string name="settings_copy_updating_wipes_nothing_but_if_the_new_version_has_a_problem_you_ll_want_your_data_safe_before_you_tap_update_you_haven_t_configured_nas_sync_or_a_recovery_passphrase_yet_a_backup_will_still_be_created_automatically_either_way">업데이트는 기존 데이터를 삭제하지 않습니다. 새 버전에 문제가 생길 경우에 대비해 미리 데이터를 백업해 두세요. NAS 동기화나 복구 암호가 설정되어 있지 않아도 업데이트 전에 자동 백업을 만듭니다.</string>
+    <string name="settings_copy_username">사용자 이름</string>
+    <string name="settings_copy_version_history">버전 기록</string>
+</resources>

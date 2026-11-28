@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.settings.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.settings.R
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -14,18 +16,15 @@ import androidx.compose.runtime.Composable
 fun BystanderNoticeDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Others in the room can be heard too") },
+        title = { Text(stringResource(R.string.settings_others_in_the_room_can_be_heard_too)) },
         text = {
             Text(
-                "Sonar mode keeps the microphone on all night. It records snoring, " +
-                    "sleep talk, and breathing, from anyone in the room, not just you. " +
-                    "If someone shares your bed or bedroom, make sure they know " +
-                    "recording is on before you track."
+                stringResource(R.string.settings_copy_sonar_mode_keeps_the_microphone_on_all_night_it_records_snoring_sleep_talk_and_breathing_from_anyone_in_the_room_not_just_you_if_someone_shares_your_bed_or_bedroom_make_sure_they_know_recording_is_on_before_you_track)
             )
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Got it")
+                Text(stringResource(R.string.settings_got_it))
             }
         }
     )

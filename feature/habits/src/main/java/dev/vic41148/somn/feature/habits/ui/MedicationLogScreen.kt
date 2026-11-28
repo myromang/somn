@@ -1,5 +1,7 @@
 package dev.vic41148.somn.feature.habits.ui
 
+import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.feature.habits.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,10 +61,10 @@ fun MedicationLogScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Medication Log") },
+                title = { Text(stringResource(R.string.habits_medication_log)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.habits_back))
                     }
                 }
             )
@@ -86,15 +88,13 @@ fun MedicationLogScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Stimulant Timing Matters",
+                        text = stringResource(R.string.habits_stimulant_timing_matters),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "ADHD stimulants (methylphenidate, amphetamines) have a half-life of 10–14 hours. " +
-                            "Late doses can delay the onset of sleep. " +
-                            "Timing records help you find your personal cut-off window.",
+                        text = stringResource(R.string.habits_copy_adhd_stimulants_methylphenidate_amphetamines_have_a_half_life_of_10_14_hours_late_doses_can_delay_the_onset_of_sleep_timing_records_help_you_find_your_personal_cut_off_window),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -103,7 +103,7 @@ fun MedicationLogScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
             Text(
-                text = "Log a Dose",
+                text = stringResource(R.string.habits_log_a_dose),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground
@@ -117,7 +117,7 @@ fun MedicationLogScreen(
             if (medicationLogs.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
-                    text = "Recent doses",
+                    text = stringResource(R.string.habits_recent_doses),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onBackground
@@ -154,8 +154,8 @@ private fun MedicationEntryForm(onLog: (HabitEntry.Medication) -> Unit) {
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Medication name") },
-                placeholder = { Text("For example: Ritalin, Adderall, Vyvanse") },
+                label = { Text(stringResource(R.string.habits_medication_name)) },
+                placeholder = { Text(stringResource(R.string.habits_for_example_ritalin_adderall_vyvanse)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
@@ -165,8 +165,8 @@ private fun MedicationEntryForm(onLog: (HabitEntry.Medication) -> Unit) {
             OutlinedTextField(
                 value = dose,
                 onValueChange = { dose = it },
-                label = { Text("Dose") },
-                placeholder = { Text("For example: 20mg") },
+                label = { Text(stringResource(R.string.habits_dose)) },
+                placeholder = { Text(stringResource(R.string.habits_for_example_20mg)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
@@ -179,9 +179,9 @@ private fun MedicationEntryForm(onLog: (HabitEntry.Medication) -> Unit) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Stimulant?", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                    Text(stringResource(R.string.habits_stimulant), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                     Text(
-                        "This affects sleep onset tracking",
+                        stringResource(R.string.habits_this_affects_sleep_onset_tracking),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -193,7 +193,7 @@ private fun MedicationEntryForm(onLog: (HabitEntry.Medication) -> Unit) {
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "Time of dose: ${LocalTime.of(hour, 0).format(timeFormatter)}",
+                text = stringResource(R.string.habits_dose_time, LocalTime.of(hour, 0).format(timeFormatter)),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary
@@ -232,7 +232,7 @@ private fun MedicationEntryForm(onLog: (HabitEntry.Medication) -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
                 enabled = name.isNotBlank()
             ) {
-                Text("Log dose")
+                Text(stringResource(R.string.habits_log_dose))
             }
         }
     }
